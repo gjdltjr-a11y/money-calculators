@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gjdltjr-a11y.github.io/money-calculators/sitemap.xml

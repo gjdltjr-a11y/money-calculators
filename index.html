@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중개보수·취득세·대출·예금 계산기 3종 무료 | 머니계산소</title>
+<meta name="description" content="부동산 중개보수와 취득세, 전세·주택담보대출 월 상환액, 예금·적금 세후 이자를 2026년 현행 요율로 바로 계산합니다. 회원가입·앱 설치 없이 무료.">
+<link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b63c5">
+<meta name="author" content="머니계산소">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니계산소">
+<meta property="og:title" content="중개보수·취득세·대출·예금 계산기 3종 무료 | 머니계산소">
+<meta property="og:description" content="복비·취득세, 대출 월 상환액, 예금·적금 세후 이자를 2026년 기준으로 30초에 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b63c5'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="assets/css/styles.css" as="style">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "/#website",
+      "name": "머니계산소",
+      "alternateName": "MoneyCalc",
+      "description": "중개보수, 취득세, 대출 상환액, 예금·적금 이자를 계산하는 무료 계산기 모음",
+      "inLanguage": ["ko", "en"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "/#app",
+      "name": "머니계산소 계산기",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": "부동산 중개보수 계산, 취득세 계산, 대출 월 상환액·총이자 계산, 예금·적금 세후 이자 계산"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "중개보수를 상한요율보다 많이 냈는데 돌려받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "법정 상한요율을 넘겨 받은 중개보수는 초과분을 반환받을 수 있습니다. 공인중개사법 제32조와 시행규칙 별표1이 상한을 정하고 있고, 상한을 초과한 부분은 무효이기 때문입니다. 영수증과 중개대상물 확인·설명서를 챙긴 뒤 개업공인중개사에게 반환을 요구하고, 응하지 않으면 중개사무소 등록 관청(시·군·구)에 신고할 수 있습니다. 이 사이트의 계산기는 상한액만 보여 주므로, 실제 지급액이 표시된 상한을 넘었다면 그 근거를 함께 확인해 보세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "전세 계약 중개보수는 누가 내나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "중개보수는 중개의뢰인 쌍방이 각각 부담합니다. 집주인과 세입자가 각각 상한요율 범위 안에서 중개사와 협의해 따로 지급하는 구조입니다. 계산기의 결과는 한쪽(집주인 또는 세입자)이 부담하는 최대 금액이므로, 두 사람이 낸다면 합계는 그 두 배까지가 됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "취득세는 언제까지 내야 하나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "유상거래로 주택을 취득하면 취득세 신고·납부 기한은 취득일부터 60일 이내입니다(지방세법 제20조). 잔금일과 등기 접수일 중 먼저 도래한 날을 취득일로 보는 경우가 많습니다. 기한을 넘기면 무신고 가산세가 붙을 수 있으므로, 잔금 일정이 정해지면 관할 지자체나 위택스에서 고지 내역을 확인하는 것이 안전합니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "생애최초 취득세 감면은 12억 원이 넘는 집도 받을 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "받을 수 없습니다. 지방세특례제한법 제36조의3은 취득당시가액 12억 원 이하 주택을 대상으로 합니다. 또 본인과 배우자가 주택을 소유한 사실이 없어야 하고, 본인이 거주할 목적이어야 하며, 취득일부터 3년 안에 팔거나 임대하면 감면받은 세액을 추징합니다. 감면 한도는 일반 주택 200만 원, 소형·인구감소지역 주택 300만 원이고 2028년 12월 31일까지 적용됩니다." }
+        },
+        {
+          "@type": "Question",
+          "name": "대출을 중간에 갚으면 이자가 줄어드나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "원리금균등·원금균등 방식은 남은 원금에 대해서만 이자가 붙기 때문에 중도상환하면 총이자가 줄어듭니다. 다만 은행이 정한 중도상환수수료가 남아 있을 수 있고, 만기일시(이자만 납부) 방식은 원금을 미리 갚기 전까지 이자가 그대로 발생합니다. 이 계산기는 중도상환과 수수료를 반영하지 않은 순수 상환 계획이므로, 실제 조건은 대출 약정서와 은행 상담으로 확인하세요." }
+        },
+        {
+          "@type": "Question",
+          "name": "계산 결과가 실제 고지서나 은행 금액과 다른 이유는 무엇인가요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "시·도 조례와 개별 감면, 시가표준액, 반올림·절사 방식, 금리 변동, 우대금리, 중도상환수수료처럼 계산기에 반영하지 않은 조건이 있기 때문입니다. 이 사이트의 결과는 2026년 현행 법령의 표준 요율을 적용한 참고값이며, 실제 금액은 관할 지자체(위택스)나 금융기관의 고지·약정을 기준으로 해야 합니다." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="index">
+<a class="skip-link" href="#main" data-i18n="a11y.skip">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="머니계산소 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니계산소<small data-i18n="brand.sub">MONEY CALCULATORS</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page" data-i18n="nav.calc">계산기</a>
+      <a href="about.html" data-i18n="nav.about">이용안내</a>
+      <a href="privacy.html" data-i18n="nav.privacy">개인정보</a>
+      <a href="contact.html" data-i18n="nav.contact">문의</a>
+    </nav>
+    <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">2026년 현행 요율 반영 · 무료</span></span>
+        <h1 data-i18n="hero.title">복비·취득세부터 대출 이자까지, 30초에 계산</h1>
+        <p class="lede" data-i18n="hero.lede">부동산 거래 비용과 대출·예금 이자를 법령에 정해진 요율로 계산합니다. 회원가입 없이, 입력한 값은 서버로 전송되지 않습니다.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#calc-fee" data-i18n="hero.cta1">계산기 바로 쓰기</a>
+          <a class="btn btn-ghost" href="#guides" data-i18n="hero.cta2">계산 기준 보기</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <h2 data-i18n="hero.card.title">여기서 계산할 수 있는 것</h2>
+        <ul class="hero-list">
+          <li><span class="num" aria-hidden="true">1</span><span><strong data-i18n="hero.card.1.t">부동산 복비</strong> <span data-i18n="hero.card.1.d">매매·전세·월세 중개보수 상한과 취득세·지방교육세·농특세</span></span></li>
+          <li><span class="num" aria-hidden="true">2</span><span><strong data-i18n="hero.card.2.t">대출 상환액</strong> <span data-i18n="hero.card.2.d">전세대출·주택담보대출의 월 상환액과 총이자</span></span></li>
+          <li><span class="num" aria-hidden="true">3</span><span><strong data-i18n="hero.card.3.t">예금·적금 이자</strong> <span data-i18n="hero.card.3.d">15.4% 이자소득세를 뺀 세후 이자와 만기 수령액</span></span></li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="top" data-ad-label="AD">
+      <span class="ad-placeholder" data-i18n="ad.placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+    </div>
+  </div>
+
+  <!-- ============================== 계산기 1 ============================== -->
+  <section class="section" id="calculators">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="calc.title">무료 계산기 3종</h2>
+        <p data-i18n="calc.lede">숫자를 넣으면 결과가 바로 바뀝니다. 계산식과 기준은 각 계산기 아래에 함께 적어 두었습니다.</p>
+      </div>
+
+      <article class="calc" id="calc-fee">
+        <div class="calc-head">
+          <span class="chip" data-i18n="calc1.chip">부동산</span>
+          <h3 data-i18n="calc1.title">중개보수·취득세 간편 계산기</h3>
+          <p data-i18n="calc1.lede">공인중개사법 상한요율표와 지방세법 세율(2026년 현행)로 매매·전세·월세 복비와 주택 취득세를 계산합니다.</p>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="부동산 계산기 종류">
+          <button type="button" role="tab" id="tab-fee" aria-controls="panel-fee" aria-selected="true" data-tab="fee" data-i18n="calc1.tab.fee">중개보수</button>
+          <button type="button" role="tab" id="tab-acq" aria-controls="panel-acq" aria-selected="false" tabindex="-1" data-tab="acq" data-i18n="calc1.tab.acq">취득세</button>
+        </div>
+
+        <div class="calc-body">
+          <!-- 중개보수 -->
+          <div class="panel" id="panel-fee" role="tabpanel" aria-labelledby="tab-fee" data-panel="fee">
+            <div class="calc-grid">
+              <form class="form-grid" id="feeForm" novalidate>
+                <div class="field">
+                  <label for="feeType" data-i18n="calc1.type">거래 종류</label>
+                  <div class="input-wrap">
+                    <select id="feeType" name="feeType">
+                      <option value="sale" selected data-i18n="calc1.type.sale">주택 매매</option>
+                      <option value="lease" data-i18n="calc1.type.lease">주택 전세·월세</option>
+                      <option value="nonResidential" data-i18n="calc1.type.nonRes">주택 외 (상가·오피스텔·토지)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field" id="feePriceWrap">
+                  <label for="feePrice" data-i18n="calc1.price">매매가 · 거래가액</label>
+                  <div class="input-wrap">
+                    <input id="feePrice" name="price" type="text" inputmode="numeric" autocomplete="off" value="500,000,000" aria-describedby="feePriceHint">
+                    <span class="unit">원</span>
+                  </div>
+                  <span class="hint" id="feePriceHint" data-i18n="calc1.price.hint">실거래가 기준. 분양권은 계약금·중도금·프리미엄 합계</span>
+                </div>
+
+                <div class="field" id="feeDepositWrap" hidden>
+                  <label for="feeDeposit" data-i18n="calc1.deposit">보증금</label>
+                  <div class="input-wrap">
+                    <input id="feeDeposit" name="deposit" type="text" inputmode="numeric" autocomplete="off" value="300,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                </div>
+
+                <div class="field" id="feeRentWrap" hidden>
+                  <label for="feeRent" data-i18n="calc1.rent">월세</label>
+                  <div class="input-wrap">
+                    <input id="feeRent" name="rent" type="text" inputmode="numeric" autocomplete="off" value="0">
+                    <span class="unit">원</span>
+                  </div>
+                  <span class="hint" data-i18n="calc1.rent.hint">월세가 있으면 거래금액 = 보증금 + 월세 × 100 (5천만 원 미만이면 × 70)</span>
+                </div>
+
+                <label class="check" for="feeVat">
+                  <input type="checkbox" id="feeVat" name="vat">
+                  <span data-i18n="calc1.vat">중개사무소가 일반과세자라 부가세 10%가 붙습니다</span>
+                </label>
+              </form>
+
+              <div class="result" aria-live="polite">
+                <h4 data-i18n="calc1.result.title">계산 결과</h4>
+                <div class="result-primary">
+                  <span class="k" data-i18n="calc1.r.primary">중개보수 상한 (한쪽 부담)</span>
+                  <span class="v" id="feePrimary">2,000,000원</span>
+                  <span class="sub" id="feeSub">거래금액 500,000,000원 · 상한요율 0.4%</span>
+                </div>
+                <dl class="result-rows">
+                  <div><dt data-i18n="calc1.r.base">거래금액</dt><dd id="feeBase">500,000,000원</dd></div>
+                  <div><dt data-i18n="calc1.r.rate">적용 상한요율</dt><dd id="feeRate">0.4%</dd></div>
+                  <div><dt data-i18n="calc1.r.limit">한도액</dt><dd id="feeLimit">없음</dd></div>
+                  <div><dt data-i18n="calc1.r.vat">부가세 (10%)</dt><dd id="feeVatAmt">0원</dd></div>
+                  <div class="total"><dt data-i18n="calc1.r.total">부가세 포함 합계</dt><dd id="feeTotal">2,000,000원</dd></div>
+                </dl>
+                <p class="result-note" id="feeNote" data-i18n="calc1.r.note">상한요율은 최대치입니다. 실제 중개보수는 이 금액 안에서 협의해 정합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 취득세 -->
+          <div class="panel" id="panel-acq" role="tabpanel" aria-labelledby="tab-acq" data-panel="acq" hidden>
+            <div class="calc-grid">
+              <form class="form-grid" id="acqForm" novalidate>
+                <div class="field">
+                  <label for="acqPrice" data-i18n="calc1.acq.price">취득가액</label>
+                  <div class="input-wrap">
+                    <input id="acqPrice" name="price" type="text" inputmode="numeric" autocomplete="off" value="600,000,000">
+                    <span class="unit">원</span>
+                  </div>
+                  <span class="hint" data-i18n="calc1.acq.price.hint">매매 실제 거래가액. 6억~9억 구간은 금액에 따라 세율이 올라갑니다</span>
+                </div>
+
+                <div class="field">
+                  <label for="acqHouses" data-i18n="calc1.acq.houses">취득 후 세대 주택 수</label>
+                  <div class="input-wrap">
+                    <select id="acqHouses">
+                      <option value="1" selected data-i18n="calc1.acq.houses.1">1주택</option>
+                      <option value="2" data-i18n="calc1.acq.houses.2">2주택</option>
+                      <option value="3" data-i18n="calc1.acq.houses.3">3주택</option>
+                      <option value="4" data-i18n="calc1.acq.houses.4">4주택 이상</option>
+                    </select>
+                  </div>
+                </div>
+
+                <label class="check" for="acqRegulated">
+                  <input type="checkbox" id="acqRegulated">
+                  <span data-i18n="calc1.acq.regulated">조정대상지역 주택입니다 (서울 전역, 경기 일부 등)</span>
+                </label>
+
+                <label class="check" for="acqOver85">
+                  <input type="checkbox" id="acqOver85">
+                  <span data-i18n="calc1.acq.over85">전용면적이 85㎡를 넘습니다 (농어촌특별세 대상)</span>
+                </label>
+
+                <div class="field">
+                  <label for="acqRelief" data-i18n="calc1.acq.relief">감면 적용</label>
+                  <div class="input-wrap">
+                    <select id="acqRelief">
+                      <option value="none" selected data-i18n="calc1.acq.relief.none">없음</option>
+                      <option value="first" data-i18n="calc1.acq.relief.first">생애최초 — 200만 원 공제</option>
+                      <option value="firstSmall" data-i18n="calc1.acq.relief.small">생애최초 소형·인구감소지역 — 300만 원 공제</option>
+                    </select>
+                  </div>
+                  <span class="hint" data-i18n="calc1.acq.relief.hint">본인·배우자 무주택, 12억 원 이하, 거주 목적일 때 (2028년 12월 31일까지)</span>
+                </div>
+              </form>
+
+              <div class="result" aria-live="polite">
+                <h4 data-i18n="calc1.result.title">계산 결과</h4>
+                <div class="result-primary">
+                  <span class="k" data-i18n="calc1.acq.r.primary">총 납부액 (취득세+지방교육세+농특세)</span>
+                  <span class="v" id="acqPrimary">6,600,000원</span>
+                  <span class="sub" id="acqSub">취득세율 1% · 실효 1.1%</span>
+                </div>
+                <dl class="result-rows">
+                  <div><dt data-i18n="calc1.acq.r.rate">적용 취득세율</dt><dd id="acqRate">1%</dd></div>
+                  <div><dt data-i18n="calc1.acq.r.tax">취득세</dt><dd id="acqTax">6,000,000원</dd></div>
+                  <div id="acqDeductRow" hidden><dt data-i18n="calc1.acq.r.deduct">생애최초 감면</dt><dd id="acqDeduct">0원</dd></div>
+                  <div><dt data-i18n="calc1.acq.r.edu">지방교육세</dt><dd id="acqEdu">600,000원</dd></div>
+                  <div id="acqRuralRow" hidden><dt data-i18n="calc1.acq.r.rural">농어촌특별세</dt><dd id="acqRural">0원</dd></div>
+                  <div class="total"><dt data-i18n="calc1.acq.r.total">합계</dt><dd id="acqTotal">6,600,000원</dd></div>
+                </dl>
+                <p class="result-note" data-i18n="calc1.acq.r.note">원 미만은 버림. 취득세 감면을 받아도 지방교육세는 줄지 않습니다. 실제 고지액은 위택스·지자체 기준으로 확인하세요.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 계산 기준 1 -->
+      <div class="prose" id="guides">
+        <h3 data-i18n="g1.fee.title">주택 중개보수 상한요율표 (2021.10.19 개정, 2026년 현행)</h3>
+        <p data-i18n="g1.fee.p1">중개보수는 공인중개사법 시행규칙 별표1이 정한 상한요율 안에서 시·도 조례로 정해집니다. 아래 표는 그 상한(한쪽이 부담하는 최대 금액)이고, 실제 금액은 이 안에서 개업공인중개사와 협의해 정합니다.</p>
+        <div class="table-scroll">
+          <table>
+            <caption data-i18n="g1.fee.caption">주택 중개보수 상한요율 — 부가세 별도, 원 미만 버림</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="g1.col.amount">거래금액</th>
+                <th scope="col" data-i18n="g1.col.sale">매매·교환</th>
+                <th scope="col" data-i18n="g1.col.lease">임대차(전세·월세)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="g1.tier.1">5천만 원 미만</td><td data-i18n="g1.fee.r1.sale">0.6% (한도 25만 원)</td><td data-i18n="g1.fee.r1.lease">0.5% (한도 20만 원)</td></tr>
+              <tr><td data-i18n="g1.tier.2">5천만 ~ 2억 원 미만</td><td data-i18n="g1.fee.r2.sale">0.5% (한도 80만 원)</td><td data-i18n="g1.fee.r2.lease">0.4% (한도 30만 원)</td></tr>
+              <tr><td>2억 ~ 6억 원 미만</td><td>0.4%</td><td>0.3%</td></tr>
+              <tr><td>6억 ~ 9억 원 미만</td><td>0.4%</td><td>0.4%</td></tr>
+              <tr><td>9억 ~ 12억 원 미만</td><td>0.5%</td><td>0.4%</td></tr>
+              <tr><td>12억 ~ 15억 원 미만</td><td>0.6%</td><td>0.5%</td></tr>
+              <tr><td data-i18n="g1.tier.7">15억 원 이상</td><td>0.7%</td><td>0.6%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li data-i18n="g1.fee.li1">월세는 <strong>보증금 + 월세 × 100</strong>을 거래금액으로 봅니다. 이 합계가 5천만 원 미만이면 <strong>월세 × 70</strong>으로 다시 계산합니다.</li>
+          <li data-i18n="g1.fee.li2">주택 외(상가·오피스텔·토지)는 <strong>0.9% 이내에서 협의</strong>합니다. 면적의 절반 이상이 주택이면 주택 요율을 씁니다.</li>
+          <li data-i18n="g1.fee.li3">중개사무소가 일반과세자면 부가세 10%가 따로 붙습니다.</li>
+        </ul>
+        <div class="callout" data-i18n="g1.fee.callout"><strong>경계 금액 주의.</strong> 매매 8억 9,900만 원은 0.4%(359만 6천 원)지만 9억 원은 0.5%(450만 원)입니다. 100만 원 차이로 보수가 90만 원 늘어나므로, 경계 근처 거래는 요율을 미리 협의해 두는 편이 좋습니다.</div>
+
+        <h4 data-i18n="g1.fee.quick.title">자주 찾는 금액의 상한 미리보기 (부가세 별도)</h4>
+        <div class="table-scroll">
+          <table>
+            <caption data-i18n="g1.fee.quick.caption">한쪽이 부담하는 최대 금액 — 2026년 요율 기준</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="g1.col.amount">거래금액</th>
+                <th scope="col" data-i18n="g1.col.sale">매매·교환</th>
+                <th scope="col" data-i18n="g1.col.lease">임대차(전세·월세)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="g1.amt.1">1억 원</td><td>500,000원</td><td>300,000원</td></tr>
+              <tr><td data-i18n="g1.amt.2">2억 원</td><td>800,000원</td><td>600,000원</td></tr>
+              <tr><td data-i18n="g1.amt.3">3억 원</td><td>1,200,000원</td><td>900,000원</td></tr>
+              <tr><td data-i18n="g1.amt.5">5억 원</td><td>2,000,000원</td><td>1,500,000원</td></tr>
+              <tr><td data-i18n="g1.amt.6">6억 원</td><td>2,400,000원</td><td>2,400,000원</td></tr>
+              <tr><td data-i18n="g1.amt.9">9억 원</td><td>4,500,000원</td><td>3,600,000원</td></tr>
+              <tr><td data-i18n="g1.amt.12">12억 원</td><td>7,200,000원</td><td>6,000,000원</td></tr>
+              <tr><td data-i18n="g1.amt.15">15억 원</td><td>10,500,000원</td><td>9,000,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 data-i18n="g1.acq.title">주택 취득세율과 지방교육세·농어촌특별세</h3>
+        <p data-i18n="g1.acq.p1">유상거래로 주택을 취득하면 지방세법 제11조제1항제8호의 세율이 적용됩니다. 6억 원 이하는 1%, 9억 원 초과는 3%이고, 6억~9억 구간은 금액에 따라 1%에서 3%로 올라갑니다.</p>
+        <div class="table-scroll">
+          <table>
+            <caption data-i18n="g1.acq.caption">취득가액별 취득세율과 부대 세목</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="g1.col.price">취득가액</th>
+                <th scope="col" data-i18n="g1.col.rate">취득세율</th>
+                <th scope="col" data-i18n="g1.col.edu">지방교육세</th>
+                <th scope="col" data-i18n="g1.col.rural">농특세 (85㎡ 초과)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="g1.acq.r1">6억 원 이하</td><td>1%</td><td>0.1%</td><td>0.2%</td></tr>
+              <tr><td data-i18n="g1.acq.r2">6억 ~ 9억 원</td><td>1.01 ~ 2.99%</td><td data-i18n="g1.acq.r2.edu">취득세율의 10%</td><td>0.2%</td></tr>
+              <tr><td data-i18n="g1.acq.r3">9억 원 초과</td><td>3%</td><td>0.3%</td><td>0.2%</td></tr>
+              <tr><td data-i18n="g1.acq.r4">조정대상지역 2주택</td><td>8%</td><td>0.4%</td><td>0.6%</td></tr>
+              <tr><td data-i18n="g1.acq.r5">조정대상지역 3주택 · 4주택 이상</td><td>12%</td><td>0.4%</td><td>1.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p data-i18n="g1.acq.p2">6억~9억 구간의 세율은 <strong>(취득가액 ÷ 3억 원 × 2 − 3)%</strong>로 계산하고 소수점 다섯째 자리에서 반올림해 넷째 자리까지 씁니다. 7억 원이면 1.6667%, 8억 원이면 2.3333%입니다. 85㎡ 이하 주택은 농어촌특별세가 비과세입니다.</p>
+        <p data-i18n="g1.acq.p3">1세대 2주택이 조정대상지역 주택을 사면 8%, 3주택이면 12%가 적용됩니다(일시적 2주택 제외). 생애최초 감면을 받으면 중과세율은 적용되지 않고, 산출된 취득세에서 200만 원(소형·인구감소지역 300만 원)을 뺍니다.</p>
+        <p data-i18n="g1.acq.p4">이 계산기에 반영하지 않은 것: 법인·증여·상속 취득, 시가표준액이 낮아 중과에서 빠지는 주택, 지자체 개별 감면, 국민주택채권 매입 부담, 등기·법무사 비용. 실제 고지액은 위택스에서 확인하세요.</p>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="mid" data-ad-label="AD">
+        <span class="ad-placeholder" data-i18n="ad.placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+      </div>
+
+      <!-- ============================== 계산기 2 ============================== -->
+      <article class="calc" id="calc-loan">
+        <div class="calc-head">
+          <span class="chip" data-i18n="calc2.chip">대출</span>
+          <h3 data-i18n="calc2.title">전세·주택담보대출 월 상환액·이자 계산기</h3>
+          <p data-i18n="calc2.lede">대출금액·금리·기간을 넣으면 상환 방식별 월 상환액과 총이자를 계산합니다. 전세자금대출처럼 이자만 내는 조건도 계산할 수 있습니다.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-grid">
+            <form class="form-grid" id="loanForm" novalidate>
+              <div class="field">
+                <label for="loanAmount" data-i18n="calc2.amount">대출금액</label>
+                <div class="input-wrap">
+                  <input id="loanAmount" type="text" inputmode="numeric" autocomplete="off" value="300,000,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="loanRate" data-i18n="calc2.rate">연 이자율</label>
+                <div class="input-wrap">
+                  <input id="loanRate" type="text" inputmode="decimal" autocomplete="off" value="4.0">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint" data-i18n="calc2.rate.hint">변동금리라면 현재 적용 금리를 넣어 보세요</span>
+              </div>
+              <div class="field">
+                <label for="loanTerm" data-i18n="calc2.term">상환 기간</label>
+                <div class="input-wrap">
+                  <input id="loanTerm" type="text" inputmode="numeric" autocomplete="off" value="30">
+                  <select id="loanTermUnit" aria-label="기간 단위">
+                    <option value="year" selected data-i18n="calc2.unit.year">년</option>
+                    <option value="month" data-i18n="calc2.unit.month">개월</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="loanMethod" data-i18n="calc2.method">상환 방식</label>
+                <div class="input-wrap">
+                  <select id="loanMethod">
+                    <option value="equal" selected data-i18n="calc2.method.equal">원리금균등분할상환</option>
+                    <option value="principal" data-i18n="calc2.method.principal">원금균등분할상환</option>
+                    <option value="interestOnly" data-i18n="calc2.method.interestOnly">만기일시상환 (이자만 납부)</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div class="result" aria-live="polite">
+              <h4 data-i18n="calc2.result.title">계산 결과</h4>
+              <div class="result-primary">
+                <span class="k" id="loanMonthlyLabel">매월 상환액</span>
+                <span class="v" id="loanMonthly">1,432,246원</span>
+                <span class="sub" id="loanRange">첫 달 1,432,246원 · 마지막 달 1,432,246원</span>
+              </div>
+              <dl class="result-rows">
+                <div><dt data-i18n="calc2.r.principal">대출 원금</dt><dd id="loanPrincipalOut">300,000,000원</dd></div>
+                <div><dt data-i18n="calc2.r.interest">총 이자</dt><dd id="loanInterestOut">215,608,519원</dd></div>
+                <div><dt data-i18n="calc2.r.total">총 상환액</dt><dd id="loanTotalOut">515,608,519원</dd></div>
+                <div><dt data-i18n="calc2.r.avg">월 평균 상환액</dt><dd id="loanAvgOut">1,432,246원</dd></div>
+              </dl>
+              <p class="result-note" data-i18n="calc2.r.note">거치기간·중도상환수수료·금리 변동은 반영하지 않은 계산입니다.</p>
+              <details class="schedule">
+                <summary data-i18n="calc2.schedule">상환 일정 보기</summary>
+                <div class="table-scroll">
+                  <table>
+                    <caption id="loanScheduleCaption">연도별 상환 요약</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col" data-i18n="calc2.col.period">구분</th>
+                        <th scope="col" data-i18n="calc2.col.payment">상환액</th>
+                        <th scope="col" data-i18n="calc2.col.interest">이자</th>
+                        <th scope="col" data-i18n="calc2.col.principal">원금</th>
+                        <th scope="col" data-i18n="calc2.col.balance">남은 원금</th>
+                      </tr>
+                    </thead>
+                    <tbody id="loanScheduleBody"></tbody>
+                  </table>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="prose">
+        <h3 data-i18n="g2.method.title">상환 방식 3가지, 총이자가 어떻게 달라지나요?</h3>
+        <p data-i18n="g2.method.p1">같은 3억 원을 4%, 30년으로 빌려도 상환 방식에 따라 첫 달 부담과 총이자가 크게 달라집니다. 원금을 빨리 갚을수록 이자가 줄어드는 구조이기 때문입니다.</p>
+        <div class="table-scroll">
+          <table>
+            <caption data-i18n="g2.method.caption">3억 원 · 연 4% · 30년 예시 (계산기 결과)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="g2.col.method">상환 방식</th>
+                <th scope="col" data-i18n="g2.col.first">첫 달 상환액</th>
+                <th scope="col" data-i18n="g2.col.total">총이자</th>
+                <th scope="col" data-i18n="g2.col.who">이런 경우에</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="g2.method.equal">원리금균등</td><td>1,432,246원</td><td>215,608,519원</td><td data-i18n="g2.method.equal.who">매달 같은 금액으로 관리하고 싶을 때</td></tr>
+              <tr><td data-i18n="g2.method.principal">원금균등</td><td>1,833,333원</td><td>180,500,000원</td><td data-i18n="g2.method.principal.who">초반 부담은 크지만 총이자를 아끼고 싶을 때</td></tr>
+              <tr><td data-i18n="g2.method.interestOnly">만기일시</td><td>1,000,000원</td><td>360,000,000원</td><td data-i18n="g2.method.interestOnly.who">전세대출처럼 만기에 원금을 한 번에 갚을 때</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li data-i18n="g2.method.li1"><strong>원리금균등</strong>은 매달 원금과 이자를 합친 금액이 같습니다. 계산이 단순하고 가계 부담이 일정합니다.</li>
+          <li data-i18n="g2.method.li2"><strong>원금균등</strong>은 원금을 매달 같은 금액으로 갚아 이자가 매달 줄어듭니다. 첫 달 부담이 가장 크고 총이자는 가장 적습니다.</li>
+          <li data-i18n="g2.method.li3"><strong>만기일시</strong>는 이자만 내다가 만기에 원금을 갚습니다. 전세자금대출이 대표적이고, 총이자는 가장 많습니다.</li>
+        </ul>
+        <p data-i18n="g2.method.p2">표의 총이자는 원금에 대한 이자만 계산한 값입니다. 실제로는 인지세, 보증료(전세보증금 반환보증·주택금융공사 보증), 중도상환수수료, 우대금리 조건이 붙을 수 있습니다. 금리가 변동되면 남은 원금에 바뀐 금리가 적용되므로, 상환액은 매년 다시 확인하는 편이 안전합니다.</p>
+        <p data-i18n="g2.method.p3">이 계산기는 원 단위로 반올림해 표시하고, 마지막 회차에서 남은 원금을 정리합니다. 그래서 마지막 달 상환액이 다른 달과 몇 원 차이 날 수 있습니다.</p>
+      </div>
+
+      <!-- ============================== 계산기 3 ============================== -->
+      <article class="calc" id="calc-savings">
+        <div class="calc-head">
+          <span class="chip" data-i18n="calc3.chip">저축</span>
+          <h3 data-i18n="calc3.title">예금·적금 이자·세후 실수령액 계산기</h3>
+          <p data-i18n="calc3.lede">목돈 예금과 매월 적금의 세전·세후 이자를 비교합니다. 이자소득세 15.4%를 반영해 실제 받는 금액을 보여 줍니다.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-grid">
+            <form class="form-grid" id="savForm" novalidate>
+              <div class="field">
+                <label for="savMode" data-i18n="calc3.mode">상품 유형</label>
+                <div class="input-wrap">
+                  <select id="savMode">
+                    <option value="deposit" selected data-i18n="calc3.mode.deposit">예금 (목돈 한 번)</option>
+                    <option value="installment" data-i18n="calc3.mode.installment">적금 (매월 납입)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field" id="savPrincipalWrap">
+                <label for="savPrincipal" data-i18n="calc3.principal">원금</label>
+                <div class="input-wrap">
+                  <input id="savPrincipal" type="text" inputmode="numeric" autocomplete="off" value="10,000,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field" id="savMonthlyWrap" hidden>
+                <label for="savMonthly" data-i18n="calc3.monthly">월 납입액</label>
+                <div class="input-wrap">
+                  <input id="savMonthly" type="text" inputmode="numeric" autocomplete="off" value="500,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="savRate" data-i18n="calc3.rate">연 이자율</label>
+                <div class="input-wrap">
+                  <input id="savRate" type="text" inputmode="decimal" autocomplete="off" value="3.5">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint" data-i18n="calc3.rate.hint">우대금리 포함 최종 금리를 넣으면 실제에 가깝습니다</span>
+              </div>
+              <div class="field">
+                <label for="savTerm" data-i18n="calc3.term">기간</label>
+                <div class="input-wrap">
+                  <input id="savTerm" type="text" inputmode="numeric" autocomplete="off" value="12">
+                  <span class="unit">개월</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="savCompound" data-i18n="calc3.compound">이자 방식</label>
+                <div class="input-wrap">
+                  <select id="savCompound">
+                    <option value="simple" selected data-i18n="calc3.compound.simple">단리 (은행 일반)</option>
+                    <option value="monthly" data-i18n="calc3.compound.monthly">월복리 (파킹통장 등)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="savTax" data-i18n="calc3.tax">과세</label>
+                <div class="input-wrap">
+                  <select id="savTax">
+                    <option value="15.4" selected data-i18n="calc3.tax.taxed">일반과세 15.4%</option>
+                    <option value="0" data-i18n="calc3.tax.free">비과세 (종합저축 등)</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div class="result" aria-live="polite">
+              <h4 data-i18n="calc3.result.title">계산 결과</h4>
+              <div class="result-primary">
+                <span class="k" data-i18n="calc3.r.primary">만기 수령액 (세후)</span>
+                <span class="v" id="savMaturity">10,296,100원</span>
+                <span class="sub" id="savSub">세후 이자 296,100원</span>
+              </div>
+              <dl class="result-rows">
+                <div><dt data-i18n="calc3.r.principal">납입 원금 합계</dt><dd id="savPrincipalOut">10,000,000원</dd></div>
+                <div><dt data-i18n="calc3.r.gross">세전 이자</dt><dd id="savGross">350,000원</dd></div>
+                <div><dt data-i18n="calc3.r.tax">이자소득세 (15.4%)</dt><dd id="savTaxOut">53,900원</dd></div>
+                <div><dt data-i18n="calc3.r.net">세후 이자</dt><dd id="savNet">296,100원</dd></div>
+                <div class="total"><dt data-i18n="calc3.r.total">만기 수령액</dt><dd id="savTotal">10,296,100원</dd></div>
+              </dl>
+              <p class="result-note" data-i18n="calc3.r.note">적금은 매월 초 납입·만기 해지를 가정합니다. 우대조건 미충족, 중도해지(약정금리 적용)는 반영하지 않습니다.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="prose">
+        <h3 data-i18n="g3.diff.title">예금과 적금, 같은 금리인데 이자가 두 배 넘게 차이 나는 이유</h3>
+        <p data-i18n="g3.diff.p1">예금은 목돈을 한 번 맡기고 만기에 원금과 이자를 받습니다. 적금은 매달 나눠 넣기 때문에, 첫 달에 넣은 돈만 만기까지 이자가 붙고 마지막 달에 넣은 돈은 한 달치 이자만 붙습니다. 그래서 <strong>월 50만 원씩 1년 적금의 이자는 1년 만기 600만 원 예금의 이자와 같지 않습니다.</strong></p>
+        <div class="table-scroll">
+          <table>
+            <caption data-i18n="g3.diff.caption">연 3.5% · 12개월 예시 (단리, 세전)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="g3.col.kind">구분</th>
+                <th scope="col" data-i18n="g3.col.principal">납입 원금</th>
+                <th scope="col" data-i18n="g3.col.interest">세전 이자</th>
+                <th scope="col" data-i18n="g3.col.net">세후 이자</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td data-i18n="g3.row.deposit">예금 1,000만 원</td><td>10,000,000원</td><td>350,000원</td><td>296,100원</td></tr>
+              <tr><td data-i18n="g3.row.installment">적금 월 50만 원</td><td>6,000,000원</td><td>113,750원</td><td>96,233원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 data-i18n="g3.tax.title">이자에 붙는 세금 15.4%</h3>
+        <p data-i18n="g3.tax.p1">이자소득에는 이자소득세 14%와 지방소득세 1.4%가 붙어 <strong>세율 15.4%</strong>가 됩니다. 1,000만 원 예금에서 35만 원 이자가 나오면 53,900원을 떼고 296,100원을 받습니다. 은행이 원천징수하므로 따로 신고하지 않아도 됩니다.</p>
+        <ul>
+          <li data-i18n="g3.tax.li1"><strong>비과세 종합저축</strong>: 만 65세 이상, 장애인, 독립유공자 등이 가입하면 5,000만 원까지 이자소득세가 면제됩니다. 계산기의 과세 항목을 '비과세'로 바꾸면 결과를 비교할 수 있습니다.</li>
+          <li data-i18n="g3.tax.li2"><strong>금융소득종합과세</strong>: 이자·배당이 연 2,000만 원을 넘으면 다른 소득과 합쳐 누진세율로 과세됩니다. 큰 목돈 예금은 이 기준을 넘지 않는지 확인하세요.</li>
+          <li data-i18n="g3.tax.li3"><strong>중도해지</strong>: 만기 전에 깨면 약정금리가 아니라 중도해지금리가 적용되어 이자가 크게 줄어듭니다.</li>
+        </ul>
+        <p data-i18n="g3.tax.p2">월복리는 이자에 다시 이자가 붙는 방식이라 같은 금리에서 단리보다 유리합니다. 다만 예금은 만기 일시지급이 일반적이고, 월복리는 파킹통장·CMA처럼 잔액에 매일 이자가 쌓이는 상품에서 주로 쓰입니다. 적금에서 월복리를 고르면 매달 납입한 금액에 월 단위로 이자가 붙는 것으로 계산합니다. 1년 단위로 이자를 굴리는 연복리 상품은 월복리를 골라 계산하면 사실상 같은 값이 나옵니다.</p>
+      </div>
+
+      <div class="prose">
+        <h3 data-i18n="faq.title">자주 묻는 질문</h3>
+        <div class="faq">
+          <details>
+            <summary data-i18n="faq.q1">중개보수를 상한요율보다 많이 냈는데 돌려받을 수 있나요?</summary>
+            <p data-i18n="faq.a1">상한을 넘겨 받은 중개보수는 초과분을 반환받을 수 있습니다. 공인중개사법이 상한을 정하고 있고 초과 부분은 효력이 없기 때문입니다. 영수증과 중개대상물 확인·설명서를 챙겨 개업공인중개사에게 반환을 요구하고, 응하지 않으면 중개사무소 등록 관청(시·군·구)에 신고할 수 있습니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q2">전세 계약 중개보수는 누가 내나요?</summary>
+            <p data-i18n="faq.a2">집주인과 세입자가 각각 부담합니다. 중개보수는 중개의뢰인 쌍방이 상한요율 범위 안에서 각각 협의해 지급합니다. 계산기의 결과는 한쪽이 부담하는 최대 금액이므로, 두 사람이 낸다면 합계는 최대 그 두 배가 됩니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q3">취득세는 언제까지 내야 하나요?</summary>
+            <p data-i18n="faq.a3">유상거래로 주택을 취득하면 취득일부터 60일 이내에 신고·납부합니다. 잔금일과 등기 접수일 중 먼저 도래한 날을 취득일로 보는 경우가 많고, 기한을 넘기면 무신고 가산세가 붙을 수 있습니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q4">생애최초 감면은 12억 원이 넘는 집도 받을 수 있나요?</summary>
+            <p data-i18n="faq.a4">받을 수 없습니다. 취득당시가액 12억 원 이하 주택이 대상이고, 본인과 배우자 모두 주택 소유 이력이 없어야 하며, 취득일부터 3년 안에 팔거나 임대하면 감면세액을 추징합니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q5">대출을 중간에 갚으면 이자가 줄어드나요?</summary>
+            <p data-i18n="faq.a5">원리금균등·원금균등은 남은 원금에만 이자가 붙으므로 중도상환하면 총이자가 줄어듭니다. 다만 중도상환수수료가 남아 있을 수 있고, 만기일시 방식은 원금을 갚기 전까지 이자가 그대로 발생합니다. 이 계산기는 중도상환을 반영하지 않습니다.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq.q6">계산 결과가 실제 고지서·은행 금액과 다른 이유는 무엇인가요?</summary>
+            <p data-i18n="faq.a6">시·도 조례, 개별 감면, 시가표준액, 반올림·절사 방식, 금리 변동과 우대금리, 중도상환수수료처럼 계산기에 넣지 않은 조건이 있기 때문입니다. 결과는 2026년 현행 법령의 표준 요율을 적용한 참고값입니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom" data-ad-label="AD">
+        <span class="ad-placeholder" data-i18n="ad.placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">머니계산소</p>
+        <p data-i18n="footer.desc">부동산 거래 비용과 금융 이자를 법령·표준 요율로 계산하는 무료 도구입니다. 계산 결과는 참고용이며 법적·세무적 효력이 없습니다.</p>
+      </div>
+      <div>
+        <h3 data-i18n="footer.menu">바로가기</h3>
+        <ul>
+          <li><a href="index.html" data-i18n="footer.link.calc">계산기 3종</a></li>
+          <li><a href="about.html" data-i18n="footer.link.about">사이트 소개</a></li>
+          <li><a href="privacy.html" data-i18n="footer.link.privacy">개인정보처리방침</a></li>
+          <li><a href="contact.html" data-i18n="footer.link.contact">문의하기</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-i18n="footer.info">안내</h3>
+        <ul>
+          <li><a href="about.html#basis" data-i18n="footer.link.basis">계산 기준과 출처</a></li>
+          <li><a href="about.html#disclaimer" data-i18n="footer.link.disclaimer">면책 고지</a></li>
+          <li><span data-i18n="footer.updated">최종 업데이트 2026년 12월 9일</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 머니계산소 · MoneyCalc</span>
+      <span data-i18n="footer.contact">문의: <a href="contact.html">contact 페이지</a></span>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p class="noscript" data-i18n="noscript">계산기를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 계산 기준과 요율표는 JavaScript 없이도 볼 수 있습니다.</p></div></noscript>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/calc-core.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
