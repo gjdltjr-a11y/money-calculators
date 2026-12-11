@@ -1,0 +1,34 @@
+{
+  "name": "정부동산 공실·매물장",
+  "short_name": "정부동산 매물장",
+  "description": "정부동산중개 직원 전용 공실·매물 관리 앱 — PC와 모바일에서 함께 쓰는 사내 매물장",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#12305c",
+  "theme_color": "#12305c",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "매물 등록",
+      "short_name": "등록",
+      "url": "./index.html?action=new",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "손님 장바구니",
+      "short_name": "브리핑",
+      "url": "./index.html?action=cart",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

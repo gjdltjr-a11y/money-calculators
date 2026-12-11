@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>정부동산 공실·매물장</title>
+<meta name="description" content="정부동산중개 직원 전용 공실·매물 관리 웹앱 (PC·모바일)" />
+<meta name="theme-color" content="#12305c" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="정부동산" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= 잠금 화면 ================= -->
+<div id="lockScreen" class="lock">
+  <div class="lock-card">
+    <div class="lock-brand">
+      <img src="icons/icon-192.png" alt="" class="lock-logo" />
+      <div>
+        <div class="lock-title">정부동산<span>공실·매물장</span></div>
+        <div class="lock-sub">직원 전용 · 접속 코드를 입력하세요</div>
+      </div>
+    </div>
+    <form id="lockForm" autocomplete="off">
+      <input id="lockInput" class="lock-input" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="8" placeholder="접속 코드" aria-label="접속 코드" />
+      <div id="lockError" class="lock-error" role="alert"></div>
+      <div class="keypad" id="keypad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="key-sub">지우기</button>
+        <button type="button" data-key="0">0</button>
+        <button type="button" data-key="back" class="key-sub" aria-label="한 글자 지우기">⌫</button>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">열기</button>
+    </form>
+    <p class="lock-foot">기본 코드는 <b>1015</b> 입니다. 설정에서 바꿀 수 있습니다.</p>
+  </div>
+</div>
+
+<!-- ================= 앱 ================= -->
+<div id="app" class="app" hidden>
+
+  <header class="topbar">
+    <button class="brand" id="brandHome" title="매물 목록">
+      <span class="brand-mark">정</span>
+      <span class="brand-text">
+        <b>정부동산</b>
+        <small>공실·매물장</small>
+      </span>
+    </button>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.25 4.24 1.4-1.4-4.24-4.25A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+      <input id="searchInput" type="search" placeholder="건물명·주소·호수·메모 검색" aria-label="매물 검색" />
+    </div>
+
+    <div class="top-actions">
+      <span id="syncDot" class="sync-dot" title="로컬 저장" hidden></span>
+      <button class="btn btn-ghost btn-icon" id="btnCart" title="손님 장바구니">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h-2a1 1 0 0 0 0 2h1.3l2.2 9.2A2 2 0 0 0 10.44 17H18a1 1 0 0 0 0-2h-7.56l-.24-1H18a2 2 0 0 0 1.94-1.5l1.5-6A1 1 0 0 0 20.47 5H6.7L6.4 4.3A2 2 0 0 0 4.5 3H3a1 1 0 0 0 0 2h1.5ZM8 19.5A1.5 1.5 0 1 0 8 22.5a1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+        <span class="badge" id="cartBadge" hidden>0</span>
+      </button>
+      <button class="btn btn-ghost btn-icon" id="btnSettings" title="설정">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm0 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z"/><path d="M19.4 13a7.7 7.7 0 0 0 .05-.99c0-.34-.02-.67-.05-1l1.6-1.24a.6.6 0 0 0 .14-.77l-1.9-3.28a.6.6 0 0 0-.73-.26l-1.9.76a7.6 7.6 0 0 0-1.72-.99l-.29-2.02a.6.6 0 0 0-.6-.51h-3.8a.6.6 0 0 0-.6.51l-.29 2.02c-.62.24-1.2.58-1.72.99l-1.9-.76a.6.6 0 0 0-.73.26l-1.9 3.28a.6.6 0 0 0 .14.77L4.6 11.01a7.7 7.7 0 0 0 0 1.99L3 14.24a.6.6 0 0 0-.14.77l1.9 3.28c.15.26.46.37.73.26l1.9-.76c.52.41 1.1.75 1.72.99l.29 2.02c.05.3.3.51.6.51h3.8c.3 0 .55-.22.6-.51l.29-2.02c.62-.24 1.2-.58 1.72-.99l1.9.76c.27.11.58 0 .73-.26l1.9-3.28a.6.6 0 0 0-.14-.77L19.4 13Z" opacity=".55"/></svg>
+      </button>
+      <button class="btn btn-primary hide-sm" id="btnNewTop">
+        <span class="plus">＋</span> 매물 등록
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- 좌: 필터 + 목록 -->
+    <section class="list-pane" id="listPane">
+      <div class="list-head">
+        <div class="list-count">
+          <b id="statTotal">0</b>건
+          <span class="list-count-sub" id="statSub"></span>
+        </div>
+        <div class="list-head-actions">
+          <button class="btn btn-soft btn-sm" id="btnFilterMobile">
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M3 5h18v2H3V5Zm3 6h12v2H6v-2Zm4 6h4v2h-4v-2Z"/></svg>
+            필터 <span class="dot-active" id="filterDot" hidden></span>
+          </button>
+          <select id="sortSelect" class="select select-sm" aria-label="정렬">
+            <option value="recent">최근 등록</option>
+            <option value="deposit">보증금 낮은순</option>
+            <option value="rent">월세 낮은순</option>
+            <option value="vacant">공실확인 최신</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters" id="filters">
+        <div class="filter-group">
+          <span class="filter-label">지역</span>
+          <div class="chips" id="chipGu"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">매물</span>
+          <div class="chips" id="chipType"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">거래</span>
+          <div class="chips" id="chipDeal"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">상태</span>
+          <div class="chips" id="chipStatus"></div>
+        </div>
+        <div class="filter-group filter-price">
+          <span class="filter-label">가격 상한 (만원)</span>
+          <div class="price-inputs">
+            <label>보증금 <input id="maxDeposit" type="number" min="0" step="100" inputmode="numeric" placeholder="제한없음" /></label>
+            <label>월세 <input id="maxRent" type="number" min="0" step="10" inputmode="numeric" placeholder="제한없음" /></label>
+          </div>
+        </div>
+        <button class="btn btn-text btn-sm filter-reset" id="btnResetFilters">필터 초기화</button>
+        <button class="btn btn-primary btn-block filter-apply" id="btnApplyFilter">결과 보기 <b id="filterApplyCount"></b></button>
+      </div>
+
+      <div class="listing-scroll">
+        <div id="listingList" class="listing-list"></div>
+      </div>
+    </section>
+
+    <!-- 우: 상세 -->
+    <section class="detail-pane" id="detailPane">
+      <div id="detailBody" class="detail-body"></div>
+    </section>
+  </main>
+
+  <!-- 모바일 하단 탭 -->
+  <nav class="tabbar" id="tabbar">
+    <button class="tab is-active" data-tab="list">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4V5Zm0 6h16v2H4v-2Zm0 6h10v2H4v-2Z"/></svg><span>매물</span>
+    </button>
+    <button class="tab" data-tab="new">
+      <span class="tab-fab">＋</span><span>등록</span>
+    </button>
+    <button class="tab" data-tab="cart">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H5a1 1 0 0 0 0 2h1.3l2.2 9.2A2 2 0 0 0 10.44 17H18a1 1 0 0 0 0-2h-7.56l-.24-1H18a2 2 0 0 0 1.94-1.5l1.5-6A1 1 0 0 0 20.47 5H6.7l-.3-.7A2 2 0 0 0 4.5 3H3a1 1 0 0 0 0 2h1.5ZM8 19.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm9 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
+      <span>장바구니</span><span class="tab-badge" id="tabCartBadge" hidden>0</span>
+    </button>
+    <button class="tab" data-tab="settings">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Zm0 2a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Z" opacity=".7"/><path d="M3 5h18v2H3V5Zm0 6h18v2H3v-2Zm0 6h12v2H3v-2Z"/></svg>
+      <span>설정</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ================= 패널(장바구니/설정) 공통 스크림 ================= -->
+<div id="scrim" class="scrim" hidden></div>
+
+<!-- ================= 장바구니 패널 ================= -->
+<aside id="cartPanel" class="panel" hidden aria-label="손님 장바구니">
+  <div class="panel-head">
+    <div>
+      <h2>손님 장바구니</h2>
+      <p class="panel-sub">고른 매물로 손님용 브리핑을 만듭니다</p>
+    </div>
+    <button class="btn btn-ghost btn-icon" data-close-panel="cart" aria-label="닫기">✕</button>
+  </div>
+
+  <div class="panel-body">
+    <div class="cart-top">
+      <select id="cartSelect" class="select" aria-label="손님 선택"></select>
+      <button class="btn btn-soft btn-sm" id="btnNewCart">＋ 새 손님</button>
+    </div>
+    <div class="cart-meta" id="cartMeta"></div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-add">
+      <label class="field-label" for="cartAddSelect">관심 매물 담기</label>
+      <div class="row">
+        <select id="cartAddSelect" class="select"></select>
+        <button class="btn btn-soft" id="btnCartAdd">담기</button>
+      </div>
+    </div>
+
+    <div class="brief-box">
+      <div class="brief-head">
+        <h3>브리핑 미리보기</h3>
+        <label class="toggle"><input type="checkbox" id="briefMemo" /> 메모 포함</label>
+      </div>
+      <pre id="briefPreview" class="brief-preview"></pre>
+      <p class="hint">집주인·관리인 연락처와 현관/호실 비밀번호는 자동으로 가려집니다.</p>
+      <div class="brief-actions">
+        <button class="btn btn-primary btn-block" id="btnCopyBrief">브리핑 텍스트 복사</button>
+        <button class="btn btn-soft btn-block" id="btnShareBrief">카톡·문자로 공유</button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ================= 설정 패널 ================= -->
+<aside id="settingsPanel" class="panel" hidden aria-label="설정">
+  <div class="panel-head">
+    <div>
+      <h2>설정</h2>
+      <p class="panel-sub">접속 코드 · 데이터 · 실시간 공유</p>
+    </div>
+    <button class="btn btn-ghost btn-icon" data-close-panel="settings" aria-label="닫기">✕</button>
+  </div>
+
+  <div class="panel-body">
+    <section class="set-block">
+      <h3>사내 접속 코드</h3>
+      <p class="hint">직원에게 알려 줄 4~8자리 숫자입니다. 이 브라우저 세션 동안만 유지됩니다.</p>
+      <div class="row">
+        <input id="pcCurrent" class="input" type="password" inputmode="numeric" placeholder="현재 코드" />
+        <input id="pcNew" class="input" type="password" inputmode="numeric" placeholder="새 코드 (4~8자리)" />
+      </div>
+      <button class="btn btn-soft btn-block" id="btnChangePass">접속 코드 변경</button>
+    </section>
+
+    <section class="set-block">
+      <h3>데이터 백업 · 복원</h3>
+      <p class="hint">매물 전체를 JSON 파일로 저장합니다. 카톡으로 주고받아 직원과 맞출 수 있습니다.</p>
+      <div class="row">
+        <button class="btn btn-soft" id="btnExport">JSON 내보내기</button>
+        <button class="btn btn-soft" id="btnImport">JSON 불러오기</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </div>
+      <div class="row">
+        <button class="btn btn-text btn-sm" id="btnSeed">예시 매물 다시 넣기</button>
+        <button class="btn btn-text btn-sm danger" id="btnWipe">전체 삭제</button>
+      </div>
+    </section>
+
+    <section class="set-block">
+      <h3>실시간 공유 (Supabase 무료)</h3>
+      <p class="hint">Project URL과 anon key를 넣으면 전 직원이 같은 매물장을 실시간으로 봅니다. 넣지 않으면 이 기기에만 저장됩니다.</p>
+      <div class="field">
+        <label class="field-label" for="sbUrl">Project URL</label>
+        <input id="sbUrl" class="input" type="url" placeholder="https://xxxx.supabase.co" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="sbKey">Anon public key</label>
+        <input id="sbKey" class="input" type="password" placeholder="eyJhbGciOi..." autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="row">
+        <button class="btn btn-primary" id="btnSbConnect">연결</button>
+        <button class="btn btn-soft" id="btnSbDisconnect">해제</button>
+      </div>
+      <div id="sbStatus" class="sb-status">연결 안 됨 · 이 기기에만 저장</div>
+
+      <details class="sql-details">
+        <summary>Supabase 테이블 SQL 보기 · 복사</summary>
+        <p class="hint">Supabase → SQL Editor 에 붙여넣고 실행하세요. 한 번만 하면 됩니다.</p>
+        <pre id="sqlText" class="sql-pre"></pre>
+        <button class="btn btn-soft btn-sm btn-block" id="btnCopySql">SQL 복사</button>
+      </details>
+      <p class="hint warn">anon key는 앱에 들어가는 공개 키입니다. 테이블 정책을 열어 두므로 URL과 키는 직원에게만 공유하세요.</p>
+    </section>
+
+    <section class="set-block">
+      <h3>앱처럼 설치</h3>
+      <ul class="howto">
+        <li><b>아이폰</b> 사파리 → 공유 → <b>홈 화면에 추가</b></li>
+        <li><b>안드로이드</b> 크롬 → ⋮ → <b>홈 화면에 추가</b></li>
+        <li><b>PC</b> 크롬 주소창 오른쪽 설치 아이콘 → 바탕화면 앱</li>
+      </ul>
+      <button class="btn btn-soft btn-block" id="btnInstall">설치 안내 다시 보기</button>
+    </section>
+
+    <section class="set-block set-about">
+      <div class="row between">
+        <span class="hint">정부동산 공실·매물장 v<span id="appVer">1.0.0</span></span>
+        <button class="btn btn-text btn-sm" id="btnLock">잠그기</button>
+      </div>
+      <p class="hint">데이터는 이 기기 브라우저에 저장됩니다. 기기를 바꾸면 JSON 백업으로 옮기세요.</p>
+    </section>
+  </div>
+</aside>
+
+<!-- ================= 매물 등록/수정 모달 ================= -->
+<div id="formModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="formTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 id="formTitle">매물 등록</h2>
+      <button class="btn btn-ghost btn-icon" id="formClose" aria-label="닫기">✕</button>
+    </div>
+    <form id="listingForm" class="modal-body" autocomplete="off">
+      <input type="hidden" id="fId" />
+      <div class="grid-3">
+        <label class="field"><span class="field-label">지역(구)</span><select id="fGu" class="select" required></select></label>
+        <label class="field"><span class="field-label">매물유형</span><select id="fType" class="select" required></select></label>
+        <label class="field"><span class="field-label">거래유형</span><select id="fDeal" class="select" required></select></label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span class="field-label">건물명</span><input id="fBuilding" class="input" placeholder="예) 신림 더블루빌" required /></label>
+        <label class="field"><span class="field-label">상태</span><select id="fStatus" class="select"></select></label>
+      </div>
+      <label class="field"><span class="field-label">주소</span><input id="fAddress" class="input" placeholder="예) 관악구 신림동 1532-4" /></label>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">호수</span><input id="fUnit" class="input" placeholder="예) 302호" /></label>
+        <label class="field"><span class="field-label">층</span><input id="fFloor" class="input" placeholder="예) 3층" /></label>
+      </div>
+
+      <div class="grid-3">
+        <label class="field"><span class="field-label" id="lblDeposit">보증금 (만원)</span><input id="fDeposit" class="input" type="number" min="0" step="100" inputmode="numeric" placeholder="1000" /></label>
+        <label class="field" id="wrapRent"><span class="field-label">월세 (만원)</span><input id="fRent" class="input" type="number" min="0" step="5" inputmode="numeric" placeholder="55" /></label>
+        <label class="field" id="wrapMaint"><span class="field-label">관리비 (만원)</span><input id="fMaint" class="input" type="number" min="0" step="1" inputmode="numeric" placeholder="6" /></label>
+      </div>
+      <label class="field"><span class="field-label">관리비 포함 내역</span><input id="fMaintItems" class="input" placeholder="예) 수도·인터넷 포함 / 전기 별도" /></label>
+
+      <div class="grid-2">
+        <label class="field"><span class="field-label">현관 비밀번호</span><input id="fDoorPw" class="input" placeholder="예) 1234*" /></label>
+        <label class="field"><span class="field-label">호실 비밀번호</span><input id="fUnitPw" class="input" placeholder="예) 5678#" /></label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span class="field-label">임대인</span><input id="fLandlordName" class="input" placeholder="이름" /></label>
+        <label class="field"><span class="field-label">임대인 연락처</span><input id="fLandlordPhone" class="input" type="tel" placeholder="010-0000-0000" /></label>
+      </div>
+      <div class="grid-2">
+        <label class="field"><span class="field-label">관리인</span><input id="fManagerName" class="input" placeholder="이름" /></label>
+        <label class="field"><span class="field-label">관리인 연락처</span><input id="fManagerPhone" class="input" type="tel" placeholder="010-0000-0000" /></label>
+      </div>
+
+      <div class="grid-2">
+        <label class="field"><span class="field-label">공실확인일</span><input id="fVacantAt" class="input" type="date" /></label>
+        <label class="field"><span class="field-label">담당자</span><input id="fAgent" class="input" placeholder="예) 김민수" /></label>
+      </div>
+
+      <div class="field">
+        <span class="field-label">옵션</span>
+        <div class="chips chips-wrap" id="fOptions"></div>
+      </div>
+
+      <label class="field"><span class="field-label">메모</span><textarea id="fMemo" class="input textarea" rows="3" placeholder="특이사항·조건·손님 반응 등"></textarea></label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="formCancel">취소</button>
+        <button type="submit" class="btn btn-primary" id="formSave">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ================= 손님 이름 모달 ================= -->
+<div id="nameModal" class="modal" hidden role="dialog" aria-modal="true">
+  <div class="modal-card modal-sm">
+    <div class="modal-head"><h2 id="nameModalTitle">새 손님</h2><button class="btn btn-ghost btn-icon" id="nameClose" aria-label="닫기">✕</button></div>
+    <form id="nameForm" class="modal-body">
+      <label class="field"><span class="field-label">손님 이름 / 메모</span>
+        <input id="nameInput" class="input" placeholder="예) 김○○ (관악 원룸 1000/55)" required /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-soft" id="nameCancel">취소</button>
+        <button type="submit" class="btn btn-primary">저장</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
