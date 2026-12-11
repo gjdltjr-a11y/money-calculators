@@ -325,15 +325,36 @@ alter publication supabase_realtime add table public.listings;`;
   /* ---------------- 렌더: 상세 ---------------- */
   function findListing(id) { return state.listings.find(l => l.id === id) || null; }
 
+  function dashHTML() {
+    const all = state.listings;
+    const avail = all.filter(l => l.status === '계약가능').length;
+    const prog = all.filter(l => l.status === '계약중').length;
+    const need = all.filter(l => l.status === '계약가능' && (!l.vacantAt || isStale(l.vacantAt))).length;
+    const d = new Date();
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+    return `<div class="dash">
+      <div class="dash-eyebrow">정부동산중개 · 공실·매물장</div>
+      <h2 class="dash-title">오늘의 매물장</h2>
+      <p class="dash-sub">${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 ${days[d.getDay()]}요일</p>
+      <div class="dash-grid">
+        <div class="dash-card"><span>전체 매물</span><b>${all.length}</b></div>
+        <div class="dash-card green"><span>계약가능</span><b>${avail}</b></div>
+        <div class="dash-card amber"><span>계약중</span><b>${prog}</b></div>
+        <div class="dash-card"><span>공실확인 필요</span><b>${need}</b><small>7일 지난 매물</small></div>
+      </div>
+      <div class="dash-tip">왼쪽 목록에서 매물을 누르면 <b>비밀번호·연락처</b>까지 볼 수 있습니다. 매물 카드의 <b>♡</b>로 손님 장바구니에 담으면 <b>손님용 브리핑 글</b>이 바로 만들어집니다.</div>
+      <div class="dash-actions">
+        <button class="btn btn-primary" data-act="new">＋ 매물 등록</button>
+        <button class="btn btn-soft" data-act="open-cart">손님 장바구니 열기</button>
+      </div>
+    </div>`;
+  }
+
   function renderDetail() {
     const l = findListing(state.selectedId);
     const box = $('#detailBody');
     if (!l) {
-      box.innerHTML = `
-        <div class="detail-empty">
-          <div class="big"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h6v-6h2v6h6v-9h3L12 3Z"/></svg></div>
-          <div><b style="color:var(--ink);font-size:15px">매물을 선택하세요</b><br>왼쪽 목록에서 매물을 누르면 상세 정보와<br>비밀번호·연락처를 볼 수 있습니다.</div>
-        </div>`;
+      box.innerHTML = dashHTML();
       return;
     }
     const sc = STATUS_CLASS[l.status] || 'available';
@@ -1079,6 +1100,7 @@ alter publication supabase_realtime add table public.listings;`;
       const act = el.dataset.act, id = el.dataset.id;
       switch (act) {
         case 'select': selectListing(id); break;
+        case 'open-cart': openPanel('cart'); break;
         case 'new': openForm(); break;
         case 'edit': openForm(id); break;
         case 'dup': duplicateListing(id); break;
