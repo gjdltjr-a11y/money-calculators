@@ -1,5 +1,5 @@
 /* 정부동산 사내 메신저 — service worker */
-const CACHE = 'jung-talk-v2';
+const CACHE = 'jung-talk-v3';
 const SHELL = [
   './index.html',
   './styles.css',
@@ -16,7 +16,7 @@ const SHELL = [
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE)
-      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(u))))
+      .then((c) => Promise.allSettled(SHELL.map((u) => c.add(new Request(u, { cache: 'reload' })))))
       .then(() => self.skipWaiting()),
   );
 });
