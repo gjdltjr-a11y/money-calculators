@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 재물운·건강운 & 오늘의 타로 | 꼬마별잡화</title>
+  <meta name="description" content="생년월일로 보는 2027년 재물운·건강운과 22장 메이저 아르카나 오늘의 타로. 무료로 확인하고 2027년 행운 캘린더까지 챙겨 보세요." />
+  <style>
+    :root {
+      --bg: #0f1221;
+      --card: #171b31;
+      --card-2: #1f2542;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f5ff;
+      --muted: #a6b0d0;
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.14);
+      --mint: #5de0b6;
+      --accent: #7c8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at top, #1d2346 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 64px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .topbar a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .topbar a:hover { color: var(--text); }
+    .hero {
+      text-align: center;
+      padding: 24px 16px 20px;
+      background: linear-gradient(135deg, rgba(124, 140, 255, 0.14), rgba(245, 196, 81, 0.08));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.3;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      padding: 13px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+    .tab-btn.active {
+      background: var(--card-2);
+      color: var(--gold);
+      border-color: rgba(245, 196, 81, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .panel.active { display: block; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #101426;
+      color: var(--text);
+      font-size: 15px;
+    }
+    .primary-btn {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f5c451, #e59b2d);
+      color: #161822;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .primary-btn:hover { filter: brightness(1.04); }
+    .tarot-deck {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin: 16px 0;
+    }
+    @media (max-width: 520px) {
+      .tarot-deck { grid-template-columns: repeat(4, 1fr); }
+    }
+    .tarot-card-back {
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      background: linear-gradient(155deg, #252c54, #141830);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: transform 0.16s, border-color 0.16s;
+      user-select: none;
+    }
+    .tarot-card-back:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+    }
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--card-2);
+      border: 1px solid rgba(245, 196, 81, 0.3);
+    }
+    .result-box.show { display: block; }
+    .result-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 0 0 8px;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .metric {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .metric span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .metric strong {
+      font-size: 16px;
+      color: var(--mint);
+    }
+    .tip-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: #e4e8ff;
+      font-size: 14px;
+    }
+    .tip-list li { margin-bottom: 6px; }
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .ghost-btn {
+      padding: 9px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .support-card {
+      background: linear-gradient(135deg, rgba(93, 224, 182, 0.12), rgba(124, 140, 255, 0.12));
+      border: 1px solid rgba(93, 224, 182, 0.35);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .support-card h2 {
+      margin: 0 0 6px;
+      font-size: 17px;
+      color: var(--mint);
+    }
+    .support-card p {
+      margin: 0 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 520px) {
+      .btn-row { grid-template-columns: 1fr; }
+    }
+    .link-btn {
+      display: block;
+      text-align: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .kofi-btn {
+      background: #ff5e5b;
+      color: #fff;
+    }
+    .ctee-btn {
+      background: #2b325c;
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+    .goods-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .goods-card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+    }
+    .goods-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .goods-item:first-of-type { border-top: 0; padding-top: 0; }
+    .goods-info strong { display: block; font-size: 14.5px; }
+    .goods-info span { font-size: 12.5px; color: var(--muted); }
+    .buy-pill {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--gold-soft);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">← 생활 계산기 모음으로</a>
+      <span>꼬마별잡화 · 무료 운세/타로</span>
+    </div>
+
+    <section class="hero">
+      <div class="badge">✨ 2027 신년 운세 &amp; 오늘의 타로</div>
+      <h1>2027 재물운·건강운 &amp; 원카드 타로</h1>
+      <p>회원가입 없이 바로 확인하는 무료 리딩 · 좋은 기운이 닿았다면 가벼운 복채로 응원해 주세요</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('fortune', this)">🔮 2027 재물·건강운</button>
+      <button class="tab-btn" onclick="switchTab('tarot', this)">🃏 오늘의 원카드 타로</button>
+    </div>
+
+    <!-- 2027 운세 패널 -->
+    <section id="panel-fortune" class="panel active">
+      <div class="form-grid">
+        <div>
+          <label for="birthYear">출생연도 (예: 1989)</label>
+          <input id="birthYear" type="number" min="1930" max="2025" value="1989" />
+        </div>
+        <div>
+          <label for="focusArea">가장 궁금한 흐름</label>
+          <select id="focusArea">
+            <option value="money">재물·수입 흐름</option>
+            <option value="health">건강·컨디션 관리</option>
+            <option value="work">일·사업·이직운</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary-btn" onclick="calcFortune()">2027년 운세 확인하기</button>
+
+      <div id="fortuneResult" class="result-box">
+        <div id="fortuneTitle" class="result-title"></div>
+        <div id="fortuneDesc" style="font-size: 14.5px; color: #e9ecff;"></div>
+        <div class="metrics">
+          <div class="metric"><span>재물 흐름</span><strong id="mScore"></strong></div>
+          <div class="metric"><span>황금 달</span><strong id="mBestMonth"></strong></div>
+          <div class="metric"><span>행운 컬러</span><strong id="mColor"></strong></div>
+        </div>
+        <ul id="fortuneTips" class="tip-list"></ul>
+        <div class="share-row">
+          <button class="ghost-btn" onclick="copyText('fortune')">결과 복사해서 공유하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 타로 패널 -->
+    <section id="panel-tarot" class="panel">
+      <p style="margin: 0 0 8px; font-size: 14px; color: var(--muted);">
+        마음속으로 오늘 궁금한 질문을 하나 떠올리고, 아래 카드 중 끌리는 1장을 눌러 보세요.
+      </p>
+      <div class="tarot-deck" id="tarotDeck"></div>
+
+      <div id="tarotResult" class="result-box">
+        <div id="tarotTitle" class="result-title"></div>
+        <div id="tarotKeywords" style="font-size: 13px; color: var(--mint); margin-bottom: 8px; font-weight: 700;"></div>
+        <div id="tarotDesc" style="font-size: 14.5px; color: #e9ecff;"></div>
+        <ul id="tarotTips" class="tip-list"></ul>
+        <div class="share-row">
+          <button class="ghost-btn" onclick="copyText('tarot')">타로 결과 복사하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 자발적 복채 후원 -->
+    <section class="support-card">
+      <h2>☕ 오늘 운세가 마음에 드셨다면, 가벼운 복채 한 잔</h2>
+      <p>무료로 운영되는 꼬마별잡화 웹툴입니다. 1,000~5,000원 가벼운 커피 한 잔 응원이 다음 무료 도구와 리포트를 만드는 힘이 됩니다.</p>
+      <div class="btn-row">
+        <a class="link-btn kofi-btn" href="https://ko-fi.com/kkomabyeolstudio" target="_blank" rel="noopener">☕ Ko-fi로 복채 쏘기 ($1~)</a>
+        <a class="link-btn ctee-btn" href="https://ctee.kr/place/silmusheet" target="_blank" rel="noopener">✨ 크티 꼬마별잡화 구경하기</a>
+      </div>
+    </section>
+
+    <!-- 결과 맞춤 실전 도구 -->
+    <section class="goods-card">
+      <h2>🎁 2027 재물운을 실제 실행으로 옮기는 도구</h2>
+      <div class="goods-item">
+        <div class="goods-info">
+          <strong>2027 재물운·저축 달력 PDF (A4 프린터블)</strong>
+          <span>24절기·월별 저축 목표·고정지출 체크까지 한 장에 (3,900원)</span>
+        </div>
+        <a class="buy-pill" href="https://ctee.kr/item/store/122240" target="_blank" rel="noopener">보러가기</a>
+      </div>
+      <div class="goods-item">
+        <div class="goods-info">
+          <strong>2027 굿노트 하이퍼링크 디지털 플래너</strong>
+          <span>연간·월간·위클리·습관·노트 392개 링크 연결 (9,900원)</span>
+        </div>
+        <a class="buy-pill" href="https://ctee.kr/item/store/122074" target="_blank" rel="noopener">보러가기</a>
+      </div>
+      <div class="goods-item">
+        <div class="goods-info">
+          <strong>2026 연말정산 환급 미리보기 엑셀</strong>
+          <span>12월 18일 마감 전 공제 항목 점검·환급액 시뮬레이션 (14,900원)</span>
+        </div>
+        <a class="buy-pill" href="https://ctee.kr/item/store/121664" target="_blank" rel="noopener">보러가기</a>
+      </div>
+    </section>
+
+    <footer>
+      본 운세·타로 결과는 가벼운 참고용 엔터테인먼트 콘텐츠입니다. · 꼬마별잡화 (@kkomabyeol_note)
+    </footer>
+  </div>
+
+  <script>
+    const zodiacs = ["원숭이띠", "닭띠", "개띠", "돼지띠", "쥐띠", "소띠", "호랑이띠", "토끼띠", "용띠", "뱀띠", "말띠", "양띠"];
+    const fortuneData = [
+      { score: "88점", month: "3월·9월", color: "골드", summary: "작은 씨앗이 하반기 고정 수익으로 자라는 해입니다. 지출 누수를 막으면 체감 잔고가 크게 늘어납니다.", tips: ["상반기에는 무리한 신규 투자보다 현금 흐름 점검에 집중하세요.", "3월과 9월에 새로운 부업·협업 제안이 들어올 확률이 높습니다.", "건강은 목·어깨 스트레칭과 수면 리듬 유지를 우선 챙기세요."] },
+      { score: "84점", month: "4월·10월", color: "민트", summary: "꾸준히 쌓아 둔 실력이 숫자로 돌아오는 흐름입니다. 기록과 정산 루틴을 잡을수록 운이 붙습니다.", tips: ["계약서·세금·구독 결제처럼 놓치기 쉬운 고정비를 상반기에 정리하세요.", "4월 전후로 문서·자격·전문성 관련 좋은 소식이 기대됩니다.", "규칙적인 걷기와 수분 섭취만 지켜도 컨디션이 안정됩니다."] },
+      { score: "91점", month: "2월·8월", color: "네이비", summary: "귀인의 도움과 정보력이 재물로 연결되는 해입니다. 혼자 끌어안기보다 가볍게 묻고 연결할수록 유리합니다.", tips: ["좋은 정보는 메모로만 두지 말고 48시간 안에 작게 실행해 보세요.", "8월 이후에는 모았던 자금을 정리해 안전 자산 비중을 높이기 좋습니다.", "야식과 카페인을 조금 줄이면 피로 회복 속도가 확 달라집니다."] },
+      { score: "86점", month: "5월·11월", color: "아이보리", summary: "무리하게 확장하기보다 알짜 수익을 남기는 내실형 한 해입니다. 작은 성공을 반복하는 데 강점이 있습니다.", tips: ["충동구매만 줄여도 연말 통장 앞자리가 달라집니다.", "5월과 11월에 기존 인연이나 단골을 통한 추가 수입 기회가 옵니다.", "허리·무릎 관절 보온과 주 2회 가벼운 근력 운동을 추천합니다."] },
+      { score: "89점", month: "1월·7월", color: "에메랄드", summary: "빠른 판단과 실행력이 빛나는 해입니다. 연초에 세운 목표를 달력에 박아 두면 중반기부터 탄력이 붙습니다.", tips: ["1월에 자동이체 저축·비상금 계좌를 먼저 분리해 두세요.", "7월에는 문서 이동이나 계약 갱신에서 유리한 조건을 잡기 좋습니다.", "눈 피로와 두통 관리만 신경 쓰면 큰 무리 없이 지나갑니다."] },
+      { score: "85점", month: "6월·12월", color: "버건디", summary: "성실함이 결국 가장 큰 무기가 되는 한 해입니다. 초반 속도가 더뎌 보여도 하반기 결실이 단단합니다.", tips: ["남의 속도와 비교하지 말고 내 달력·가계부 기준을 지키세요.", "6월 전후로 멈춰 있던 정산이나 미수금이 풀릴 수 있습니다.", "소화기 관리와 따뜻한 식사 위주 루틴이 컨디션 핵심입니다."] }
+    ];
+
+    const tarotCards = [
+      { name: "0. 바보 (The Fool)", kw: "새 출발 · 가벼운 도전 · 직관", desc: "완벽하게 준비될 때까지 기다리기보다 일단 첫 발을 내딛기 좋은 날입니다. 의외의 곳에서 반가운 기회가 열립니다.", tip: "오늘 떠오른 작은 아이디어 하나를 메모하고 10분만 실행해 보세요." },
+      { name: "I. 마법사 (The Magician)", kw: "실행력 · 재능 발휘 · 수익 연결", desc: "이미 손에 쥐고 있는 도구와 경험만으로 충분히 결과를 만들 수 있는 카드입니다. 말과 글에 설득력이 실립니다.", tip: "미뤄 둔 연락이나 제안, 상품 등록을 오늘 바로 처리해 보세요." },
+      { name: "II. 여사제 (The High Priestess)", kw: "통찰 · 신중함 · 정보 파악", desc: "겉으로 드러난 숫자보다 이면의 조건을 한 번 더 확인해야 하는 날입니다. 차분한 관찰이 실수를 막아 줍니다.", tip: "계약이나 결제 전 약관과 세부 조건을 한 줄 더 읽어 보세요." },
+      { name: "III. 여황제 (The Empress)", kw: "풍요 · 결실 · 여유", desc: "그동안 공들인 일에서 보람과 온기가 돌아오는 흐름입니다. 스스로를 챙기는 작은 소비가 오히려 좋은 기운을 부릅니다.", tip: "주변 사람에게 따뜻한 안부 한 마디를 건네면 좋은 흐름이 이어집니다." },
+      { name: "IV. 황제 (The Emperor)", kw: "질서 · 주도권 · 안정", desc: "기준을 명확히 세우고 밀고 나갈 때 성과가 나는 카드입니다. 흔들리지 않는 원칙이 돈과 시간을 지켜 줍니다.", tip: "오늘 할 일 3가지만 종이에 적어 순서대로 끝내 보세요." },
+      { name: "VI. 연인 (The Lovers)", kw: "좋은 선택 · 협업 · 조화", desc: "마음이 맞는 파트너나 고객을 만나기 좋은 날입니다. 두 가지 선택지 앞에서 망설인다면 오래 지속 가능한 쪽을 고르세요.", tip: "조건 비교표를 만들어 보면 답이 의외로 선명해집니다." },
+      { name: "VII. 전차 (The Chariot)", kw: "돌파력 · 속도 · 목표 달성", desc: "망설임을 접고 속도를 낼수록 유리한 날입니다. 경쟁이 있는 자리에서도 한 발 앞서 나갈 힘이 있습니다.", tip: "오전 중에 가장 중요한 업무 하나를 먼저 끝내 버리세요." },
+      { name: "IX. 은둔자 (The Hermit)", kw: "정리 · 집중 · 내실", desc: "바깥 소음을 잠시 줄이고 내 기준을 점검할 때 더 좋은 답이 보입니다. 혼자 차분히 정리하는 시간이 곧 자산이 됩니다.", tip: "안 쓰는 구독이나 불필요한 알림을 3개만 정리해 보세요." },
+      { name: "X. 운명의 수레바퀴 (Wheel of Fortune)", kw: "전환점 · 뜻밖의 행운 · 타이밍", desc: "멈춰 있던 흐름이 갑자기 움직이기 시작하는 카드입니다. 예상치 못한 문의나 반가운 알림이 올 수 있습니다.", tip: "오늘 들어오는 작은 연락이나 기회를 가볍게 넘기지 마세요." },
+      { name: "XIV. 절제 (Temperance)", kw: "균형 · 회복 · 꾸준함", desc: "과하지도 모자라지도 않게 리듬을 맞출 때 가장 오래 갑니다. 무리한 일정보다 지속 가능한 루틴이 이깁니다.", tip: "물 한 잔과 15분 휴식으로 오후 집중력을 회복해 보세요." },
+      { name: "XVII. 별 (The Star)", kw: "희망 · 회복 · 인지도 상승", desc: "어두웠던 고민이 서서히 걷히고, 내가 만든 결과물이 사람들에게 닿기 시작하는 기분 좋은 카드입니다.", tip: "내가 잘하는 것과 만들고 싶은 것을 1줄로 다시 적어 보세요." },
+      { name: "XIX. 태양 (The Sun)", kw: "성공 · 활력 · 명확한 결과", desc: "숨김없이 밝은 성과와 긍정적인 피드백을 뜻하는 최고의 길조입니다. 자신감을 갖고 앞으로 나서도 좋습니다.", tip: "오늘 얻은 작은 성취를 꼭 기록하고 스스로 칭찬해 주세요." }
+    ];
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+
+    function calcFortune() {
+      const year = parseInt(document.getElementById('birthYear').value, 10) || 1989;
+      const focus = document.getElementById('focusArea').value;
+      const zodiac = zodiacs[year % 12];
+      const idx = (year + (focus === 'money' ? 0 : focus === 'health' ? 2 : 4)) % fortuneData.length;
+      const d = fortuneData[idx];
+      const focusLabel = focus === 'money' ? '재물·수입' : focus === 'health' ? '건강·컨디션' : '일·사업';
+
+      document.getElementById('fortuneTitle').textContent = `${year}년생 ${zodiac} · 2027 ${focusLabel} 리딩`;
+      document.getElementById('fortuneDesc').textContent = d.summary;
+      document.getElementById('mScore').textContent = d.score;
+      document.getElementById('mBestMonth').textContent = d.month;
+      document.getElementById('mColor').textContent = d.color;
+      document.getElementById('fortuneTips').innerHTML = d.tips.map(t => `<li>${t}</li>`).join('');
+      document.getElementById('fortuneResult').classList.add('show');
+    }
+
+    function renderDeck() {
+      const deck = document.getElementById('tarotDeck');
+      deck.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('div');
+        el.className = 'tarot-card-back';
+        el.textContent = '✦';
+        el.onclick = () => pickTarot(i);
+        deck.appendChild(el);
+      }
+    }
+
+    function pickTarot(seed) {
+      const card = tarotCards[(seed + Math.floor(Math.random() * tarotCards.length)) % tarotCards.length];
+      document.getElementById('tarotTitle').textContent = card.name;
+      document.getElementById('tarotKeywords').textContent = `핵심 키워드: ${card.kw}`;
+      document.getElementById('tarotDesc').textContent = card.desc;
+      document.getElementById('tarotTips').innerHTML = `<li><strong>오늘의 한 줄 행동:</strong> ${card.tip}</li>`;
+      document.getElementById('tarotResult').classList.add('show');
+    }
+
+    function copyText(kind) {
+      const text = kind === 'fortune'
+        ? `[2027 운세] ${document.getElementById('fortuneTitle').textContent}\n${document.getElementById('fortuneDesc').textContent}\n👉 무료 확인: ${location.href}`
+        : `[오늘의 타로] ${document.getElementById('tarotTitle').textContent} (${document.getElementById('tarotKeywords').textContent})\n${document.getElementById('tarotDesc').textContent}\n👉 무료 뽑기: ${location.href}`;
+      navigator.clipboard.writeText(text).then(() => alert('결과가 복사되었습니다!'));
+    }
+
+    renderDeck();
+  </script>
+</body>
+</html>
