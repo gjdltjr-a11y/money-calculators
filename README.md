@@ -47,7 +47,7 @@ python3 build.py --base-url https://아이디.github.io/money-calculators --emai
 
 ## 3. 광고·제휴 자리
 
-- **AdSense**: `build.py --adsense ca-pub-… --slot-top … --slot-mid … --slot-bottom …`. 게시자 ID가 비어 있으면 광고 스크립트를 요청하지 않고 "광고 영역" 안내만 표시합니다.
+- **AdSense**: `build.py --adsense ca-pub-… --slot-top … --slot-mid … --slot-bottom …`. 게시자 ID가 비어 있으면 광고 스크립트를 요청하지 않고 **빈 광고 자리를 숨깁니다**(자리 구조는 HTML에 그대로 남아 있어, ID를 넣으면 바로 표시됩니다).
 - **제휴 배너**: 각 페이지의 `.affiliate-slot[data-affiliate="jeonse|vat|salary|home"]`. `site.config.json`의 `affiliateSlots`에 값을 넣으면 표시되고, 없으면 자리가 보이지 않습니다.
 
 ```json

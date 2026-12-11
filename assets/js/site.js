@@ -52,7 +52,10 @@
 
   function initAds() {
     var client = (CFG.adsenseClient || '').trim();
-    if (!client) return;                      // 게시자 ID가 없으면 광고를 요청하지 않는다
+    if (!client) {                            // 게시자 ID가 없으면 빈 광고 자리를 숨긴다
+      document.querySelectorAll('.ad-slot').forEach(function (box) { box.hidden = true; });
+      return;
+    }
     if (!/^ca-pub-\d{16}$/.test(client)) return;
 
     var script = document.createElement('script');
