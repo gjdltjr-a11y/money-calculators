@@ -262,7 +262,9 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
 .dcard .note{font-size:12px; color:var(--muted); margin-top:10px; line-height:1.6}
 .memo-card{background:#fffdf4; border-color:#f0e6c8}
 .memo-card .memo-text{font-size:13.5px; line-height:1.65; white-space:pre-wrap; word-break:break-word}
-.detail-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; position:sticky; bottom:0; background:linear-gradient(180deg,rgba(247,249,251,0),var(--bg-soft) 38%); padding:14px 0 6px}
+.detail-actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:16px; position:sticky; bottom:0; padding:12px 0 8px;
+  background:linear-gradient(180deg,rgba(247,249,251,0) 0%,rgba(247,249,251,.94) 26%,var(--bg-soft) 60%);
+  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);}
 .detail-actions .btn{flex:1 1 auto; min-width:110px}
 .status-row{display:flex; gap:6px; margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px}
 .status-row button{flex:1; height:34px; border-radius:8px; font-size:12.5px; font-weight:700; color:var(--muted)}
@@ -410,12 +412,13 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
   /* 상세: 풀스크린 시트 */
   .detail-pane{
     position:fixed; inset:0; z-index:45; background:var(--bg-soft);
-    transform:translateY(100%); transition:transform .26s cubic-bezier(.32,.72,0,1);
-    padding-top:0; padding-bottom:var(--safe-b); overflow-y:auto;
+    transform:translateY(100%); visibility:hidden;
+    transition:transform .26s cubic-bezier(.32,.72,0,1), visibility .26s;
+    padding-top:env(safe-area-inset-top, 0px); padding-bottom:var(--safe-b); overflow-y:auto;
   }
-  .detail-pane.open{transform:none}
+  .detail-pane.open{transform:none; visibility:visible}
   .detail-body{padding:0 16px calc(24px + var(--safe-b))}
-  .detail-head{padding:14px 0 4px; position:sticky; top:0; background:var(--bg-soft); z-index:2; margin-bottom:8px}
+  .detail-head{padding:12px 0 6px; position:sticky; top:0; background:var(--bg-soft); z-index:2; margin-bottom:8px}
   .detail-head h1{font-size:19px}
   .detail-close{display:inline-flex; margin-left:auto; flex:0 0 auto}
   .price-hero{margin-top:4px}
