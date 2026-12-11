@@ -1,5 +1,5 @@
 /* 정부동산 사내 메신저 — service worker */
-const CACHE = 'jung-talk-v1';
+const CACHE = 'jung-talk-v2';
 const SHELL = [
   './index.html',
   './styles.css',

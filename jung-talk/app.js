@@ -449,6 +449,13 @@ function renderChannels() {
       ${un ? `<span class="ch-count">${un > 99 ? '99+' : un}</span>` : ''}
     </button>`;
   }).join('') || '<div class="pin-empty">채널이 없습니다.</div>';
+  updateChatSub();
+}
+function updateChatSub() {
+  const ch = activeChannel();
+  if (!ch) return;
+  const n = (S.messages[ch.id] || []).length;
+  qs('#chatSub').textContent = ch.desc ? `${ch.desc} · 메시지 ${n}개` : `메시지 ${n}개`;
 }
 function unreadCount(chId) {
   if (chId === S.activeId) return 0;
@@ -1084,7 +1091,7 @@ function renderCalendar() {
     ].filter(Boolean).join(' ');
     const evs = eventsOn(ds);
     const chips = evs.slice(0, limit).map(e =>
-      `<div class="ev-chip" data-cat="${esc(e.category)}" data-ev="${esc(e.id)}"><span>${e.start ? esc(e.start.slice(0, 5)) + ' ' : ''}${esc(e.title)}</span></div>`
+      `<div class="ev-chip" data-cat="${esc(e.category)}" data-ev="${esc(e.id)}"><span class="chip-t">${e.start ? esc(e.start.slice(0, 5)) + ' ' : ''}</span><span>${esc(e.title)}</span></div>`
     ).join('');
     const more = evs.length > limit ? `<div class="ev-more">+${evs.length - limit}</div>` : '';
     html += `<div class="${cls}" data-date="${ds}">

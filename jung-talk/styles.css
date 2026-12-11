@@ -75,6 +75,7 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
   text-align:center;font-size:24px;letter-spacing:.5em;font-weight:700;color:var(--brand);padding:0 8px 0 14px;
 }
 .lock-input:focus{border-color:var(--brand-3);background:#fff;box-shadow:0 0 0 4px rgba(59,130,246,.13)}
+.lock-input::placeholder{letter-spacing:normal;font-size:15px;font-weight:600;color:#9aa8bb}
 .lock-error{min-height:18px;font-size:12px;color:var(--danger);margin:6px 0 2px}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 .keypad button{
@@ -206,7 +207,6 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
 .msg-body strong{color:var(--ink)}
 .msg.own{flex-direction:row-reverse}
 .msg.own .msg-main{display:flex;flex-direction:column;align-items:flex-end}
-.msg.own .msg-head{flex-direction:row-reverse}
 .msg.own .msg-body{background:var(--brand);border-color:var(--brand);color:#fff;border-radius:14px 14px 4px 14px}
 .msg.own .msg-body a{color:#cfe3ff}
 .msg.own .msg-quote{background:rgba(255,255,255,.16);border-left-color:#93c5fd;color:#eaf2ff}
@@ -531,6 +531,7 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
   .cal-num{font-size:11px;width:20px;height:20px}
   .cal-wd{font-size:10px;padding:6px 2px}
   .ev-chip{font-size:9.5px;padding:1px 3px;border-left-width:2px;gap:2px}
+  .ev-chip .chip-t{display:none}
   .cal-day{margin-top:8px;padding:10px 11px 12px;border-radius:12px}
   #btnNewEvent{padding:0 10px}
   #btnCalToday{padding:0 8px}
