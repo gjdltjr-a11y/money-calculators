@@ -453,6 +453,8 @@
       primary: document.getElementById('jPrimary'),
       sub: document.getElementById('jSub'),
       interest: document.getElementById('jInterest'),
+      interestLabel: document.getElementById('jInterestLabel'),
+      monthlyLabel: document.getElementById('jMonthlyLabel'),
       guarantee: document.getElementById('jGuaranteeAmt'),
       monthly: document.getElementById('jMonthlyTotal'),
       totalInterest: document.getElementById('jTotalInterest'),
@@ -491,6 +493,13 @@
       out.interest.textContent = won(res.monthlyInterest);
       out.guarantee.textContent = won(res.monthlyGuarantee);
       out.monthly.textContent = won(res.monthlyPayment);
+      if (equalMode) {
+        out.interestLabel.textContent = '첫 달 이자';
+        out.monthlyLabel.textContent = '월 상환액 (원리금+보증료)';
+      } else {
+        out.interestLabel.textContent = '월 이자';
+        out.monthlyLabel.textContent = '월 합계 (이자+보증료)';
+      }
       out.totalInterest.textContent = won(res.totalInterest);
       out.totalGuarantee.textContent = won(res.totalGuarantee);
       out.totalCost.textContent = won(res.totalCost);
@@ -623,6 +632,7 @@
       inputLabel: document.getElementById('vInputLabel'),
       input: document.getElementById('vInput'),
       net: document.getElementById('vNet'),
+      netLabel: document.getElementById('vNetLabel'),
       effective: document.getElementById('vEffective'),
       note: document.getElementById('vNote')
     };
@@ -652,6 +662,7 @@
       out.purchaseSupply.textContent = won(res.purchaseSupply);
       out.input.textContent = won(res.inputTax);
       out.net.textContent = (res.payable < 0 ? '−' : '') + won(Math.abs(res.payable));
+      out.netLabel.textContent = res.exempt ? '차감 금액 (면제 전 계산값)' : '차감 금액 (매출−매입)';
       out.effective.textContent = pct(res.effectiveRate, 2);
 
       var subBits = [res.type === 'simplified' ? '업종 부가율 ' + pct(res.sectorRate, 0) : '세율 10%'];
@@ -841,7 +852,7 @@
       if (!res.prepaid) {
         note += ' 기납부 세액을 넣으면 환급·추납액이 계산됩니다.';
       }
-      note += ' 근로소득공제·인적공제(1인 150만 원)·신용카드 소득공제·연금계좌·의료비·교육비·월세 세액공제만 반영한 간단 계산입니다.';
+      note += ' 근로소득공제·인적공제(1인 150만 원)·4대보험료·신용카드 소득공제·연금계좌·의료비·교육비·월세 세액공제만 반영한 간단 계산입니다. 4대보험료는 총급여로 자동 추정했습니다.';
       out.note.textContent = note;
     }
 

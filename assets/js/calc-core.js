@@ -684,7 +684,13 @@
     var children = Math.max(0, parseInt(o.children, 10) || 0);
     // 자녀는 부양가족에 포함되므로, 부양가족 수가 자녀 수보다 작게 들어와도 자녀 수까지는 인정한다.
     var dependents = Math.max(children, Math.max(0, parseInt(o.dependents, 10) || 0));
-    var insurance = isFinite(o.insuranceAnnual) ? Math.max(0, o.insuranceAnnual) : 0;
+    var insurance;
+    if (isFinite(o.insuranceAnnual)) {
+      insurance = Math.max(0, o.insuranceAnnual);
+    } else {
+      // 입력이 없으면 총급여로 4대보험료(근로자 부담)를 추정해 소득공제에 넣는다.
+      insurance = monthlyInsurance(gross / 12).total * 12;
+    }
 
     var earnedDeduction = earnedIncomeDeduction(gross);
     var earnedIncome = Math.max(0, gross - earnedDeduction);
