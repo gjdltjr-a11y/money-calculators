@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>정부동산 사내 메신저</title>
+<meta name="description" content="정부동산중개 직원 전용 업무 메신저 — 채널·매물카드·공지 고정 (PC·모바일)" />
+<meta name="theme-color" content="#12305c" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="icons/favicon-48.png" sizes="48x48" />
+<link rel="apple-touch-icon" href="icons/icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="정부동산톡" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ================= 잠금 화면 ================= -->
+<div id="lockScreen" class="lock">
+  <div class="lock-card">
+    <div class="lock-brand">
+      <img src="icons/icon-192.png" alt="" class="lock-logo" />
+      <div>
+        <h1 class="lock-title">정부동산<span>사내 메신저</span></h1>
+        <p class="lock-sub">직원 전용 · 접속 코드를 입력하세요</p>
+      </div>
+    </div>
+
+    <form id="lockForm" autocomplete="off" novalidate>
+      <input id="lockInput" class="lock-input" type="password" inputmode="numeric" pattern="[0-9]*"
+             maxlength="8" placeholder="접속 코드" aria-label="접속 코드" autocomplete="off" />
+      <div id="lockError" class="lock-error" role="alert"></div>
+      <div id="keypad" class="keypad">
+        <button type="button" data-key="1">1</button>
+        <button type="button" data-key="2">2</button>
+        <button type="button" data-key="3">3</button>
+        <button type="button" data-key="4">4</button>
+        <button type="button" data-key="5">5</button>
+        <button type="button" data-key="6">6</button>
+        <button type="button" data-key="7">7</button>
+        <button type="button" data-key="8">8</button>
+        <button type="button" data-key="9">9</button>
+        <button type="button" data-key="clear" class="key-fn">지우기</button>
+        <button type="button" data-key="0">0</button>
+        <button type="submit" class="key-enter" aria-label="들어가기">→</button>
+      </div>
+    </form>
+
+    <p class="lock-hint">기본 코드 <b>1015</b> · 들어간 뒤 <b>설정 → 접속 코드</b>에서 바꿀 수 있습니다.</p>
+    <p class="lock-note">정부동산중개 직원 업무용입니다. 외부에 공유하지 마세요.</p>
+  </div>
+</div>
+
+<!-- ================= 앱 ================= -->
+<div id="app" class="app" hidden>
+
+  <!-- 좌측: 채널 목록 -->
+  <aside id="sidebar" class="sidebar">
+    <div class="side-head">
+      <img src="icons/icon-192.png" alt="" class="side-logo" />
+      <div class="ws">
+        <div class="ws-name">정부동산</div>
+        <div class="ws-sub">사내 메신저</div>
+      </div>
+      <button id="btnSettingsTop" class="icon-btn" title="설정" aria-label="설정">
+        <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-2.6.1-1.9 1.9-1.5-1.9-3.3-2.3.8a7.6 7.6 0 0 0-1.6-.9L15.3 3h-3.8l-.3 2.1c-.6.2-1.1.5-1.6.9L7.3 5.2 5.4 8.5l1.7 1.5a7.6 7.6 0 0 0 0 1.9l-1.7 1.5 1.9 3.3 2.3-.8c.5.4 1 .7 1.6.9l.3 2.1h3.8l.3-2.1c.6-.2 1.1-.5 1.6-.9l2.3.8 1.9-3.3-1.9-1.5Z"/></svg>
+      </button>
+    </div>
+
+    <div class="side-tabs" role="tablist">
+      <button id="tabChat" class="side-tab on" role="tab">💬 메신저</button>
+      <button id="tabCal" class="side-tab" role="tab">📅 캘린더</button>
+    </div>
+
+    <div id="chatSide" class="side-panel">
+      <div class="side-search">
+        <svg viewBox="0 0 24 24" class="search-ico"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        <input id="channelFilter" type="search" placeholder="채널 찾기" aria-label="채널 찾기" />
+      </div>
+
+      <div class="side-label">
+        <span>채널</span>
+        <button id="btnNewChannel" class="side-add" title="새 채널">+ 새 채널</button>
+      </div>
+      <nav id="channelList" class="channel-list" aria-label="채널 목록"></nav>
+
+      <div class="side-tip" id="modeTip">로컬 체험 모드 · 이 기기에만 저장됩니다.</div>
+    </div>
+
+    <div id="calSide" class="side-panel" hidden>
+      <div class="side-label"><span>이번 달 일정</span></div>
+      <div id="calLegend" class="cal-legend"></div>
+      <div class="side-label"><span>다가오는 일정</span></div>
+      <div id="calUpcoming" class="cal-upcoming"></div>
+    </div>
+
+    <div class="side-foot">
+      <button id="btnProfile" class="me" title="내 프로필·설정">
+        <span id="meAvatar" class="avatar avatar-sm">나</span>
+        <span class="me-txt">
+          <span id="meName" class="me-name">이름 설정</span>
+          <span id="meRole" class="me-role">직책을 입력하세요</span>
+        </span>
+      </button>
+      <span id="modeBadge" class="mode-badge local">로컬</span>
+    </div>
+  </aside>
+
+  <!-- 우측: 채팅 -->
+  <main id="chat" class="chat">
+    <header class="chat-head">
+      <button id="btnBack" class="icon-btn only-mobile" aria-label="채널 목록">
+        <svg viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6-1.4-1.4Z"/></svg>
+      </button>
+      <div class="chat-title-wrap">
+        <div id="chatTitle" class="chat-title">채널을 선택하세요</div>
+        <div id="chatSub" class="chat-sub">왼쪽에서 채널을 고르면 대화가 열립니다</div>
+      </div>
+      <div class="chat-actions">
+        <button id="btnSearch" class="icon-btn" title="대화 검색" aria-label="대화 검색">
+          <svg viewBox="0 0 24 24"><path d="M10.5 3a7.5 7.5 0 0 1 5.9 12.1l4.3 4.3-1.4 1.4-4.3-4.3A7.5 7.5 0 1 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z"/></svg>
+        </button>
+        <button id="btnPinned" class="icon-btn" title="고정 메시지" aria-label="고정 메시지">
+          <svg viewBox="0 0 24 24"><path d="M14.5 2.5 21.5 9.5l-2.1 2.1-1.4-1.4-4.2 4.2.4 3.9-2.1 2.1-3.9-3.9-5.4 5.4-1.3-1.3 5.4-5.4L3 11.3l2.1-2.1 3.9.4 4.2-4.2L11.8 4l2.7-1.5Z"/></svg>
+        </button>
+        <button id="btnChatSettings" class="icon-btn only-mobile" title="설정" aria-label="설정">
+          <svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm7.4-2.6.1-1.9 1.9-1.5-1.9-3.3-2.3.8a7.6 7.6 0 0 0-1.6-.9L15.3 3h-3.8l-.3 2.1c-.6.2-1.1.5-1.6.9L7.3 5.2 5.4 8.5l1.7 1.5a7.6 7.6 0 0 0 0 1.9l-1.7 1.5 1.9 3.3 2.3-.8c.5.4 1 .7 1.6.9l.3 2.1h3.8l.3-2.1c.6-.2 1.1-.5 1.6-.9l2.3.8 1.9-3.3-1.9-1.5Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="pinBanner" class="pin-banner" hidden></div>
+
+    <div id="messages" class="messages" aria-live="polite"></div>
+
+    <div id="emptyState" class="empty-state">
+      <img src="icons/icon-192.png" alt="" />
+      <h2>정부동산 사내 메신저</h2>
+      <p>왼쪽 <b>채널</b>을 고르면 대화가 열립니다.</p>
+      <p class="empty-tip">매물 카드는 <b>+ → 매물 카드</b>로 보내면 주소·보증금·월세가 카드로 정리됩니다.<br />
+        공지로 남길 메시지는 <b>고정</b>해 두면 채널 위에 계속 보입니다.</p>
+    </div>
+
+    <div id="composerWrap" class="composer-wrap" hidden>
+      <div id="replyBar" class="reply-bar" hidden>
+        <div class="reply-in">
+          <span class="reply-label">답장</span>
+          <span id="replyWho" class="reply-who"></span>
+          <span id="replyText" class="reply-text"></span>
+        </div>
+        <button type="button" id="btnReplyCancel" class="icon-btn" aria-label="답장 취소">✕</button>
+      </div>
+      <div id="attachPreview" class="attach-preview" hidden>
+        <img id="attachImg" alt="첨부 미리보기" />
+        <div class="attach-meta">
+          <b>사진 첨부</b>
+          <span id="attachSize"></span>
+        </div>
+        <button type="button" id="btnAttachClear" class="icon-btn" aria-label="첨부 취소">✕</button>
+      </div>
+      <form id="composer" class="composer" autocomplete="off">
+        <button type="button" id="btnAttach" class="icon-btn attach-btn" title="첨부" aria-label="첨부">
+          <svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></svg>
+        </button>
+        <textarea id="msgInput" rows="1" placeholder="메시지를 입력하세요" aria-label="메시지 입력"></textarea>
+        <button type="submit" id="btnSend" class="send-btn" title="전송" aria-label="전송">
+          <svg viewBox="0 0 24 24"><path d="M3 20.5 21.5 12 3 3.5l3.2 7.1L15 12l-8.8 1.4L3 20.5Z"/></svg>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- 캘린더 -->
+  <section id="calView" class="cal-view" aria-label="공용 캘린더">
+    <header class="cal-head">
+      <button id="btnCalBack" class="icon-btn only-mobile" aria-label="메신저로">
+        <svg viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6-1.4-1.4Z"/></svg>
+      </button>
+      <div class="cal-month">
+        <button id="calPrev" class="icon-btn" aria-label="이전 달">
+          <svg viewBox="0 0 24 24"><path d="M15.4 4.6 8 12l7.4 7.4 1.4-1.4L10.8 12l6-6-1.4-1.4Z"/></svg>
+        </button>
+        <div class="cal-title-wrap">
+          <b id="calTitle">2026년 12월</b>
+          <span id="calSub">일정 0건</span>
+        </div>
+        <button id="calNext" class="icon-btn" aria-label="다음 달">
+          <svg viewBox="0 0 24 24"><path d="M8.6 4.6 16 12l-7.4 7.4-1.4-1.4 6-6-6-6 1.4-1.4Z"/></svg>
+        </button>
+      </div>
+      <button id="btnCalToday" class="btn btn-sm">오늘</button>
+      <button id="btnNewEvent" class="btn btn-primary btn-sm">+ 일정</button>
+    </header>
+
+    <div class="cal-scroll">
+      <div id="calGrid" class="cal-grid"></div>
+
+      <div class="cal-day">
+        <div class="cal-day-head">
+          <b id="calDayTitle">오늘</b>
+          <button id="btnNewEventDay" class="btn btn-sm btn-soft">+ 이 날 일정</button>
+        </div>
+        <div id="calDayList" class="cal-day-list"></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 첨부 메뉴 -->
+<div id="attachMenu" class="menu-pop" hidden>
+  <button type="button" data-attach="listing"><span>🏠</span> 매물 카드</button>
+  <button type="button" data-attach="photo"><span>🖼️</span> 사진 (파일·URL)</button>
+</div>
+
+<!-- 메시지 메뉴 -->
+<div id="msgMenu" class="menu-pop" hidden>
+  <button type="button" data-msg="reply">↩ 답장</button>
+  <button type="button" data-msg="pin">📌 고정</button>
+  <button type="button" data-msg="copy">📋 복사</button>
+  <button type="button" data-msg="delete" class="danger">🗑 삭제</button>
+</div>
+
+<!-- ================= 설정 모달 ================= -->
+<div id="settingsModal" class="modal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">설정</h2>
+      <button type="button" class="icon-btn" data-close="settingsModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <section class="set-sec">
+        <h3>내 프로필</h3>
+        <p class="hint">대화에 표시될 이름과 직책입니다. 직원마다 각자 기기에서 한 번만 정하면 됩니다.</p>
+        <div class="grid2">
+          <label class="field"><span>닉네임 / 이름</span>
+            <input id="setName" type="text" maxlength="20" placeholder="예: 허이석" /></label>
+          <label class="field"><span>직책</span>
+            <input id="setRole" type="text" maxlength="20" placeholder="예: 대표 / 중개보조" /></label>
+        </div>
+        <button id="btnSaveProfile" class="btn btn-primary btn-sm">프로필 저장</button>
+      </section>
+
+      <section class="set-sec">
+        <h3>접속 코드</h3>
+        <p class="hint">앱을 열 때 묻는 사내 코드입니다. 기본 <b>1015</b> — 직원에게만 알려 주세요.</p>
+        <div class="row-inline">
+          <input id="setCode" type="text" inputmode="numeric" maxlength="8" class="input-narrow" placeholder="새 코드" />
+          <button id="btnSaveCode" class="btn btn-sm">코드 변경</button>
+          <button id="btnLockNow" class="btn btn-ghost btn-sm">지금 잠그기</button>
+        </div>
+        <p class="hint tiny">※ 코드는 화면 잠금용입니다. 실제 대화 보안은 DB 연결 시 Supabase 권한 설정으로 관리합니다.</p>
+      </section>
+
+      <section class="set-sec">
+        <h3>DB 연결 (실시간 대화)</h3>
+        <div id="dbStatus" class="db-status">현재: <b>로컬 체험 모드</b> — 이 브라우저에만 저장됩니다.</div>
+        <p class="hint">Supabase 무료 프로젝트를 만들고 아래 <b>SQL 복사</b>를 SQL Editor에서 실행한 뒤,
+          Project URL과 anon key를 넣으면 전 직원 실시간 메신저로 바뀝니다.</p>
+        <label class="field"><span>Supabase Project URL</span>
+          <input id="dbUrl" type="url" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" /></label>
+        <label class="field"><span>anon / publishable key</span>
+          <input id="dbKey" type="password" placeholder="eyJhbGciOi..." autocomplete="off" /></label>
+        <div class="row-inline">
+          <button id="btnDbConnect" class="btn btn-primary btn-sm">저장하고 연결</button>
+          <button id="btnDbDisconnect" class="btn btn-sm">연결 해제</button>
+          <button id="btnCopySql" class="btn btn-soft btn-sm">SQL 복사</button>
+        </div>
+        <p id="dbMsg" class="hint"></p>
+        <details class="sql-details">
+          <summary>SQL 미리 보기 (messages · channels · Realtime)</summary>
+          <pre id="sqlPreview" class="sql-pre"></pre>
+        </details>
+      </section>
+
+      <section class="set-sec">
+        <h3>앱 설치</h3>
+        <p class="hint">휴대폰은 브라우저 메뉴의 <b>홈 화면에 추가</b>, PC 크롬은 주소창 오른쪽 <b>설치</b> 아이콘을 누르면 앱처럼 열립니다.</p>
+        <button id="btnInstall" class="btn btn-sm" hidden>이 기기에 앱으로 설치</button>
+      </section>
+
+      <section class="set-sec">
+        <h3>데이터</h3>
+        <div class="row-inline">
+          <button id="btnExport" class="btn btn-sm">대화 백업(JSON)</button>
+          <button id="btnImport" class="btn btn-sm">백업 불러오기</button>
+          <button id="btnResetLocal" class="btn btn-sm danger-text">이 기기 대화 초기화</button>
+        </div>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+        <p class="hint tiny">로컬 모드에서 백업 파일을 직원끼리 주고받으면 대화를 옮겨 볼 수 있습니다.</p>
+      </section>
+
+      <p class="set-ver">정부동산 사내 메신저 · v1.0</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 새 채널 ================= -->
+<div id="channelModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+    <div class="modal-head">
+      <h2 id="chTitle">새 채널 만들기</h2>
+      <button type="button" class="icon-btn" data-close="channelModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field"><span>채널 이름</span>
+        <input id="chName" type="text" maxlength="20" placeholder="예: 보수교육 / 상가팀" /></label>
+      <label class="field"><span>아이콘</span>
+        <div id="chEmojiRow" class="emoji-row">
+          <button type="button" data-emoji="💬" class="on">💬</button>
+          <button type="button" data-emoji="🏠">🏠</button>
+          <button type="button" data-emoji="📅">📅</button>
+          <button type="button" data-emoji="📢">📢</button>
+          <button type="button" data-emoji="🚶">🚶</button>
+          <button type="button" data-emoji="💰">💰</button>
+          <button type="button" data-emoji="📌">📌</button>
+          <button type="button" data-emoji="🔧">🔧</button>
+        </div>
+      </label>
+      <label class="field"><span>설명 (선택)</span>
+        <input id="chDesc" type="text" maxlength="40" placeholder="무슨 이야기를 하는 채널인지" /></label>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="channelModal">취소</button>
+        <button id="btnCreateChannel" type="button" class="btn btn-primary">채널 만들기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 매물 카드 ================= -->
+<div id="listingModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="liTitle">
+    <div class="modal-head">
+      <h2 id="liTitle">매물 카드 보내기</h2>
+      <button type="button" class="icon-btn" data-close="listingModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid2">
+        <label class="field"><span>매물 종류</span>
+          <select id="liType">
+            <option>원룸</option><option>투룸</option><option>빌라</option>
+            <option>상가</option><option>사무실</option><option>기타</option>
+          </select></label>
+        <label class="field"><span>거래</span>
+          <select id="liDeal"><option>월세</option><option>전세</option><option>매매</option><option>임대</option></select></label>
+      </div>
+      <label class="field"><span>주소</span>
+        <input id="liAddr" type="text" maxlength="80" placeholder="예: 관악구 신림동 1234-5 ○○빌라 302호" /></label>
+      <div class="grid3">
+        <label class="field"><span>보증금 (만원)</span>
+          <input id="liDeposit" type="text" inputmode="numeric" placeholder="1000" /></label>
+        <label class="field"><span>월세 (만원)</span>
+          <input id="liRent" type="text" inputmode="numeric" placeholder="55" /></label>
+        <label class="field"><span>관리비 (만원)</span>
+          <input id="liFee" type="text" inputmode="numeric" placeholder="5" /></label>
+      </div>
+      <label class="field"><span>메모 (선택)</span>
+        <input id="liMemo" type="text" maxlength="120" placeholder="예: 즉시 입주 · 2층 · 주차 1대" /></label>
+      <p class="hint tiny">임대인 연락처·비밀번호는 카드에 넣지 마세요. 외부로 나갈 수 있는 화면입니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="listingModal">취소</button>
+        <button id="btnSendListing" type="button" class="btn btn-primary">카드 보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 사진 첨부 ================= -->
+<div id="photoModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="phTitle">
+    <div class="modal-head">
+      <h2 id="phTitle">사진 보내기</h2>
+      <button type="button" class="icon-btn" data-close="photoModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <input id="photoFile" type="file" accept="image/*" hidden />
+      <button id="btnPickPhoto" type="button" class="btn btn-soft btn-block">📷 휴대폰·PC에서 사진 고르기</button>
+      <p class="or-line">또는</p>
+      <label class="field"><span>사진 주소(URL)</span>
+        <input id="photoUrl" type="url" placeholder="https://..." /></label>
+      <p class="hint tiny">사진은 보기 좋게 자동으로 줄여서(최대 1200px) 보냅니다.</p>
+      <div class="modal-actions">
+        <button type="button" class="btn" data-close="photoModal">취소</button>
+        <button id="btnAttachUrl" type="button" class="btn btn-primary">URL 사진 첨부</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 고정 메시지 ================= -->
+<div id="pinModal" class="modal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="modal-head">
+      <h2 id="pinTitle">고정 메시지</h2>
+      <button type="button" class="icon-btn" data-close="pinModal" aria-label="닫기">✕</button>
+    </div>
+    <div id="pinList" class="modal-body pin-list"></div>
+  </div>
+</div>
+
+<!-- ================= 검색 ================= -->
+<div id="searchModal" class="modal" hidden>
+  <div class="modal-card wide" role="dialog" aria-modal="true" aria-labelledby="srTitle">
+    <div class="modal-head">
+      <h2 id="srTitle">대화 검색</h2>
+      <button type="button" class="icon-btn" data-close="searchModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="search-bar">
+        <input id="searchInput" type="search" placeholder="이름·주소·내용으로 찾기" />
+        <label class="search-scope"><input id="searchAll" type="checkbox" checked /> 전체 채널</label>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 일정 등록/수정 ================= -->
+<div id="eventModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="evHead">
+    <div class="modal-head">
+      <h2 id="evHead">일정 등록</h2>
+      <button type="button" class="icon-btn" data-close="eventModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <label class="field"><span>제목</span>
+        <input id="evTitle" type="text" maxlength="50" placeholder="예: 봉천동 계약" /></label>
+      <div class="grid3">
+        <label class="field"><span>날짜</span>
+          <input id="evDate" type="date" /></label>
+        <label class="field"><span>시작</span>
+          <input id="evStart" type="time" /></label>
+        <label class="field"><span>종료 (선택)</span>
+          <input id="evEnd" type="time" /></label>
+      </div>
+      <div class="grid2">
+        <label class="field"><span>구분</span>
+          <select id="evCategory">
+            <option value="contract">계약</option>
+            <option value="balance">잔금</option>
+            <option value="field">임장</option>
+            <option value="off">휴무</option>
+            <option value="etc">기타</option>
+          </select></label>
+        <label class="field"><span>담당자</span>
+          <input id="evOwner" type="text" maxlength="20" placeholder="예: 김 실장" /></label>
+      </div>
+      <label class="field"><span>관련 매물 / 메모</span>
+        <input id="evMemo" type="text" maxlength="140" placeholder="예: 관악구 봉천동 ○○빌라 202호 · 계약서 2부" /></label>
+      <div class="modal-actions between">
+        <button id="btnDeleteEvent" type="button" class="btn btn-sm danger-text" hidden>삭제</button>
+        <span class="actions-right">
+          <button type="button" class="btn" data-close="eventModal">취소</button>
+          <button id="btnSaveEvent" type="button" class="btn btn-primary">저장</button>
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="vendor/supabase.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
