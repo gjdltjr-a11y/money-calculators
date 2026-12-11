@@ -828,6 +828,108 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 60
 .kv dt { font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
 .kv dd { margin: 3px 0 0; font-weight: 600; word-break: break-word; }
 
+/* ------------------------------------------------- 신규 계산기 공통 부품 */
+.calc + .calc { margin-top: 26px; }
+
+.tool-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tool-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: .84rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tool-nav a:hover { border-color: var(--brand); color: var(--brand); }
+.tool-nav a[aria-current="page"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); }
+
+.tool-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (min-width: 760px) { .tool-grid { grid-template-columns: repeat(2, 1fr); } }
+.tool-card {
+  display: block;
+  padding: 18px 18px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  color: var(--ink);
+}
+.tool-card:hover { border-color: var(--brand); transform: translateY(-1px); }
+.tool-card .ic { font-size: 1.3rem; }
+.tool-card h3 { margin: 8px 0 4px; font-size: 1rem; }
+.tool-card p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+
+/* 운영자 직접 제작 자료 · 상담 */
+.promo {
+  margin: 40px 0 0;
+  padding: 26px 0;
+  background: var(--surface-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.promo-inner { display: grid; gap: 18px; }
+@media (min-width: 820px) { .promo-inner { grid-template-columns: 1fr 1.15fr; align-items: start; gap: 28px; } }
+.promo-kicker {
+  margin: 0 0 6px;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.promo h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; }
+.promo p { margin: 8px 0 0; color: var(--muted); font-size: .88rem; line-height: 1.6; }
+.promo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.promo-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 13px 15px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.promo-list a { font-weight: 700; color: var(--ink); text-decoration: none; }
+.promo-list a:hover { color: var(--brand); text-decoration: underline; }
+.promo-list span { font-size: .8rem; color: var(--muted); white-space: nowrap; }
+
+/* 제휴·광고 배너 자리 — 값이 설정되기 전에는 보이지 않는다 */
+.affiliate-slot[hidden] { display: none; }
+.affiliate-slot {
+  display: block;
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line-strong);
+  background: var(--surface);
+  font-size: .88rem;
+}
+.affiliate-slot a { font-weight: 700; }
+.affiliate-slot small { display: block; margin-top: 4px; color: var(--muted); font-size: .76rem; }
+
+/* 비교 표 강조 */
+table tr.is-now td { background: var(--brand-soft); font-weight: 700; color: var(--brand); }
+.result-warn { margin: 10px 0 0; font-size: .8rem; font-weight: 700; color: var(--danger); }
+
 .lang-hidden { display: none !important; }
 
 @media (prefers-reduced-motion: reduce) {

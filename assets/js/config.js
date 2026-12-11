@@ -9,5 +9,6 @@ window.SITE_CONFIG = {
     "mid": "",
     "bottom": ""
   },
-  "updated": "2026-12-09"
+  "affiliateSlots": {},
+  "updated": "2026-12-11"
 };

@@ -21,10 +21,15 @@ ROOT = pathlib.Path(__file__).resolve().parent
 CONFIG_PATH = ROOT / "site.config.json"
 PAGES = {
     "index.html": "",
+    "jeonse.html": "jeonse.html",
+    "vat.html": "vat.html",
+    "salary.html": "salary.html",
     "about.html": "about.html",
     "privacy.html": "privacy.html",
     "contact.html": "contact.html",
 }
+# 계산기 페이지는 검색 유입을 노리므로 우선순위를 높게 준다
+CALC_PAGES = {"jeonse.html", "vat.html", "salary.html"}
 PLACEHOLDER_EMAIL = "hello@your-domain.com"
 PLACEHOLDER_BASE = "https://your-domain.example"
 
@@ -52,6 +57,7 @@ def write_config_js(cfg):
             "mid": slots.get("mid", ""),
             "bottom": slots.get("bottom", ""),
         },
+        "affiliateSlots": cfg.get("affiliateSlots") or {},
         "updated": cfg.get("updated", ""),
     }
     text = "/* config.js — build.py 가 site.config.json 으로 생성합니다. 직접 고쳐도 되지만 다음 빌드에서 덮어씁니다. */\n"
@@ -65,8 +71,14 @@ def write_sitemap(cfg):
     entries = []
     for rel, path in PAGES.items():
         loc = base + ("/" if path == "" else "/" + path)
-        priority = "1.0" if path == "" else ("0.5" if rel == "about.html" else "0.4")
-        changefreq = "monthly" if path == "" else "yearly"
+        if path == "":
+            priority, changefreq = "1.0", "weekly"
+        elif rel in CALC_PAGES:
+            priority, changefreq = "0.9", "monthly"
+        elif rel == "about.html":
+            priority, changefreq = "0.5", "yearly"
+        else:
+            priority, changefreq = "0.4", "yearly"
         entries.append(
             "  <url>\n"
             f"    <loc>{loc}</loc>\n"

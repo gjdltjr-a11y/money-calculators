@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전세대출 이자·전월세 전환 계산기 (2026) | 머니계산소</title>
+<meta name="description" content="전세자금대출 월 이자와 보증료, 보증금을 월세로 바꿀 때의 월세를 바로 계산합니다. 전월세전환율 법정 상한(기준금리+2%p, 2026년 5.25%)과 2년 총 주거비 비교까지. 무료, 회원가입 없음.">
+<link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/jeonse.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b63c5">
+<meta name="author" content="머니계산소">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니계산소">
+<meta property="og:title" content="전세대출 이자·전월세 전환 계산기 (2026) | 머니계산소">
+<meta property="og:description" content="전세대출 월 이자·보증료와 보증금↔월세 전환 금액을 2026년 기준으로 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b63c5'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "전세대출 이자·전월세 전환 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": "전세자금대출 월 이자·보증료 계산, 만기일시와 원리금균등 비교, 보증금을 월세로 바꿀 때의 전환 월세, 전월세전환율 법정 상한 확인, 2년 총 주거비 비교"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "전월세전환율 법정 상한은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법 제7조의2는 월세 전환율을 한국은행 기준금리에 연 2%포인트를 더한 값을 넘을 수 없다고 정합니다. 2026년 11월 26일 기준금리가 3.25%로 인상되어 현재 상한은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀌므로, 계약 전에 한국은행 기준금리를 확인하고 계산기의 기준금리 칸에 넣어 주세요." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "만기일시(이자만 내는 방식)라면 월 이자는 대출금액 × 연 금리 ÷ 12입니다. 예를 들어 2억 원을 연 3.5%로 빌리면 월 이자는 약 583,333원입니다. 여기에 보증기관 보증료(연 0.05~0.2% 수준)가 별도로 붙습니다. 원리금균등으로 갚으면 매월 원금과 이자를 함께 내므로 월 부담은 커지고 총이자는 줄어듭니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "보증금을 낮추면 월세가 얼마나 오르나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "줄어든 보증금 × 전환율 ÷ 12만큼 월세가 오릅니다. 보증금 1억 원을 낮추고 전환율이 연 5.25%라면 월세가 약 437,500원 늘어납니다. 보증금 1,000만 원당으로 보면 월 43,750원입니다. 이 계산기는 법정 상한을 넘는 전환율을 입력하면 경고를 표시합니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "전세대출 이자도 연말정산에서 돌려받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "주택임차차입금 원리금 상환액의 40%를 소득공제받을 수 있습니다(연 400만 원 한도, 주택청약저축 공제와 합산). 과세기간 종료일 현재 무주택 세대의 세대주이고, 국민주택규모(전용 85㎡ 이하) 주택이며, 대출금이 임대인 계좌로 직접 입금되는 등의 요건을 갖춰야 합니다. 소득공제이므로 세액공제처럼 전액 돌려받는 것은 아니고, 본인 소득세율만큼 세금이 줄어듭니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="jeonse">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="머니계산소 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니계산소<small>MONEY CALCULATORS</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">계산기</a>
+      <a href="jeonse.html" aria-current="page">전세대출·전월세</a>
+      <a href="vat.html">부가세</a>
+      <a href="salary.html">월급·연말정산</a>
+      <a href="about.html">이용안내</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="breadcrumb"><a href="index.html">계산기</a> / 전세대출·전월세 전환</p>
+      <h1>전세대출 이자·전월세 전환 계산기</h1>
+      <p>전세자금대출의 월 이자와 보증료, 보증금을 낮추고 월세로 바꿀 때의 월세를 계산합니다. 2026년 기준금리와 4대보험·세법 기준을 반영했습니다.</p>
+      <p class="updated">최종 업데이트 2026년 12월 11일 · 기준금리 3.25% (2026.11.26)</p>
+    </div>
+
+    <ul class="tool-nav">
+      <li><a href="index.html">중개보수·취득세</a></li>
+      <li><a href="jeonse.html" aria-current="page">전세대출·전월세 전환</a></li>
+      <li><a href="vat.html">부가세</a></li>
+      <li><a href="salary.html">실수령액·연말정산</a></li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="top" data-ad-label="AD">
+      <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <!-- ============================ 전세대출 ============================ -->
+      <article class="calc" id="calc-jeonse">
+        <div class="calc-head">
+          <span class="chip">전세대출</span>
+          <h3>전세자금대출 월 이자 계산기</h3>
+          <p>대출금액·금리·기간을 넣으면 매월 이자와 보증료, 기간 총비용을 계산합니다. 만기일시와 원리금균등을 나란히 비교할 수 있습니다.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-grid">
+            <form class="form-grid" id="jeonseForm" novalidate>
+              <div class="field">
+                <label for="jAmount">대출금액</label>
+                <div class="input-wrap">
+                  <input id="jAmount" type="text" inputmode="numeric" autocomplete="off" value="200,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">전세보증금에서 자기자본을 뺀 금액</span>
+              </div>
+              <div class="field">
+                <label for="jRate">연 이자율</label>
+                <div class="input-wrap">
+                  <input id="jRate" type="text" inputmode="decimal" autocomplete="off" value="3.5">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">은행 전세자금대출 금리. 변동금리면 현재 적용 금리</span>
+              </div>
+              <div class="field">
+                <label for="jTerm">대출 기간</label>
+                <div class="input-wrap">
+                  <input id="jTerm" type="text" inputmode="numeric" autocomplete="off" value="2">
+                  <select id="jUnit" aria-label="기간 단위">
+                    <option value="year" selected>년</option>
+                    <option value="month">개월</option>
+                  </select>
+                </div>
+                <span class="hint">전세 계약 기간은 보통 2년(24개월)</span>
+              </div>
+              <div class="field">
+                <label for="jMethod">상환 방식</label>
+                <div class="input-wrap">
+                  <select id="jMethod">
+                    <option value="interestOnly" selected>만기일시 (이자만 내고 만기에 원금)</option>
+                    <option value="equal">원리금균등분할</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="jGuarantee">보증료율 (연)</label>
+                <div class="input-wrap">
+                  <input id="jGuarantee" type="text" inputmode="decimal" autocomplete="off" value="0.1">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">HUG·주택금융공사 보증료는 보통 연 0.05~0.2%. 보증 없으면 0</span>
+              </div>
+            </form>
+
+            <div class="result" aria-live="polite">
+              <h4>계산 결과</h4>
+              <div class="result-primary">
+                <span class="k" id="jPrimaryLabel">매월 이자 (보증료 포함)</span>
+                <span class="v" id="jPrimary">600,000원</span>
+                <span class="sub" id="jSub">이자 583,333원 + 보증료 16,667원 · 24개월</span>
+              </div>
+              <dl class="result-rows">
+                <div><dt>월 이자</dt><dd id="jInterest">583,333원</dd></div>
+                <div><dt>월 보증료</dt><dd id="jGuaranteeAmt">16,667원</dd></div>
+                <div><dt>월 합계</dt><dd id="jMonthlyTotal">600,000원</dd></div>
+                <div><dt>기간 총 이자</dt><dd id="jTotalInterest">14,000,000원</dd></div>
+                <div><dt>기간 총 보증료</dt><dd id="jTotalGuarantee">400,000원</dd></div>
+                <div class="total"><dt>기간 총 비용</dt><dd id="jTotalCost">14,400,000원</dd></div>
+              </dl>
+              <p class="result-note" id="jNote"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="prose">
+        <h3>전세대출 이자는 이렇게 계산합니다</h3>
+        <p>만기일시 방식(전세대출의 일반적인 형태)은 매달 <strong>이자만</strong> 내고 만기에 원금을 한 번에 갚습니다. 월 이자는 <strong>대출금액 × 연 금리 ÷ 12</strong>입니다. 2억 원을 연 3.5%로 빌리면 월 583,333원, 2년이면 1,400만 원입니다.</p>
+        <p>여기에 보증기관 보증료가 붙습니다. 전세자금대출은 보통 HUG(주택도시보증공사)나 주택금융공사 보증을 받는데, 보증료율은 보증금액·신용도·보증 종류에 따라 연 0.05~0.2% 수준입니다. 2억 원에 연 0.1%면 월 16,667원, 2년 40만 원입니다. 은행마다 우대금리와 보증료가 다르므로 실제 조건은 대출 약정서로 확인하세요.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>2억 원 · 2년 기준 금리별 월 이자 (만기일시, 보증료 제외)</caption>
+            <thead>
+              <tr><th scope="col">연 금리</th><th scope="col">월 이자</th><th scope="col">2년 총이자</th><th scope="col">월 이자 + 보증료 0.1%</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>2.5%</td><td>416,667원</td><td>10,000,000원</td><td>433,333원</td></tr>
+              <tr><td>3.0%</td><td>500,000원</td><td>12,000,000원</td><td>516,667원</td></tr>
+              <tr><td>3.5%</td><td>583,333원</td><td>14,000,000원</td><td>600,000원</td></tr>
+              <tr><td>4.0%</td><td>666,667원</td><td>16,000,000원</td><td>683,333원</td></tr>
+              <tr><td>4.5%</td><td>750,000원</td><td>18,000,000원</td><td>766,667원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>전세대출 이자, 연말정산에서 일부 돌려받습니다</h4>
+        <p>무주택 세대의 세대주가 국민주택규모(전용 85㎡ 이하) 주택을 임차하려고 받은 대출의 <strong>원리금 상환액 40%</strong>를 소득공제받을 수 있습니다. 주택청약저축 공제와 합쳐 <strong>연 400만 원</strong>이 한도입니다. 소득공제이므로 공제액에 본인 소득세율을 곱한 만큼 세금이 줄어듭니다(세액공제처럼 전액 환급되지 않습니다). 대출금이 임대인 계좌로 직접 입금되고, 입주일·전입일 전후 3개월 안에 빌린 자금이어야 하는 등의 요건이 있으니 회사 연말정산 담당자나 국세청(126)에 확인하세요.</p>
+      </div>
+
+      <!-- ============================ 전월세 전환 ============================ -->
+      <article class="calc" id="calc-rent">
+        <div class="calc-head">
+          <span class="chip">전월세 전환</span>
+          <h3>보증금 ↔ 월세 전환 계산기</h3>
+          <p>보증금을 낮추고 월세를 올리거나, 반대로 보증금을 올리고 월세를 낮출 때의 금액을 법정 전환율로 계산합니다.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-grid">
+            <form class="form-grid" id="rentForm" novalidate>
+              <div class="field">
+                <label for="rDeposit">현재 보증금</label>
+                <div class="input-wrap">
+                  <input id="rDeposit" type="text" inputmode="numeric" autocomplete="off" value="300,000,000">
+                  <span class="unit">원</span>
+                </div>
+              </div>
+              <div class="field">
+                <label for="rRent">현재 월세</label>
+                <div class="input-wrap">
+                  <input id="rRent" type="text" inputmode="numeric" autocomplete="off" value="500,000">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">전세(월세 0원)에서 시작해도 됩니다</span>
+              </div>
+              <div class="field">
+                <label for="rNewDeposit">바꿀 보증금</label>
+                <div class="input-wrap">
+                  <input id="rNewDeposit" type="text" inputmode="numeric" autocomplete="off" value="200,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <span class="hint">현재보다 낮추면 월세가 오르고, 높이면 월세가 내려갑니다</span>
+              </div>
+              <div class="field">
+                <label for="rRate">전환율 (연)</label>
+                <div class="input-wrap">
+                  <input id="rRate" type="text" inputmode="decimal" autocomplete="off" value="5.25">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">법정 상한 이하에서 임대인과 협의. 기본값은 현행 상한</span>
+              </div>
+              <div class="field">
+                <label for="rBase">한국은행 기준금리 (연)</label>
+                <div class="input-wrap">
+                  <input id="rBase" type="text" inputmode="decimal" autocomplete="off" value="3.25">
+                  <span class="unit">%</span>
+                </div>
+                <span class="hint">2026.11.26 기준 3.25%. 상한 = 기준금리 + 2%p</span>
+              </div>
+            </form>
+
+            <div class="result" aria-live="polite">
+              <h4>계산 결과</h4>
+              <div class="result-primary">
+                <span class="k">전환 후 월세</span>
+                <span class="v" id="rPrimary">937,500원</span>
+                <span class="sub" id="rSub">보증금 300,000,000원 → 200,000,000원 · 전환율 5.25%</span>
+              </div>
+              <dl class="result-rows">
+                <div><dt>월세 증감</dt><dd id="rDelta">+437,500원</dd></div>
+                <div><dt>보증금 1,000만 원당 월세</dt><dd id="rPer10m">43,750원</dd></div>
+                <div><dt>2년 총 주거비 (현재)</dt><dd id="rNow">312,000,000원</dd></div>
+                <div><dt>2년 총 주거비 (전환 후)</dt><dd id="rNext">222,500,000원</dd></div>
+                <div class="total"><dt>2년 총액 차이</dt><dd id="rDiff">−89,500,000원</dd></div>
+                <div><dt>법정 전환율 상한</dt><dd id="rCap">5.25% (기준금리 3.25% + 2%p)</dd></div>
+              </dl>
+              <p class="result-note" id="rNote"></p>
+              <p class="result-warn" id="rWarn" hidden></p>
+            </div>
+          </div>
+
+          <details class="schedule" open>
+            <summary>보증금을 얼마나 낮추면 월세가 얼마가 될까</summary>
+            <div class="table-scroll">
+              <table>
+                <caption>입력한 전환율 기준 · 보증금 인하별 월세와 2년 총액</caption>
+                <thead>
+                  <tr><th scope="col">바꿀 보증금</th><th scope="col">월세</th><th scope="col">2년 총액</th></tr>
+                </thead>
+                <tbody id="rTableBody"></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <div class="prose">
+        <h3>전월세전환율 법정 상한은 기준금리 + 2%포인트</h3>
+        <p>주택임대차보호법 제7조의2는 보증금을 월세로 바꿀 때 적용하는 전환율의 상한을 <strong>한국은행 기준금리 + 연 2%포인트</strong>로 정하고 있습니다. 2026년 11월 26일 기준금리가 3.25%로 올라 현재 상한은 <strong>연 5.25%</strong>입니다. 기준금리가 바뀌면 상한도 자동으로 바뀌므로, 계약 시점의 기준금리를 확인해 계산기의 기준금리 칸에 넣어 주세요.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>전환율별 보증금 1,000만 원당 월세</caption>
+            <thead>
+              <tr><th scope="col">전환율(연)</th><th scope="col">1,000만 원당 월세</th><th scope="col">1억 원당 월세</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>4.00%</td><td>33,333원</td><td>333,333원</td></tr>
+              <tr><td>4.50%</td><td>37,500원</td><td>375,000원</td></tr>
+              <tr><td>5.00%</td><td>41,667원</td><td>416,667원</td></tr>
+              <tr><td>5.25% (현행 상한)</td><td>43,750원</td><td>437,500원</td></tr>
+              <tr><td>6.00% (상한 초과)</td><td>50,000원</td><td>500,000원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>계산식</strong>: 늘어나는 월세 = 줄어든 보증금 × 전환율 ÷ 12. 1억 원을 낮추고 5.25%를 적용하면 월 437,500원이 붙습니다.</li>
+          <li><strong>상한을 넘으면</strong> 그 초과 부분은 효력이 없습니다. 임대인이 상한을 넘겨 요구하면 거절하고, 이미 냈다면 반환을 요구할 수 있습니다.</li>
+          <li><strong>2년 총액 비교</strong>는 보증금과 월세만 더한 값입니다. 보증금에 묶이는 돈의 이자(기회비용)는 빼고 비교했으니, 목돈을 다른 곳에 쓸 수 있다면 월세가 조금 높아도 유리할 수 있습니다.</li>
+          <li><strong>갱신 계약</strong>에서도 전환율 상한이 적용됩니다. 기존 계약을 연장하면서 보증금·월세를 바꾸는 경우도 마찬가지입니다.</li>
+        </ul>
+        <div class="callout"><strong>확인하세요.</strong> 전환율은 임대인과 임차인이 협의해 정하는 값이고, 법정 상한은 그 협의의 최대치입니다. 상한이 5.25%라고 해서 반드시 5.25%를 적용해야 하는 것은 아닙니다. 시세와 주변 전세·월세 가격을 함께 보고 협의하세요.</div>
+      </div>
+
+      <div class="affiliate-slot" data-affiliate="jeonse" hidden></div>
+
+      <div class="prose">
+        <h3>자주 묻는 질문</h3>
+        <div class="faq">
+          <details>
+            <summary>전월세전환율 법정 상한은 얼마인가요?</summary>
+            <p>주택임대차보호법 제7조의2에 따라 한국은행 기준금리에 연 2%포인트를 더한 값입니다. 2026년 11월 26일 기준금리 3.25%가 적용되어 현재 상한은 연 5.25%입니다. 기준금리가 바뀌면 상한도 함께 바뀝니다.</p>
+          </details>
+          <details>
+            <summary>전세대출 이자는 어떻게 계산하나요?</summary>
+            <p>만기일시 방식은 월 이자 = 대출금액 × 연 금리 ÷ 12입니다. 2억 원·연 3.5%면 월 583,333원이고, 여기에 보증료가 별도로 붙습니다. 원리금균등으로 갚으면 월 부담은 커지지만 총이자는 줄어듭니다.</p>
+          </details>
+          <details>
+            <summary>보증금을 낮추면 월세가 얼마나 오르나요?</summary>
+            <p>줄어든 보증금 × 전환율 ÷ 12만큼 오릅니다. 1억 원을 낮추고 5.25%를 적용하면 월 437,500원, 1,000만 원당 43,750원입니다.</p>
+          </details>
+          <details>
+            <summary>전세대출 이자도 연말정산에서 돌려받을 수 있나요?</summary>
+            <p>요건을 갖추면 원리금 상환액의 40%(연 400만 원 한도)를 소득공제받을 수 있습니다. 무주택 세대주, 국민주택규모 이하 주택, 임대인 계좌로 직접 입금 등의 조건이 있습니다. 소득공제라서 세액공제처럼 전액 돌려받지는 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom" data-ad-label="AD">
+        <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo" aria-labelledby="promoTitle">
+    <div class="wrap promo-inner">
+      <div>
+        <p class="promo-kicker">운영자가 직접 만든 자료</p>
+        <h2 id="promoTitle">계산만으로 부족할 때, 바로 쓰는 자료</h2>
+        <p>이 사이트를 만든 운영자가 부동산 중개와 세금 계산을 하면서 직접 만든 자료입니다. 필요할 때만 확인해 주세요.</p>
+      </div>
+      <ul class="promo-list">
+        <li><a href="https://ctee.kr/item/store/121664" rel="noopener">2026 연말정산 환급 미리보기 엑셀</a><span>14,900원 · 크티</span></li>
+        <li><a href="https://kmong.com/@바삭한여우5952" rel="noopener">전세 계약 전 체크리스트 47항목 PDF</a><span>9,900원 · 크몽</span></li>
+        <li><a href="tel:01030771015">부동산 상담 — 정부동산</a><span>010-3077-1015</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">머니계산소</p>
+        <p>부동산 거래 비용과 금융 이자를 법령·표준 요율로 계산하는 무료 도구입니다. 계산 결과는 참고용이며 법적·세무적 효력이 없습니다.</p>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <ul>
+          <li><a href="index.html">중개보수·취득세 계산기</a></li>
+          <li><a href="jeonse.html">전세대출·전월세 전환</a></li>
+          <li><a href="vat.html">부가세 계산기</a></li>
+          <li><a href="salary.html">실수령액·연말정산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><span>최종 업데이트 2026년 12월 11일</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 머니계산소 · MoneyCalc</span>
+      <span>문의: <a href="contact.html">contact 페이지</a></span>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p class="noscript">계산기를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 계산 기준과 요율표는 JavaScript 없이도 볼 수 있습니다.</p></div></noscript>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/calc-core.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

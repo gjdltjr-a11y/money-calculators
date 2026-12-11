@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>중개보수·취득세·대출·예금 계산기 3종 무료 | 머니계산소</title>
-<meta name="description" content="부동산 중개보수와 취득세, 전세·주택담보대출 월 상환액, 예금·적금 세후 이자를 2026년 현행 요율로 바로 계산합니다. 회원가입·앱 설치 없이 무료.">
+<title>중개보수·전세대출·부가세·실수령액 계산기 6종 무료 | 머니계산소</title>
+<meta name="description" content="부동산 중개보수·취득세, 전세대출 이자와 전월세 전환, 취득세, 부가가치세, 월급 실수령액과 연말정산 환급까지 2026년 현행 요율로 바로 계산합니다. 회원가입·앱 설치 없이 무료.">
 <link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0b63c5">
 <meta name="author" content="머니계산소">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="머니계산소">
-<meta property="og:title" content="중개보수·취득세·대출·예금 계산기 3종 무료 | 머니계산소">
-<meta property="og:description" content="복비·취득세, 대출 월 상환액, 예금·적금 세후 이자를 2026년 기준으로 30초에 계산합니다.">
+<meta property="og:title" content="중개보수·전세대출·부가세·실수령액 계산기 6종 무료 | 머니계산소">
+<meta property="og:description" content="복비·취득세, 전세대출 이자, 부가세, 월급 실수령액과 연말정산 환급을 2026년 기준으로 30초에 계산합니다.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
@@ -28,7 +28,7 @@
       "@id": "/#website",
       "name": "머니계산소",
       "alternateName": "MoneyCalc",
-      "description": "중개보수, 취득세, 대출 상환액, 예금·적금 이자를 계산하는 무료 계산기 모음",
+      "description": "중개보수, 취득세, 전세대출 이자, 전월세 전환, 부가세, 월급 실수령액·연말정산을 계산하는 무료 계산기 모음",
       "inLanguage": ["ko", "en"]
     },
     {
@@ -39,7 +39,7 @@
       "operatingSystem": "Any",
       "isAccessibleForFree": true,
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-      "featureList": "부동산 중개보수 계산, 취득세 계산, 대출 월 상환액·총이자 계산, 예금·적금 세후 이자 계산"
+      "featureList": "부동산 중개보수 계산, 취득세 계산, 대출 월 상환액·총이자 계산, 예금·적금 세후 이자 계산, 전세대출 월 이자·보증료 계산, 전월세 전환 계산, 부가가치세 예상 납부세액 계산, 월급 실수령액·연말정산 환급 계산"
     },
     {
       "@type": "FAQPage",
@@ -91,8 +91,10 @@
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="index.html" aria-current="page" data-i18n="nav.calc">계산기</a>
+      <a href="jeonse.html" data-i18n="nav.jeonse">전세대출·전월세</a>
+      <a href="vat.html" data-i18n="nav.vat">부가세</a>
+      <a href="salary.html" data-i18n="nav.salary">월급·연말정산</a>
       <a href="about.html" data-i18n="nav.about">이용안내</a>
-      <a href="privacy.html" data-i18n="nav.privacy">개인정보</a>
       <a href="contact.html" data-i18n="nav.contact">문의</a>
     </nav>
     <div class="lang-switch" role="group" aria-label="언어 선택 / Language">
@@ -107,8 +109,8 @@
     <div class="wrap hero-inner">
       <div>
         <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">2026년 현행 요율 반영 · 무료</span></span>
-        <h1 data-i18n="hero.title">복비·취득세부터 대출 이자까지, 30초에 계산</h1>
-        <p class="lede" data-i18n="hero.lede">부동산 거래 비용과 대출·예금 이자를 법령에 정해진 요율로 계산합니다. 회원가입 없이, 입력한 값은 서버로 전송되지 않습니다.</p>
+        <h1 data-i18n="hero.title">복비·전세대출·부가세·실수령액, 30초에 계산</h1>
+        <p class="lede" data-i18n="hero.lede">부동산 거래 비용, 전세대출 이자, 부가세, 월급 실수령액을 법령에 정해진 요율로 계산합니다. 회원가입 없이, 입력한 값은 서버로 전송되지 않습니다.</p>
         <div class="hero-actions">
           <a class="btn" href="#calc-fee" data-i18n="hero.cta1">계산기 바로 쓰기</a>
           <a class="btn btn-ghost" href="#guides" data-i18n="hero.cta2">계산 기준 보기</a>
@@ -117,9 +119,12 @@
       <aside class="hero-card">
         <h2 data-i18n="hero.card.title">여기서 계산할 수 있는 것</h2>
         <ul class="hero-list">
-          <li><span class="num" aria-hidden="true">1</span><span><strong data-i18n="hero.card.1.t">부동산 복비</strong> <span data-i18n="hero.card.1.d">매매·전세·월세 중개보수 상한과 취득세·지방교육세·농특세</span></span></li>
-          <li><span class="num" aria-hidden="true">2</span><span><strong data-i18n="hero.card.2.t">대출 상환액</strong> <span data-i18n="hero.card.2.d">전세대출·주택담보대출의 월 상환액과 총이자</span></span></li>
-          <li><span class="num" aria-hidden="true">3</span><span><strong data-i18n="hero.card.3.t">예금·적금 이자</strong> <span data-i18n="hero.card.3.d">15.4% 이자소득세를 뺀 세후 이자와 만기 수령액</span></span></li>
+          <li><span class="num" aria-hidden="true">1</span><span><strong data-i18n="hero.card.1.t">부동산 복비</strong> <span data-i18n="hero.card.1.d">매매·전세·월세·상가 중개보수 상한과 취득세·지방교육세·농특세</span></span></li>
+          <li><span class="num" aria-hidden="true">2</span><span><strong data-i18n="hero.card.4.t">전세대출·전월세</strong> <span data-i18n="hero.card.4.d">전세대출 월 이자·보증료, 보증금을 월세로 바꿀 때의 전환 금액</span></span></li>
+          <li><span class="num" aria-hidden="true">3</span><span><strong data-i18n="hero.card.5.t">부가세</strong> <span data-i18n="hero.card.5.d">일반·간이과세자의 예상 납부세액과 업종별 부가율</span></span></li>
+          <li><span class="num" aria-hidden="true">4</span><span><strong data-i18n="hero.card.6.t">월급·연말정산</strong> <span data-i18n="hero.card.6.d">4대보험·소득세를 뺀 실수령액과 예상 환급액</span></span></li>
+          <li><span class="num" aria-hidden="true">5</span><span><strong data-i18n="hero.card.2.t">대출 상환액</strong> <span data-i18n="hero.card.2.d">전세대출·주택담보대출의 월 상환액과 총이자</span></span></li>
+          <li><span class="num" aria-hidden="true">6</span><span><strong data-i18n="hero.card.3.t">예금·적금 이자</strong> <span data-i18n="hero.card.3.d">15.4% 이자소득세를 뺀 세후 이자와 만기 수령액</span></span></li>
         </ul>
       </aside>
     </div>
@@ -131,11 +136,43 @@
     </div>
   </div>
 
+  <!-- 새 계산기 바로가기 -->
+  <section class="section" id="tools" style="padding-bottom:6px">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 data-i18n="tools.title">새로 추가한 계산기</h2>
+        <p data-i18n="tools.lede">전세대출·전월세 전환, 부가세, 월급 실수령액과 연말정산은 각각 전용 페이지에서 더 자세히 계산합니다.</p>
+      </div>
+      <div class="tool-grid">
+        <a class="tool-card" href="jeonse.html">
+          <p class="ic" aria-hidden="true">🏠</p>
+          <h3 data-i18n="tools.jeonse.t">전세대출 이자 · 전월세 전환</h3>
+          <p data-i18n="tools.jeonse.d">전세자금대출 월 이자와 보증료, 보증금을 낮출 때 오르는 월세(법정 상한 5.25%)를 계산합니다.</p>
+        </a>
+        <a class="tool-card" href="vat.html">
+          <p class="ic" aria-hidden="true">🧾</p>
+          <h3 data-i18n="tools.vat.t">부가가치세 예상 납부세액</h3>
+          <p data-i18n="tools.vat.d">일반과세자와 간이과세자(업종별 부가율 15~40%)의 이번 과세기간 납부세액을 계산합니다.</p>
+        </a>
+        <a class="tool-card" href="salary.html">
+          <p class="ic" aria-hidden="true">💰</p>
+          <h3 data-i18n="tools.salary.t">월급 실수령액 · 연말정산</h3>
+          <p data-i18n="tools.salary.d">2026년 4대보험과 소득세를 뺀 실수령액, 연말정산 예상 환급액을 확인합니다.</p>
+        </a>
+        <a class="tool-card" href="#calc-fee">
+          <p class="ic" aria-hidden="true">📄</p>
+          <h3 data-i18n="tools.fee.t">중개보수 · 취득세</h3>
+          <p data-i18n="tools.fee.d">매매·전세·월세·상가 복비 상한과 취득세·지방교육세·농어촌특별세를 계산합니다.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ============================== 계산기 1 ============================== -->
   <section class="section" id="calculators">
     <div class="wrap">
       <div class="section-head">
-        <h2 data-i18n="calc.title">무료 계산기 3종</h2>
+        <h2 data-i18n="calc.title">무료 계산기 6종</h2>
         <p data-i18n="calc.lede">숫자를 넣으면 결과가 바로 바뀝니다. 계산식과 기준은 각 계산기 아래에 함께 적어 두었습니다.</p>
       </div>
 
@@ -637,9 +674,26 @@
         </div>
       </div>
 
+      <div class="affiliate-slot" data-affiliate="home" hidden></div>
+
       <div class="ad-slot" data-ad-slot="bottom" data-ad-label="AD">
         <span class="ad-placeholder" data-i18n="ad.placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
       </div>
+    </div>
+  </section>
+
+  <section class="promo" aria-labelledby="promoTitle">
+    <div class="wrap promo-inner">
+      <div>
+        <p class="promo-kicker" data-i18n="promo.kicker">운영자가 직접 만든 자료</p>
+        <h2 id="promoTitle" data-i18n="promo.title">계산만으로 부족할 때, 바로 쓰는 자료</h2>
+        <p data-i18n="promo.lede">이 사이트를 만든 운영자가 부동산 중개와 세금 계산을 하면서 직접 만든 자료입니다. 필요할 때만 확인해 주세요.</p>
+      </div>
+      <ul class="promo-list">
+        <li><a href="https://ctee.kr/item/store/121664" rel="noopener" data-i18n="promo.item1">2026 연말정산 환급 미리보기 엑셀</a><span data-i18n="promo.item1.meta">14,900원 · 크티</span></li>
+        <li><a href="https://kmong.com/@바삭한여우5952" rel="noopener" data-i18n="promo.item2">전세 계약 전 체크리스트 47항목 PDF</a><span data-i18n="promo.item2.meta">9,900원 · 크몽</span></li>
+        <li><a href="tel:01030771015" data-i18n="promo.item3">부동산 상담 — 정부동산</a><span data-i18n="promo.item3.meta">010-3077-1015</span></li>
+      </ul>
     </div>
   </section>
 </main>
@@ -654,7 +708,10 @@
       <div>
         <h3 data-i18n="footer.menu">바로가기</h3>
         <ul>
-          <li><a href="index.html" data-i18n="footer.link.calc">계산기 3종</a></li>
+          <li><a href="index.html" data-i18n="footer.link.calc">계산기 6종</a></li>
+          <li><a href="jeonse.html" data-i18n="nav.jeonse">전세대출·전월세</a></li>
+          <li><a href="vat.html" data-i18n="nav.vat">부가세</a></li>
+          <li><a href="salary.html" data-i18n="nav.salary">월급·연말정산</a></li>
           <li><a href="about.html" data-i18n="footer.link.about">사이트 소개</a></li>
           <li><a href="privacy.html" data-i18n="footer.link.privacy">개인정보처리방침</a></li>
           <li><a href="contact.html" data-i18n="footer.link.contact">문의하기</a></li>
@@ -665,7 +722,7 @@
         <ul>
           <li><a href="about.html#basis" data-i18n="footer.link.basis">계산 기준과 출처</a></li>
           <li><a href="about.html#disclaimer" data-i18n="footer.link.disclaimer">면책 고지</a></li>
-          <li><span data-i18n="footer.updated">최종 업데이트 2026년 12월 9일</span></li>
+          <li><span data-i18n="footer.updated">최종 업데이트 2026년 12월 11일</span></li>
         </ul>
       </div>
     </div>

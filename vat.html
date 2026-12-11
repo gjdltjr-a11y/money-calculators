@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부가가치세(부가세) 계산기 — 일반·간이과세자 예상 납부세액 | 머니계산소</title>
+<meta name="description" content="매출과 매입을 넣으면 일반과세자·간이과세자의 부가가치세 예상 납부세액을 바로 계산합니다. 업종별 부가율(15~40%), 매입 공제 0.5%, 4,800만 원 납부의무 면제까지 2026년 기준.">
+<link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/vat.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b63c5">
+<meta name="author" content="머니계산소">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="머니계산소">
+<meta property="og:title" content="부가가치세(부가세) 계산기 — 일반·간이과세자 예상 납부세액">
+<meta property="og:description" content="매출·매입으로 부가세 예상 납부액을 계산합니다. 간이과세 업종별 부가율과 매입 공제 반영.">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b63c5'/%3E%3Ctext x='16' y='23' font-family='sans-serif' font-size='18' font-weight='bold' fill='%23fff' text-anchor='middle'%3E%E2%82%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/css/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부가가치세 예상 납부세액 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "featureList": "일반과세자 매출세액·매입세액 계산, 간이과세자 업종별 부가율 계산, 매입 공제 0.5%, 납부의무 면제 판정"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "간이과세자는 부가세를 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간이과세자의 납부세액은 공급대가 × 업종별 부가가치율 × 10%에서, 세금계산서를 받은 매입 공급대가의 0.5%를 뺀 금액입니다. 업종별 부가가치율은 소매·음식점업 15%, 제조·농림어업 20%, 숙박업 25%, 건설·운수창고·정보통신업 30%, 금융·보험·전문과학기술·부동산 관련 40%, 그 밖의 서비스업 30%입니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "매출이 4,800만 원이 안 되면 부가세를 안 내도 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "간이과세자는 해당 과세기간 공급대가 합계가 4,800만 원 미만이면 납부의무가 면제됩니다(가산세는 제외). 다만 매입세액 공제를 받은 경우에는 그 금액을 납부해야 하고, 일반과세자는 이 면제가 적용되지 않습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "부가세 신고·납부 기간은 언제인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "개인 일반과세자는 1기 확정신고(7월 1~25일)와 2기 확정신고(다음 해 1월 1~25일)를 합니다. 법인 일반과세자는 1기 예정(4월 1~25일)·확정(7월 1~25일), 2기 예정(10월 1~25일)·확정(다음 해 1월 1~25일)을 신고합니다. 간이과세자는 다음 해 1월에 한 번 신고합니다. 기한을 넘기면 무신고 가산세 10%와 납부불성실 가산세(하루 0.022%)가 붙습니다." }
+    },
+    {
+      "@type": "Question",
+      "name": "매입세액은 무엇이든 공제되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "세금계산서·신용카드매출전표 등 적격 증빙을 받은 매입분만 공제됩니다. 접대비, 비영업용 승용차, 면세사업 관련 매입 등은 공제되지 않습니다. 간이과세자는 매입세액 전액 공제 대신 공급대가의 0.5%를 공제합니다." }
+    }
+  ]
+}
+</script>
+</head>
+<body data-page="vat">
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="머니계산소 홈">
+      <span class="brand-mark" aria-hidden="true">₩</span>
+      <span>머니계산소<small>MONEY CALCULATORS</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html">계산기</a>
+      <a href="jeonse.html">전세대출·전월세</a>
+      <a href="vat.html" aria-current="page">부가세</a>
+      <a href="salary.html">월급·연말정산</a>
+      <a href="about.html">이용안내</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="breadcrumb"><a href="index.html">계산기</a> / 부가세</p>
+      <h1>부가가치세(부가세) 예상 납부세액 계산기</h1>
+      <p>매출과 매입을 넣으면 이번 과세기간에 낼 부가세를 미리 계산합니다. 일반과세자와 간이과세자(업종별 부가율) 모두 2026년 기준으로 계산합니다.</p>
+      <p class="updated">최종 업데이트 2026년 12월 11일 · 부가가치세법 시행령 제111조 기준</p>
+    </div>
+
+    <ul class="tool-nav">
+      <li><a href="index.html">중개보수·취득세</a></li>
+      <li><a href="jeonse.html">전세대출·전월세 전환</a></li>
+      <li><a href="vat.html" aria-current="page">부가세</a></li>
+      <li><a href="salary.html">실수령액·연말정산</a></li>
+    </ul>
+  </div>
+
+  <div class="wrap">
+    <div class="ad-slot" data-ad-slot="top" data-ad-label="AD">
+      <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <article class="calc" id="calc-vat">
+        <div class="calc-head">
+          <span class="chip">사업자</span>
+          <h3>부가세 예상 납부세액 계산기</h3>
+          <p>매출액과 매입액을 넣으면 낼 세금이 바로 나옵니다. 금액이 부가세 포함인지 공급가액인지 골라 주세요.</p>
+        </div>
+        <div class="calc-body">
+          <div class="calc-grid">
+            <form class="form-grid" id="vatForm" novalidate>
+              <div class="field">
+                <label for="vType">과세자 유형</label>
+                <div class="input-wrap">
+                  <select id="vType">
+                    <option value="general" selected>일반과세자</option>
+                    <option value="simplified">간이과세자</option>
+                  </select>
+                </div>
+                <span class="hint">직전 연도 공급대가 1억 400만 원 미만이면 간이과세 대상</span>
+              </div>
+
+              <div class="field">
+                <label for="vSales">매출액</label>
+                <div class="input-wrap">
+                  <input id="vSales" type="text" inputmode="numeric" autocomplete="off" value="11,000,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="input-wrap" style="margin-top:6px">
+                  <select id="vSalesBasis" aria-label="매출액 기준">
+                    <option value="inclusive" selected>부가세 포함 금액</option>
+                    <option value="exclusive">공급가액 (부가세 별도)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="vPurchases">매입액 (세금계산서 수취분)</label>
+                <div class="input-wrap">
+                  <input id="vPurchases" type="text" inputmode="numeric" autocomplete="off" value="5,500,000">
+                  <span class="unit">원</span>
+                </div>
+                <div class="input-wrap" style="margin-top:6px">
+                  <select id="vPurchBasis" aria-label="매입액 기준">
+                    <option value="inclusive" selected>부가세 포함 금액</option>
+                    <option value="exclusive">공급가액 (부가세 별도)</option>
+                  </select>
+                </div>
+                <span class="hint">간이과세자는 매입액의 0.5%만 공제됩니다</span>
+              </div>
+
+              <div class="field" id="vSectorWrap" hidden>
+                <label for="vSector">업종 (간이과세 부가율)</label>
+                <div class="input-wrap">
+                  <select id="vSector">
+                    <option value="retail" selected>소매업·음식점업 (15%)</option>
+                    <option value="manufacture">제조업·농림어업 (20%)</option>
+                    <option value="lodging">숙박업 (25%)</option>
+                    <option value="construction">건설업·운수창고업·정보통신업 (30%)</option>
+                    <option value="finance">금융·보험·전문과학기술·부동산 (40%)</option>
+                    <option value="other">그 밖의 서비스업 (30%)</option>
+                  </select>
+                </div>
+              </div>
+            </form>
+
+            <div class="result" aria-live="polite">
+              <h4>계산 결과</h4>
+              <div class="result-primary">
+                <span class="k" id="vPrimaryLabel">예상 납부세액 (일반과세)</span>
+                <span class="v" id="vPrimary">500,000원</span>
+                <span class="sub" id="vSub">세율 10%</span>
+              </div>
+              <dl class="result-rows">
+                <div><dt>매출 공급가액</dt><dd id="vSupply">10,000,000원</dd></div>
+                <div><dt>매출세액</dt><dd id="vOutput">1,000,000원</dd></div>
+                <div><dt>매입 공급가액</dt><dd id="vPurchaseSupply">5,000,000원</dd></div>
+                <div><dt id="vInputLabel">매입세액</dt><dd id="vInput">500,000원</dd></div>
+                <div><dt>차감 금액 (매출−매입)</dt><dd id="vNet">500,000원</dd></div>
+                <div><dt>매출 대비 실효세율</dt><dd id="vEffective">5.00%</dd></div>
+              </dl>
+              <p class="result-note" id="vNote"></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="prose">
+        <h3>일반과세자와 간이과세자, 계산이 이렇게 다릅니다</h3>
+        <p><strong>일반과세자</strong>는 매출세액(공급가액 × 10%)에서 매입세액(공급가액 × 10%)을 뺀 금액을 냅니다. 거래 단계마다 부가세를 주고받기 때문에, 매입이 많으면 낼 세금이 줄거나 환급될 수 있습니다.</p>
+        <p><strong>간이과세자</strong>는 매입세액을 전액 공제받지 못하고, 업종별로 정해진 부가가치율을 곱합니다. <strong>납부세액 = 공급대가 × 부가가치율 × 10% − 매입 공급대가 × 0.5%</strong>입니다. 같은 매출이라도 업종에 따라 세금이 몇 배 차이 나므로, 내 업종이 어디에 속하는지가 가장 중요합니다.</p>
+        <div class="table-scroll">
+          <table>
+            <caption>간이과세자 업종별 부가가치율 (부가가치세법 시행령 제111조②)</caption>
+            <thead>
+              <tr><th scope="col">업종</th><th scope="col">부가가치율</th><th scope="col">실질 세율</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>소매업, 재생용 재료수집·판매업, 음식점업</td><td>15%</td><td>1.5%</td></tr>
+              <tr><td>제조업, 농업·임업·어업, 소화물 전문 운송업</td><td>20%</td><td>2.0%</td></tr>
+              <tr><td>숙박업</td><td>25%</td><td>2.5%</td></tr>
+              <tr><td>건설업, 운수·창고업, 정보통신업</td><td>30%</td><td>3.0%</td></tr>
+              <tr><td>금융·보험, 전문·과학·기술서비스업, 사업시설관리·임대, 부동산 관련</td><td>40%</td><td>4.0%</td></tr>
+              <tr><td>그 밖의 서비스업</td><td>30%</td><td>3.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>예를 들어 음식점업(15%)으로 연 매출 7,000만 원(공급대가), 매입 3,000만 원이면 납부세액은 7,000만 × 15% × 10% = 105만 원에서 매입 공제 15만 원을 뺀 <strong>90만 원</strong>입니다. 같은 매출을 일반과세자로 신고하면 매입 구조에 따라 300만 원 안팎이 될 수 있습니다.</p>
+
+        <h3>신고·납부 일정 (2026년)</h3>
+        <div class="table-scroll">
+          <table>
+            <caption>사업자 유형별 부가세 신고 기간</caption>
+            <thead>
+              <tr><th scope="col">구분</th><th scope="col">1기</th><th scope="col">2기</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>개인 일반과세자</td><td>확정신고 7월 1~25일</td><td>확정신고 다음 해 1월 1~25일</td></tr>
+              <tr><td>법인 일반과세자</td><td>예정 4월 1~25일 · 확정 7월 1~25일</td><td>예정 10월 1~25일 · 확정 다음 해 1월 1~25일</td></tr>
+              <tr><td>간이과세자</td><td>—</td><td>다음 해 1월 1~25일 (연 1회)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul>
+          <li><strong>납부의무 면제</strong>: 간이과세자는 과세기간 공급대가가 4,800만 원 미만이면 납부의무가 면제됩니다(가산세 제외). 매입 공제를 받은 경우 그 금액은 냅니다.</li>
+          <li><strong>가산세</strong>: 무신고 10%(부정무신고 40%), 납부불성실 하루 0.022%가 붙습니다. 기한을 넘기면 금액이 빠르게 커집니다.</li>
+          <li><strong>환급</strong>: 일반과세자는 매입세액이 매출세액보다 크면 환급받을 수 있습니다. 다만 적격 증빙이 없는 매입은 공제되지 않습니다.</li>
+        </ul>
+        <div class="callout"><strong>이 계산기에 없는 것.</strong> 세금계산서 발급 시기, 신용카드 매출전표 발행세액공제, 의제매입세액공제, 재고매입세액, 가산세, 감면·과세유형 전환은 반영하지 않았습니다. 실제 신고 금액은 홈택스 신고서나 세무사 확인을 기준으로 하세요.</div>
+      </div>
+
+      <div class="affiliate-slot" data-affiliate="vat" hidden></div>
+
+      <div class="prose">
+        <h3>자주 묻는 질문</h3>
+        <div class="faq">
+          <details>
+            <summary>간이과세자는 부가세를 어떻게 계산하나요?</summary>
+            <p>공급대가 × 업종별 부가가치율 × 10%에서 매입 공급대가의 0.5%를 뺍니다. 업종별 부가가치율은 15~40%입니다.</p>
+          </details>
+          <details>
+            <summary>매출이 4,800만 원이 안 되면 부가세를 안 내도 되나요?</summary>
+            <p>간이과세자는 과세기간 공급대가 4,800만 원 미만이면 납부의무가 면제됩니다(가산세 제외). 일반과세자에게는 적용되지 않습니다.</p>
+          </details>
+          <details>
+            <summary>부가세 신고 기간은 언제인가요?</summary>
+            <p>개인 일반과세자는 7월과 다음 해 1월, 법인은 4·7·10월과 다음 해 1월, 간이과세자는 다음 해 1월에 신고합니다.</p>
+          </details>
+          <details>
+            <summary>매입세액은 무엇이든 공제되나요?</summary>
+            <p>세금계산서 등 적격 증빙을 받은 매입만 공제됩니다. 접대비, 비영업용 승용차, 면세사업 관련 매입은 공제되지 않습니다.</p>
+          </details>
+        </div>
+      </div>
+
+      <div class="ad-slot" data-ad-slot="bottom" data-ad-label="AD">
+        <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo" aria-labelledby="promoTitle">
+    <div class="wrap promo-inner">
+      <div>
+        <p class="promo-kicker">운영자가 직접 만든 자료</p>
+        <h2 id="promoTitle">계산만으로 부족할 때, 바로 쓰는 자료</h2>
+        <p>이 사이트를 만든 운영자가 부동산 중개와 세금 계산을 하면서 직접 만든 자료입니다. 필요할 때만 확인해 주세요.</p>
+      </div>
+      <ul class="promo-list">
+        <li><a href="https://ctee.kr/item/store/121664" rel="noopener">2026 연말정산 환급 미리보기 엑셀</a><span>14,900원 · 크티</span></li>
+        <li><a href="https://kmong.com/@바삭한여우5952" rel="noopener">전세 계약 전 체크리스트 47항목 PDF</a><span>9,900원 · 크몽</span></li>
+        <li><a href="tel:01030771015">부동산 상담 — 정부동산</a><span>010-3077-1015</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">머니계산소</p>
+        <p>부동산 거래 비용과 금융 이자를 법령·표준 요율로 계산하는 무료 도구입니다. 계산 결과는 참고용이며 법적·세무적 효력이 없습니다.</p>
+      </div>
+      <div>
+        <h3>바로가기</h3>
+        <ul>
+          <li><a href="index.html">중개보수·취득세 계산기</a></li>
+          <li><a href="jeonse.html">전세대출·전월세 전환</a></li>
+          <li><a href="vat.html">부가세 계산기</a></li>
+          <li><a href="salary.html">실수령액·연말정산</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <ul>
+          <li><a href="about.html">사이트 소개</a></li>
+          <li><a href="privacy.html">개인정보처리방침</a></li>
+          <li><a href="contact.html">문의하기</a></li>
+          <li><span>최종 업데이트 2026년 12월 11일</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 머니계산소 · MoneyCalc</span>
+      <span>문의: <a href="contact.html">contact 페이지</a></span>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p class="noscript">계산기를 쓰려면 브라우저에서 JavaScript를 켜 주세요. 계산 기준과 요율표는 JavaScript 없이도 볼 수 있습니다.</p></div></noscript>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/calc-core.js"></script>
+<script src="assets/js/calculators.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

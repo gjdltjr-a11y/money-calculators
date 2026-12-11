@@ -80,11 +80,33 @@
     });
   }
 
+  function initAffiliates() {
+    var slots = CFG.affiliateSlots || {};
+    document.querySelectorAll('.affiliate-slot[data-affiliate]').forEach(function (box) {
+      var item = slots[box.getAttribute('data-affiliate')];
+      if (!item || !item.href || !item.label) return;   // 값이 없으면 자리를 비워 둔다
+      box.textContent = '';
+      var link = document.createElement('a');
+      link.href = item.href;
+      link.rel = 'noopener sponsored';
+      link.target = '_blank';
+      link.textContent = item.label;
+      box.appendChild(link);
+      if (item.note) {
+        var note = document.createElement('small');
+        note.textContent = item.note;
+        box.appendChild(note);
+      }
+      box.hidden = false;
+    });
+  }
+
   function init() {
     document.documentElement.setAttribute('data-js', 'on');
     initLang();
     initContact();
     initAds();
+    initAffiliates();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
