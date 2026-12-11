@@ -655,7 +655,7 @@
 
       out.primary.textContent = won(res.finalPayable);
       out.label.textContent = res.type === 'simplified' ? '예상 납부세액 (간이과세)' : '예상 납부세액 (일반과세)';
-      out.supply.textContent = won(res.supply) + (res.type === 'simplified' ? ' (공급대가)' : ' (공급가액)');
+      out.supply.textContent = won(res.supply) + (res.type === 'simplified' ? ' (공급대가)' : '');
       out.output.textContent = won(res.outputTax);
       out.purchaseSupply.textContent = won(res.purchaseSupply);
       out.input.textContent = won(res.inputTax);
