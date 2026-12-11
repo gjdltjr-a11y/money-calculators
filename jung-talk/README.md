@@ -76,3 +76,8 @@ vendor/supabase.js    Supabase JS v2 (로컬 번들, 오프라인 동작)
 icons/                앱 아이콘 (chat + 정부동산 색)
 tools/make_icons.py   아이콘 재생성 스크립트
 ```
+
+## 고칠 때 (배포 메모)
+
+`app.js` · `styles.css`를 고치면 `index.html`의 `?v=` 번호와 `sw.js`의 `CACHE` 이름을 함께 올린 뒤 올려 주세요.
+(브라우저 캐시 때문에 번호를 올리지 않으면 직원 기기에 옛 화면이 남을 수 있습니다.)

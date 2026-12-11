@@ -1834,7 +1834,19 @@ function init() {
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js').catch(() => {});
+      navigator.serviceWorker.register('sw.js').then((reg) => {
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'activated' && navigator.serviceWorker.controller
+              && !sessionStorage.getItem('jt.swreload')) {
+              sessionStorage.setItem('jt.swreload', '1');
+              location.reload();
+            }
+          });
+        });
+      }).catch(() => {});
     });
   }
 }
