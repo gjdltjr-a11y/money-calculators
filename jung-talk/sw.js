@@ -2,10 +2,10 @@
 const CACHE = 'jung-talk-v3';
 const SHELL = [
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=3',
+  './app.js?v=3',
   './manifest.json',
-  './vendor/supabase.js',
+  './vendor/supabase.js?v=3',
   './icons/favicon.svg',
   './icons/favicon-48.png',
   './icons/icon-180.png',
@@ -40,7 +40,7 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).catch(() => caches.match('./index.html')),
+      fetch(req, { cache: 'reload' }).catch(() => caches.match('./index.html')),
     );
     return;
   }
