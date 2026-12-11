@@ -9,6 +9,7 @@
     'nav.jeonse': 'Jeonse loan & rent',
     'nav.vat': 'VAT',
     'nav.salary': 'Salary & tax',
+    'nav.fortune': '2027 fortune & tarot',
     'nav.about': 'About',
     'nav.privacy': 'Privacy',
     'nav.contact': 'Contact',
@@ -78,10 +79,14 @@
     'promo.lede': 'These are materials the operator made while brokering property and working through these calculations. Look only if useful.',
     'promo.item1': '2026 year-end tax refund preview (Excel)',
     'promo.item1.meta': 'KRW 14,900 · ctee',
+    'promo.item0': '2027 money calendar & savings tracker (A4 PDF)',
+    'promo.item0.meta': 'KRW 3,900 · ctee',
     'promo.item2': 'Pre-contract jeonse checklist, 47 items (PDF)',
     'promo.item2.meta': 'KRW 9,900 · kmong',
     'promo.item3': 'Property consultation — Jung Budongsan',
     'promo.item3.meta': '010-3077-1015',
+    'promo.item4': 'Browse all Kkoma Byeol materials on ctee',
+    'promo.item4.meta': 'From KRW 2,900 · ctee',
 
     /* ---------- calculator 1 ---------- */
     'calc1.chip': 'Real estate',

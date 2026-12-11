@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 재물운·건강운 & 오늘의 타로 | 꼬마별잡화</title>
   <meta name="description" content="생년월일로 보는 2027년 재물운·건강운과 22장 메이저 아르카나 오늘의 타로. 무료로 확인하고 2027년 행운 캘린더까지 챙겨 보세요." />
+  <link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/fortune.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2027 재물운·건강운 & 오늘의 타로 | 꼬마별잡화" />
+  <meta property="og:description" content="회원가입 없이 바로 보는 무료 2027 운세와 원카드 타로. 황금 달·행운 컬러까지 한 번에 확인하세요." />
+  <meta property="og:url" content="https://gjdltjr-a11y.github.io/money-calculators/fortune.html" />
   <style>
     :root {
       --bg: #0f1221;
@@ -307,6 +312,47 @@
       font-size: 12px;
       color: var(--muted);
     }
+    /* 광고 자리 — AdSense 승인 전에는 숨김(site.js가 hidden 처리) */
+    .ad-slot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin: 24px auto;
+      min-height: 250px;
+      padding: 14px;
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .ad-slot::before {
+      content: attr(data-ad-label);
+      position: absolute;
+      top: 6px;
+      left: 10px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+    }
+    .ad-slot[data-filled="true"] {
+      border: 0;
+      background: none;
+      min-height: 0;
+      padding: 0;
+      display: block;
+    }
+    .ad-slot[data-filled="true"]::before { content: none; }
+    .ad-slot[hidden] { display: none; }
+    .ad-slot .ad-placeholder { color: var(--muted); font-size: 12px; }
+    .cross-links { margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .cross-links a {
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+    .cross-links a:hover { color: var(--text); border-color: var(--gold); }
   </style>
 </head>
 <body>
@@ -321,6 +367,10 @@
       <h1>2027 재물운·건강운 &amp; 원카드 타로</h1>
       <p>회원가입 없이 바로 확인하는 무료 리딩 · 좋은 기운이 닿았다면 가벼운 복채로 응원해 주세요</p>
     </section>
+
+    <div class="ad-slot" data-ad-slot="top" data-ad-label="AD">
+      <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+    </div>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('fortune', this)">🔮 2027 재물·건강운</button>
@@ -412,7 +462,25 @@
         </div>
         <a class="buy-pill" href="https://ctee.kr/item/store/121664" target="_blank" rel="noopener">보러가기</a>
       </div>
+      <div class="goods-item">
+        <div class="goods-info">
+          <strong>크티 '꼬마별잡화' 전체 자료</strong>
+          <span>가계부·견적서·연말정산·재물운 달력까지 한 곳에서 (2,900원~)</span>
+        </div>
+        <a class="buy-pill" href="https://ctee.kr/place/silmusheet" target="_blank" rel="noopener">구경하기</a>
+      </div>
     </section>
+
+    <div class="ad-slot" data-ad-slot="bottom" data-ad-label="AD">
+      <span class="ad-placeholder">광고 영역 — AdSense 승인 후 자동으로 표시됩니다</span>
+    </div>
+
+    <div class="cross-links">
+      <a href="index.html">무료 계산기 모음</a>
+      <a href="salary.html">연말정산 환급 계산</a>
+      <a href="jeonse.html">전세대출 이자 계산</a>
+      <a href="vat.html">부가세 계산</a>
+    </div>
 
     <footer>
       본 운세·타로 결과는 가벼운 참고용 엔터테인먼트 콘텐츠입니다. · 꼬마별잡화 (@kkomabyeol_note)
@@ -499,5 +567,7 @@
 
     renderDeck();
   </script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
 </body>
 </html>

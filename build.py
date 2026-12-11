@@ -24,12 +24,13 @@ PAGES = {
     "jeonse.html": "jeonse.html",
     "vat.html": "vat.html",
     "salary.html": "salary.html",
+    "fortune.html": "fortune.html",
     "about.html": "about.html",
     "privacy.html": "privacy.html",
     "contact.html": "contact.html",
 }
 # 계산기 페이지는 검색 유입을 노리므로 우선순위를 높게 준다
-CALC_PAGES = {"jeonse.html", "vat.html", "salary.html"}
+CALC_PAGES = {"jeonse.html", "vat.html", "salary.html", "fortune.html"}
 PLACEHOLDER_EMAIL = "hello@your-domain.com"
 PLACEHOLDER_BASE = "https://your-domain.example"
 
