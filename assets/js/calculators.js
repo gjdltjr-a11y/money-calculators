@@ -577,9 +577,7 @@
       out.cap.textContent = pct(res.legalCap / 100, 2) + ' (기준금리 ' + pct(res.baseRatePct / 100, 2) + ' + 2%p)';
 
       var note;
-      if (res.overCap) {
-        note = '입력한 전환율이 법정 상한(' + pct(res.legalCap / 100, 2) + ')을 넘습니다. 주택임대차보호법 제7조의2에 따라 상한을 넘는 월세 전환은 효력이 없습니다.';
-      } else if (res.depositDiff > 0) {
+      if (res.depositDiff > 0) {
         note = '보증금을 ' + won(res.depositDiff) + ' 낮추는 대신 월세가 ' + won(Math.abs(d)) + ' 오릅니다. 보증금 1,000만 원당 월세는 ' + won(res.per10m) + '입니다.';
       } else if (res.depositDiff < 0) {
         note = '보증금을 ' + won(-res.depositDiff) + ' 올리는 대신 월세가 ' + won(Math.abs(d)) + ' 내려갑니다.';
@@ -592,7 +590,7 @@
       if (out.warn) {
         out.warn.hidden = !res.overCap;
         out.warn.textContent = res.overCap
-          ? '⚠ 전환율 ' + pct(res.annualRatePct / 100, 2) + '은 법정 상한 ' + pct(res.legalCap / 100, 2) + '을 넘습니다.'
+          ? '⚠ 전환율 ' + pct(res.annualRatePct / 100, 2) + '가 법정 상한 ' + pct(res.legalCap / 100, 2) + '를 넘습니다. 주택임대차보호법 제7조의2에 따라 상한을 넘는 월세 전환은 효력이 없습니다.'
           : '';
       }
 
