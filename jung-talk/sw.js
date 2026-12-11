@@ -1,11 +1,11 @@
 /* 정부동산 사내 메신저 — service worker */
-const CACHE = 'jung-talk-v6';
+const CACHE = 'jung-talk-v7';
 const SHELL = [
   './index.html',
-  './styles.css?v=6',
-  './app.js?v=6',
+  './styles.css?v=7',
+  './app.js?v=7',
   './manifest.json',
-  './vendor/supabase.js?v=6',
+  './vendor/supabase.js?v=7',
   './icons/favicon.svg',
   './icons/favicon-48.png',
   './icons/icon-180.png',
