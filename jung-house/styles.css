@@ -204,6 +204,7 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
 .card-foot .gap{flex:1}
 .icon-btn-mini{
   width:30px;height:30px;border-radius:8px; display:flex;align-items:center;justify-content:center; color:#9aa7b8;
+  margin:-6px 0 -6px auto;
 }
 .icon-btn-mini:hover{background:var(--bg-soft); color:var(--brand-2)}
 .icon-btn-mini.on{color:var(--danger)}
@@ -256,7 +257,7 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
 .dl dt{color:var(--muted); font-size:12px; white-space:nowrap}
 .dl dd{margin:0; font-weight:600; word-break:break-all}
 .dl dd.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em}
-.dl dd .hidden-val{letter-spacing:2px; color:#9aa7b8}
+.dl dd .hidden-val{letter-spacing:.5px; color:#9aa7b8}
 .reveal{background:var(--gray-soft); border-radius:7px; padding:1px 7px; font-size:11px; font-weight:700; color:var(--muted); margin-left:6px; vertical-align:1px}
 .masked{color:#9aa7b8}
 .dcard .note{font-size:12px; color:var(--muted); margin-top:10px; line-height:1.6}
