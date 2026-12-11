@@ -422,7 +422,8 @@ svg{width:20px;height:20px;fill:currentColor;display:block}
   .detail-head h1{font-size:19px}
   .detail-close{display:inline-flex; margin-left:auto; flex:0 0 auto}
   .price-hero{margin-top:4px}
-  .detail-actions{position:sticky; bottom:0; padding-bottom:8px}
+  .detail-actions{position:sticky; bottom:0; padding:10px 0 calc(8px + var(--safe-b)); flex-wrap:nowrap; overflow-x:auto; gap:6px}
+  .detail-actions .btn{flex:0 0 auto; min-width:0; height:40px; font-size:13px; padding:0 12px}
   .detail-cards{grid-template-columns:1fr}
   .panel{width:100%}
   .grid-3{grid-template-columns:1fr 1fr}
