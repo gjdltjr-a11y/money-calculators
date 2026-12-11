@@ -135,6 +135,7 @@ const S = {
   deferredPrompt: null,
   bc: null,
   view: 'chat',             // 'chat' | 'calendar'
+  calReturn: 'list',
   events: [],
   cal: null,                // {y, m, sel}
   editingEvent: null,
@@ -1008,8 +1009,11 @@ function initCal() {
   S.cal = { y: t.getFullYear(), m: t.getMonth(), sel: isoDate(t) };
 }
 function setView(v) {
-  S.view = v;
   const app = qs('#app');
+  if (v === 'calendar') {
+    S.calReturn = app.classList.contains('chat-open') ? 'chat' : 'list';
+  }
+  S.view = v;
   app.classList.toggle('view-calendar', v === 'calendar');
   qs('#tabChat').classList.toggle('on', v === 'chat');
   qs('#tabCal').classList.toggle('on', v === 'calendar');
@@ -1024,7 +1028,7 @@ function setView(v) {
       history.pushState({ cal: 1 }, '');
     }
   } else {
-    app.classList.remove('chat-open');
+    if (!(S.calReturn === 'chat' && activeChannel())) app.classList.remove('chat-open');
     document.title = activeChannel() ? `#${activeChannel().name} · 정부동산` : '정부동산 사내 메신저';
   }
 }
@@ -1284,6 +1288,7 @@ function bindEvents() {
   qs('#btnPinned').addEventListener('click', openPins);
   qs('#btnSettingsTop').addEventListener('click', openSettings);
   qs('#btnChatSettings').addEventListener('click', openSettings);
+  qs('#btnGoCal').addEventListener('click', () => setView('calendar'));
   qs('#btnProfile').addEventListener('click', openSettings);
 
   /* 메시지 영역 */
