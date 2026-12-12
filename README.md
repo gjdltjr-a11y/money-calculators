@@ -83,3 +83,10 @@ python3 build.py --base-url https://아이디.github.io/money-calculators --emai
 - 문구: 한국어는 HTML 원문, 영어는 `i18n.js`의 `EN` 객체. `data-i18n` 키가 같아야 연결됩니다.
 - 기본 입력값: 각 페이지의 `input value`
 - 새 계산기 추가: `calc-core.js`에 순수 함수 → `calculators.js`에 `init…()` → HTML 폼/결과 → `build.py`의 `PAGES`에 파일 추가
+
+## 6. 광고 (AdSense)
+
+- 게시자 ID `ca-pub-4944560262568059` (계정 gjdltjr888@gmail.com, 사이트 `gjdltjr-a11y.github.io` — 애드센스는 하위 경로를 사이트로 등록할 수 없어 사용자 사이트 루트 저장소 `gjdltjr-a11y.github.io`의 허브 페이지가 확인·심사 대상입니다).
+- `build.py --adsense ca-pub-…` 가 모든 페이지 `<head>`에 `google-adsense-account` 메타 태그와 로더 스니펫을 넣고, `ads.txt`(`google.com, pub-…, DIRECT, f08c47fec0942fa0`)를 만듭니다. 호스트 루트 `https://gjdltjr-a11y.github.io/ads.txt`는 사용자 사이트 저장소에 별도로 있습니다.
+- 승인 후 광고 단위 ID를 받으면: `python3 build.py --slot-top 1234567890 --slot-mid … --slot-bottom …` → `assets/js/config.js`의 `adsenseSlots`에 반영되고 `.ad-slot[data-ad-slot]` 자리에 자동 삽입됩니다. 슬롯 ID가 비어 있는 자리는 `site.js`가 숨김 처리합니다.
+- 승인 전에는 광고 단위 생성 메뉴가 잠겨 있습니다. 승인 뒤 애드센스에서 자동 광고(Auto ads)를 켜는 것만으로도 게재가 시작됩니다.
