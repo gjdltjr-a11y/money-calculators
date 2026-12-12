@@ -58,12 +58,13 @@
     }
     if (!/^ca-pub-\d{16}$/.test(client)) return;
 
-    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;  // <head>에 이미 정적 스니펫이 있으면 그대로 쓴다
-    var script = document.createElement('script');
-    script.async = true;
-    script.crossOrigin = 'anonymous';
-    script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
-    document.head.appendChild(script);
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) {  // <head>에 정적 스니펫이 있으면 그대로 쓴다
+      var script = document.createElement('script');
+      script.async = true;
+      script.crossOrigin = 'anonymous';
+      script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(client);
+      document.head.appendChild(script);
+    }
 
     var slots = CFG.adsenseSlots || {};
     document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(function (box) {
