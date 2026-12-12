@@ -58,6 +58,7 @@
     }
     if (!/^ca-pub-\d{16}$/.test(client)) return;
 
+    if (document.querySelector('script[src*="adsbygoogle.js"]')) return;  // <head>에 이미 정적 스니펫이 있으면 그대로 쓴다
     var script = document.createElement('script');
     script.async = true;
     script.crossOrigin = 'anonymous';

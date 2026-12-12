@@ -3,12 +3,12 @@ window.SITE_CONFIG = {
   "siteName": "머니계산소",
   "baseUrl": "https://gjdltjr-a11y.github.io/money-calculators",
   "contactEmail": "gjdltjr888@gmail.com",
-  "adsenseClient": "",
+  "adsenseClient": "ca-pub-4944560262568059",
   "adsenseSlots": {
     "top": "",
     "mid": "",
     "bottom": ""
   },
   "affiliateSlots": {},
-  "updated": "2026-12-11"
+  "updated": "2026-12-12"
 };

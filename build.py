@@ -115,13 +115,42 @@ def write_ads_txt(cfg):
     return pub
 
 
+ADSENSE_BLOCK_RE = re.compile(r"\n?<!-- adsense:start -->.*?<!-- adsense:end -->\n?", re.S)
+
+
+def adsense_head_block(cfg):
+    """<head> 에 들어갈 AdSense 소유권 확인용 메타 태그 + 로더 스니펫.
+
+    메타 태그(google-adsense-account)는 사이트 소유권 확인에, 스니펫은 광고 게재에 쓴다.
+    게시자 ID가 없으면 빈 문자열을 돌려주어 기존 블록을 지운다.
+    """
+    client = (cfg.get("adsenseClient") or "").strip()
+    if not client:
+        return ""
+    return (
+        "<!-- adsense:start -->\n"
+        f'<meta name="google-adsense-account" content="{client}">\n'
+        f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client}" crossorigin="anonymous"></script>\n'
+        "<!-- adsense:end -->"
+    )
+
+
 def rewrite_pages(cfg, base):
     email = (cfg.get("contactEmail") or "").strip()
+    adsense = adsense_head_block(cfg)
     changed = []
     for rel, path in PAGES.items():
         fp = ROOT / rel
         html = fp.read_text(encoding="utf-8")
         original = html
+        # AdSense 확인 태그·스니펫 (있으면 교체, 없으면 </head> 앞에 삽입)
+        if adsense:
+            if ADSENSE_BLOCK_RE.search(html):
+                html = ADSENSE_BLOCK_RE.sub("\n" + adsense + "\n", html, count=1)
+            else:
+                html = html.replace("</head>", adsense + "\n</head>", 1)
+        else:
+            html = ADSENSE_BLOCK_RE.sub("", html)
         # canonical — 주소 미설정 시에는 상대 경로로 둔다
         has_base = bool((cfg.get("baseUrl") or "").strip())
         canon = (base + ("/" if path == "" else "/" + path)) if has_base else ("/" + path)
