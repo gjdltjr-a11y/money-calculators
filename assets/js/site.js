@@ -69,7 +69,7 @@
     document.querySelectorAll('.ad-slot[data-ad-slot]').forEach(function (box) {
       var key = box.getAttribute('data-ad-slot');
       var slotId = slots[key];
-      if (!slotId) return;
+      if (!slotId) { box.hidden = true; return; }   // 슬롯 ID가 없으면 빈 광고 자리를 숨긴다
       var ins = document.createElement('ins');
       ins.className = 'adsbygoogle';
       ins.style.display = 'block';
