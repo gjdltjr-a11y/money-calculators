@@ -22,6 +22,7 @@
   .ck-intro { max-width: 68ch; }
   .ck-grid { display: grid; gap: 16px; margin-top: 18px; }
   .ck-card {
+    min-width: 0;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
     background: var(--surface);
@@ -101,7 +102,8 @@
     .ck-list { gap: 1.1mm; }
     .ck-list li { font-size: 7.9pt; line-height: 1.4; grid-template-columns: 12px 1fr; gap: 4px; }
     .ck-box { width: 9px; height: 9px; margin-top: 1px; border-width: 1px; }
-    .ck-table { margin-top: 1.5mm; table-layout: fixed; }
+    .ck-table { margin-top: 1.5mm; table-layout: fixed; width: 100%; max-width: 100%; }
+    .ck-table th, .ck-table td { word-break: break-all; }
     .ck-table th:first-child, .ck-table td:first-child { width: 20%; }
     .ck-table th, .ck-table td { padding: 1mm 1.6mm; font-size: 7.6pt; }
     .ck-note { font-size: 7.4pt; margin-top: 3mm; }
