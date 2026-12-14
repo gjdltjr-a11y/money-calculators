@@ -19,6 +19,7 @@ money-calculators/
 ├── privacy.html          개인정보처리방침 + 쿠키/구글 광고 안내
 ├── contact.html          문의 안내 (이메일)
 ├── 404.html              없는 주소 안내
+├── free/checklist.html   무료 체크리스트 '2027년, 돈 새는 곳 12곳' (A4 인쇄용 리드 마그넷)
 ├── robots.txt            전체 허용 + sitemap 위치
 ├── sitemap.xml           페이지 7개
 ├── site.config.json      주소·문의 메일·AdSense·제휴 슬롯 값 (빌드 입력)
@@ -29,7 +30,7 @@ money-calculators/
         ├── calc-core.js  계산 로직 (UI와 분리, 순수 함수)
         ├── calculators.js 화면 연결·입력 포맷·비교 표
         ├── i18n.js       영어 사전 + 전환 로직 (허브·안내 페이지)
-        ├── site.js       언어 저장, 문의 주소, AdSense 로더, 제휴 슬롯
+        ├── site.js       언어 저장, 문의 주소, AdSense 로더, 제휴 슬롯, 무료 체크리스트 신청 폼
         └── config.js     build.py 가 생성 (직접 고쳐도 됨)
 ```
 
@@ -90,3 +91,26 @@ python3 build.py --base-url https://아이디.github.io/money-calculators --emai
 - `build.py --adsense ca-pub-…` 가 모든 페이지 `<head>`에 `google-adsense-account` 메타 태그와 로더 스니펫을 넣고, `ads.txt`(`google.com, pub-…, DIRECT, f08c47fec0942fa0`)를 만듭니다. 호스트 루트 `https://gjdltjr-a11y.github.io/ads.txt`는 사용자 사이트 저장소에 별도로 있습니다.
 - 승인 후 광고 단위 ID를 받으면: `python3 build.py --slot-top 1234567890 --slot-mid … --slot-bottom …` → `assets/js/config.js`의 `adsenseSlots`에 반영되고 `.ad-slot[data-ad-slot]` 자리에 자동 삽입됩니다. 슬롯 ID가 비어 있는 자리는 `site.js`가 숨김 처리합니다.
 - 승인 전에는 광고 단위 생성 메뉴가 잠겨 있습니다. 승인 뒤 애드센스에서 자동 광고(Auto ads)를 켜는 것만으로도 게재가 시작됩니다.
+
+## 7. Pro 업셀 섹션과 무료 체크리스트 신청 (2026-12-14 추가)
+
+계산기 페이지마다 계산기 아래에 두 블록이 붙습니다. `index.html`·`jeonse.html`·`vat.html`·`salary.html`에서 `id="pro"`(Pro 업셀), `id="lead"`(무료 체크리스트 배너)로 찾으면 됩니다.
+
+### 7-1. Pro 업셀 (`section#pro`)
+- 계산기별로 2~3개 상품 카드를 직접 넣었습니다. 상품을 바꾸려면 `article.pro-card` 안의 제목·설명·가격·링크만 고치면 됩니다.
+- 현재 연결: 크티 `121664`(연말정산 14,900원) · `121431`(가계도·목표 트래커 14,900원) · `122199`(부가세·종소세 14,900원) · `121432`(견적서 17,900원) · `122807`(주담대 DSR 4,900원) · `123057`(해외주식 양도세 9,900원), 스마트스토어 `13945258887`(자취방·전세사기 키트 9,900원).
+- 크몽 `#904837`(전세 체크리스트)은 승인 대기라 실제 주소가 404여서 링크하지 않았습니다. 승인되면 카드로 추가하세요.
+
+### 7-2. 무료 체크리스트 신청 (`section#lead` → `free/checklist.html`)
+- 방문자가 이메일을 넣으면 페이지를 떠나지 않고 **구글 폼 응답 주소로 바로 POST**됩니다(hidden iframe `name="leadSink"`). 신청 직후 화면에 '무료 체크리스트 열기' 버튼이 나타납니다.
+- 폼: `머니계산소 무료 체크리스트 신청` (소유: gjdltjr888@gmail.com)
+  - 응답 주소: `https://docs.google.com/forms/d/e/1FAIpQLSdYQomQnLBYPuulYB_djLlIN4XHbj2onW8tuYqEizEYwhVx0w/formResponse`
+  - 열람 주소: 같은 경로의 `viewform` (폼이 안 열릴 때 대체 링크)
+  - 필드: `entry.122923834` = 이메일, `entry.1592496` = 동의합니다
+  - 응답은 구글 시트 `머니계산소 무료 체크리스트 신청 (자동 응답)(응답)`에 쌓입니다.
+- 폼 질문을 바꾸면 `entry.` 번호가 달라집니다. 새 번호는 열람 주소 HTML의 `FB_PUBLIC_LOAD_DATA_`에서 확인해 4개 페이지의 `name="entry.…"` 값을 함께 바꾸세요.
+- 신청 폼 동작 코드는 `assets/js/site.js`의 `initLeadForm()`입니다(이메일 형식·동의 체크 검사 후 화면 전환).
+
+### 7-3. 무료 체크리스트 페이지
+- `free/checklist.html`은 12개 영역 점검표 + 세금 달력 + 계산기 링크로 구성된 인쇄용 페이지입니다. 브라우저 인쇄 시 A4 2장으로 나오도록 인쇄용 CSS(`@media print`, 2단)가 들어 있습니다.
+- 누구나 열람할 수 있고 `sitemap.xml`에 포함되어 검색 유입용 랜딩 페이지 역할도 합니다.
