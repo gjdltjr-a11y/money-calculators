@@ -28,9 +28,11 @@ PAGES = {
     "about.html": "about.html",
     "privacy.html": "privacy.html",
     "contact.html": "contact.html",
+    "free/checklist.html": "free/checklist.html",
 }
 # 계산기 페이지는 검색 유입을 노리므로 우선순위를 높게 준다
 CALC_PAGES = {"jeonse.html", "vat.html", "salary.html", "fortune.html"}
+FREE_PAGES = {"free/checklist.html"}
 PLACEHOLDER_EMAIL = "hello@your-domain.com"
 PLACEHOLDER_BASE = "https://your-domain.example"
 
@@ -76,6 +78,8 @@ def write_sitemap(cfg):
             priority, changefreq = "1.0", "weekly"
         elif rel in CALC_PAGES:
             priority, changefreq = "0.9", "monthly"
+        elif rel in FREE_PAGES:
+            priority, changefreq = "0.6", "monthly"
         elif rel == "about.html":
             priority, changefreq = "0.5", "yearly"
         else:

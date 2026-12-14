@@ -1,4 +1,4 @@
-/* site.js — 공통 동작: 언어 전환, 연락처, 광고 슬롯 */
+/* site.js — 공통 동작: 언어 전환, 연락처, 광고 슬롯, 무료 체크리스트 신청 */
 (function () {
   'use strict';
 
@@ -106,12 +106,56 @@
     });
   }
 
+  /* 무료 체크리스트 신청 폼 — 구글 폼(formResponse)으로 바로 보내고, 신청 직후 체크리스트를 연다 */
+  function initLeadForm() {
+    var form = document.getElementById('leadForm');
+    if (!form) return;
+    var msg = document.getElementById('leadMsg');
+    var fields = document.getElementById('leadFields');
+    var done = document.getElementById('leadDone');
+    var email = form.querySelector('input[type="email"]');
+    var consent = form.querySelector('input[type="checkbox"]');
+
+    function fail(text) {
+      if (msg) { msg.textContent = text; msg.classList.remove('ok'); }
+    }
+
+    form.addEventListener('submit', function (ev) {
+      var value = email ? email.value.trim() : '';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) {
+        ev.preventDefault();
+        fail('이메일 주소를 정확히 입력해 주세요.');
+        if (email) email.focus();
+        return;
+      }
+      if (!consent || !consent.checked) {
+        ev.preventDefault();
+        fail('개인정보 수집·이용에 동의해 주세요.');
+        if (consent) consent.focus();
+        return;
+      }
+      if (email) email.value = value;
+      /* 기본 동작(iframe 으로 POST)은 그대로 두고, 화면만 체크리스트 안내로 바꾼다 */
+      if (msg) { msg.textContent = '신청을 보내고 있어요…'; msg.classList.add('ok'); }
+      window.setTimeout(function () {
+        if (fields) fields.hidden = true;
+        if (done) {
+          done.hidden = false;
+          var open = done.querySelector('a');
+          if (open) open.focus();
+        }
+        if (msg) { msg.textContent = ''; msg.classList.remove('ok'); }
+      }, 650);
+    });
+  }
+
   function init() {
     document.documentElement.setAttribute('data-js', 'on');
     initLang();
     initContact();
     initAds();
     initAffiliates();
+    initLeadForm();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);

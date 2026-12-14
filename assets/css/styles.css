@@ -943,3 +943,127 @@ table tr.is-now td { background: var(--brand-soft); font-weight: 700; color: var
   body { background: #fff; color: #000; }
   .calc, .prose { box-shadow: none; border-color: #ccc; }
 }
+
+/* ==========================================================================
+   Pro 업셀 카드 · 무료 체크리스트 리드 배너 (2026-12-14 추가)
+   ========================================================================== */
+.pro-box {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+}
+.pro-head { max-width: 72ch; }
+.pro-chip {
+  display: inline-block;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  color: var(--brand);
+  background: var(--brand-soft);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.pro-head h2 { font-size: 1.26rem; margin: 10px 0 8px; line-height: 1.4; }
+.pro-head p { margin: 0; color: var(--muted); font-size: .95rem; }
+.pro-grid { display: grid; gap: 14px; margin-top: 18px; }
+@media (min-width: 720px) {
+  .pro-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pro-grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.pro-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  background: var(--surface-2);
+}
+.pro-tag {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.pro-card h3 { margin: 0; font-size: 1rem; line-height: 1.45; }
+.pro-desc { margin: 0; flex: 1; font-size: .9rem; color: var(--ink-2); line-height: 1.6; }
+.pro-price { margin: 0; font-weight: 800; font-size: 1.02rem; color: var(--ink); }
+.pro-cta {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: .94rem;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  min-height: 44px;
+  line-height: 1.35;
+}
+.pro-cta:hover { filter: brightness(1.06); }
+.pro-note { margin: 16px 0 0; font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+.lead-box {
+  display: grid;
+  gap: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  background: linear-gradient(180deg, var(--brand-soft), var(--surface) 70%);
+  box-shadow: var(--shadow);
+}
+@media (min-width: 840px) {
+  .lead-box { grid-template-columns: 1.1fr .9fr; align-items: center; }
+}
+.lead-copy h2 { margin: 0 0 8px; font-size: 1.2rem; line-height: 1.4; }
+.lead-copy p { margin: 0; color: var(--ink-2); font-size: .94rem; line-height: 1.65; }
+.lead-list { margin: 12px 0 0; padding-left: 18px; color: var(--ink-2); font-size: .92rem; line-height: 1.6; }
+.lead-list li { margin: 5px 0; }
+.lead-form {
+  display: grid;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+}
+.lead-form label { font-size: .88rem; font-weight: 700; color: var(--ink); }
+.lead-form input[type="email"] {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 1rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.lead-consent {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-weight: 400 !important;
+  font-size: .82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.lead-consent input { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 2px; }
+.lead-form .pro-cta { border: 0; cursor: pointer; font-family: inherit; width: 100%; }
+.lead-msg { margin: 0; min-height: 1.2em; font-size: .84rem; color: var(--danger); }
+.lead-msg.ok { color: var(--accent); }
+.lead-alt { margin: 0; font-size: .8rem; color: var(--muted); }
+.lead-alt a { color: var(--brand); }
+.lead-done { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--accent); border-radius: var(--radius-sm); padding: 18px; }
+.lead-done[hidden], .lead-fields[hidden] { display: none !important; }
+.lead-done h3 { margin: 0; font-size: 1.02rem; }
+.lead-done p { margin: 0; font-size: .88rem; color: var(--ink-2); line-height: 1.6; }
+.lead-done .pro-cta { background: var(--accent); color: #fff; }
