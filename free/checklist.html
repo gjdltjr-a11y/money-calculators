@@ -67,6 +67,11 @@
     border-radius: 4px;
   }
   .ck-link { font-size: .84rem; }
+  .ck-when-list { gap: 5px; }
+  .ck-when-list li { grid-template-columns: 44px 1fr; }
+  .ck-when { font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink); }
+  .ck-when-head { border-bottom: 1px solid var(--line); padding-bottom: 4px; font-size: .82rem; color: var(--muted); }
+  .ck-when-head .ck-when { color: var(--muted); font-weight: 700; }
   .ck-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: .9rem; table-layout: fixed; }
   .ck-table th:first-child, .ck-table td:first-child { width: 22%; }
   .ck-table th, .ck-table td { border: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
@@ -106,6 +111,8 @@
     .ck-table th, .ck-table td { word-break: break-all; }
     .ck-table th:first-child, .ck-table td:first-child { width: 20%; }
     .ck-table th, .ck-table td { padding: 1mm 1.6mm; font-size: 7.6pt; }
+    .ck-when-list { gap: 0.8mm; }
+    .ck-when-list li { grid-template-columns: 9mm 1fr; font-size: 7.9pt; }
     .ck-note { font-size: 7.4pt; margin-top: 3mm; }
     a { color: #000 !important; text-decoration: none !important; }
   }
@@ -278,23 +285,18 @@
         <article class="ck-card">
           <h2><span class="ck-num">11</span>세금·납부 달력 — 마감일을 달력에</h2>
           <p class="ck-why">기한을 넘기면 무신고 가산세·납부지연 가산세가 붙습니다. 금액보다 날짜가 먼저입니다.</p>
-          <table class="ck-table">
-            <caption class="ck-no-print" style="text-align:left;font-size:.84rem;color:var(--muted);padding-bottom:6px">주요 신고·납부 시기 (해당 연도 고지서·안내가 우선)</caption>
-            <thead>
-              <tr><th scope="col">시기</th><th scope="col">무엇</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1월</td><td>부가세 2기 확정 신고·납부(일반 1/25) · 등록면허세 · 연말정산 회사 제출</td></tr>
-              <tr><td>3월</td><td>지방소득세(법인) · 사업장 현황 신고</td></tr>
-              <tr><td>5월</td><td>종합소득세·지방소득세 신고·납부(5/31)</td></tr>
-              <tr><td>6월</td><td>자동차세 1기분(6/16~6/30)</td></tr>
-              <tr><td>7월</td><td>부가세 1기 확정 신고·납부(7/25) · 재산세(주택 1기분)</td></tr>
-              <tr><td>8월</td><td>주민세</td></tr>
-              <tr><td>9월</td><td>재산세(주택 2기분·토지)</td></tr>
-              <tr><td>11월</td><td>지역가입자 건강보험료 정산</td></tr>
-              <tr><td>12월</td><td>자동차세 2기분(12/16~12/31) · 연말정산 준비</td></tr>
-            </tbody>
-          </table>
+          <ul class="ck-list ck-when-list">
+            <li class="ck-when-head"><span class="ck-when">시기</span><span>무엇 (해당 연도 고지서·안내가 우선)</span></li>
+            <li><span class="ck-when">1월</span><span>부가세 2기 확정 신고·납부(일반 1/25) · 등록면허세 · 연말정산 회사 제출</span></li>
+            <li><span class="ck-when">3월</span><span>지방소득세(법인) · 사업장 현황 신고</span></li>
+            <li><span class="ck-when">5월</span><span>종합소득세·지방소득세 신고·납부(5/31)</span></li>
+            <li><span class="ck-when">6월</span><span>자동차세 1기분(6/16~6/30)</span></li>
+            <li><span class="ck-when">7월</span><span>부가세 1기 확정 신고·납부(7/25) · 재산세(주택 1기분)</span></li>
+            <li><span class="ck-when">8월</span><span>주민세</span></li>
+            <li><span class="ck-when">9월</span><span>재산세(주택 2기분·토지)</span></li>
+            <li><span class="ck-when">11월</span><span>지역가입자 건강보험료 정산</span></li>
+            <li><span class="ck-when">12월</span><span>자동차세 2기분(12/16~12/31) · 연말정산 준비</span></li>
+          </ul>
         </article>
 
         <article class="ck-card">
