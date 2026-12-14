@@ -84,16 +84,25 @@
   .ck-cta a { color: var(--brand); font-weight: 700; }
 
   @media print {
-    @page { size: A4; margin: 12mm; }
+    @page { size: A4; margin: 10mm; }
     .site-header, .site-footer, .skip-link, .ck-cta, .ck-print, .ck-link, .ck-no-print { display: none !important; }
-    body { background: #fff !important; color: #000 !important; font-size: 10.5pt; }
+    body { background: #fff !important; color: #000 !important; font-size: 9pt; }
+    .wrap { max-width: none !important; padding: 0 !important; }
     .section { padding: 0 !important; }
-    .page-head { padding: 0 0 6mm !important; }
-    .ck-grid { gap: 4mm; margin-top: 4mm; }
-    .ck-card { border: 1px solid #bbb !important; padding: 3.5mm 4mm; }
-    .ck-card h2 { font-size: 10.8pt; }
-    .ck-why, .ck-list li { font-size: 9.3pt; }
-    .ck-table th, .ck-table td { padding: 1.6mm 2mm; font-size: 9pt; }
+    .page-head { padding: 0 0 4mm !important; }
+    .page-head h1 { font-size: 15pt !important; margin: 0 0 2mm !important; }
+    .page-head p { margin: 0 0 1.5mm !important; font-size: 8.6pt !important; }
+    .ck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; margin-top: 0; }
+    .ck-card { border: 1px solid #bbb !important; padding: 2.6mm 3mm; }
+    .ck-card h2 { font-size: 9pt; margin-bottom: 1.4mm; gap: 6px; }
+    .ck-num { min-width: 18px; font-size: 7.4pt; padding: 1.5px 4px; }
+    .ck-why { font-size: 7.9pt; margin-bottom: 1.8mm; }
+    .ck-list { gap: 1.1mm; }
+    .ck-list li { font-size: 7.9pt; line-height: 1.4; grid-template-columns: 12px 1fr; gap: 4px; }
+    .ck-box { width: 9px; height: 9px; margin-top: 1px; border-width: 1px; }
+    .ck-table { margin-top: 1.5mm; }
+    .ck-table th, .ck-table td { padding: 1mm 1.6mm; font-size: 7.6pt; }
+    .ck-note { font-size: 7.4pt; margin-top: 3mm; }
     a { color: #000 !important; text-decoration: none !important; }
   }
 </style>
