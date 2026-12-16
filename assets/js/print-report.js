@@ -36,9 +36,21 @@
   function readInputs(form) {
     var rows = [];
     if (!form) return rows;
-    Array.prototype.forEach.call(form.querySelectorAll('.field'), function (field) {
+
+    function push(label, value) {
+      if (!label) return;
+      rows.push({ label: label, value: value || '—' });
+    }
+
+    Array.prototype.forEach.call(form.querySelectorAll('.field, label.check'), function (field) {
+      var check = field.classList.contains('check') ? field.querySelector('input[type="checkbox"]') : null;
+      if (check) {
+        var checkLabel = text(field.querySelector('span')) || text(field);
+        push(checkLabel, check.checked ? '예' : '아니오');
+        return;
+      }
       var label = text(field.querySelector('label'));
-      var control = field.querySelector('input:not([type="hidden"]), select, textarea');
+      var control = field.querySelector('input:not([type="hidden"]):not([type="checkbox"]), select, textarea');
       if (!label || !control) return;
       var value = '';
       if (control.tagName === 'SELECT') {
@@ -50,8 +62,7 @@
         if (pair) value += text(pair.options[pair.selectedIndex]);
         if (unit) value += unit;
       }
-      if (!value) value = '—';
-      rows.push({ label: label, value: value });
+      push(label, value);
     });
     return rows;
   }
