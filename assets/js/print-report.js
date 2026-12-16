@@ -23,6 +23,15 @@
     return node;
   }
 
+  /* 결과 패널과 짝이 맞는 입력 폼 — 탭으로 나뉜 계산기는 같은 패널 안의 폼을 쓴다 */
+  function formFor(article, resultEl) {
+    var panel = resultEl ? resultEl.closest('.panel') : null;
+    if (panel && panel.querySelector('form')) return panel.querySelector('form');
+    var body = resultEl ? resultEl.closest('.calc-body') : null;
+    if (body && body.querySelector('form')) return body.querySelector('form');
+    return article.querySelector('form');
+  }
+
   /* 입력값: <div class="field"> 안의 label + 입력 컨트롤 + 단위 */
   function readInputs(form) {
     var rows = [];
@@ -79,22 +88,28 @@
       ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
-  function reportTitle(article) {
+  function reportTitle(article, result) {
     var h3 = article.querySelector('.calc-head h3');
-    if (h3) return text(h3);
-    var h1 = document.querySelector('h1');
-    return h1 ? text(h1) : document.title;
+    var base = h3 ? text(h3) : (document.querySelector('h1') ? text(document.querySelector('h1')) : document.title);
+    // 탭으로 나뉜 계산기(중개보수/취득세)는 지금 보고 있는 탭 이름을 함께 적는다
+    var panel = result ? result.closest('.panel') : null;
+    if (panel && panel.id) {
+      var tab = document.querySelector('[role="tab"][aria-controls="' + panel.id + '"]');
+      var tabName = text(tab);
+      if (tabName) base += ' · ' + tabName;
+    }
+    return base;
   }
 
   function reportChip(article) {
     return text(article.querySelector('.calc-head .chip'));
   }
 
-  function buildReport(article) {
-    var title = reportTitle(article);
+  function buildReport(article, resultEl) {
+    var result = readResult(resultEl);
+    var title = reportTitle(article, resultEl);
     var chip = reportChip(article);
-    var inputs = readInputs(article.querySelector('form'));
-    var result = readResult(article.querySelector('.result'));
+    var inputs = readInputs(formFor(article, resultEl));
 
     var root = el('div', 'pr-doc');
     root.id = 'printReport';
@@ -174,9 +189,9 @@
     reportEl = null;
   }
 
-  function printReport(article) {
+  function printReport(article, resultEl) {
     cleanup();
-    reportEl = buildReport(article);
+    reportEl = buildReport(article, resultEl);
     document.body.appendChild(reportEl);
     document.documentElement.classList.add(PRINT_CLASS);
     document.body.classList.add(PRINT_CLASS);
@@ -189,18 +204,19 @@
   }
 
   function addButton(article) {
-    var result = article.querySelector('.result');
-    if (!result || result.querySelector('.result-actions')) return;
+    Array.prototype.forEach.call(article.querySelectorAll('.result'), function (result) {
+      if (result.querySelector('.result-actions')) return;
 
-    var bar = el('div', 'result-actions no-print');
-    var btn = el('button', 'btn-pdf');
-    btn.type = 'button';
-    btn.textContent = '📄 결과 PDF 저장 · 인쇄';
-    btn.title = '인쇄 창에서 대상을 "PDF로 저장"으로 고르면 한 장짜리 PDF가 됩니다';
-    btn.addEventListener('click', function () { printReport(article); });
-    bar.appendChild(btn);
-    bar.appendChild(el('span', 'result-actions-hint', '인쇄 창에서 대상 ‘PDF로 저장’ 선택'));
-    result.appendChild(bar);
+      var bar = el('div', 'result-actions no-print');
+      var btn = el('button', 'btn-pdf');
+      btn.type = 'button';
+      btn.textContent = '📄 결과 PDF 저장 · 인쇄';
+      btn.title = '인쇄 창에서 대상을 "PDF로 저장"으로 고르면 한 장짜리 PDF가 됩니다';
+      btn.addEventListener('click', function () { printReport(article, result); });
+      bar.appendChild(btn);
+      bar.appendChild(el('span', 'result-actions-hint', '인쇄 창에서 대상 ‘PDF로 저장’ 선택'));
+      result.appendChild(bar);
+    });
   }
 
   function init() {
