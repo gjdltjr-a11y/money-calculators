@@ -38,7 +38,7 @@
         value = String(control.value || '').trim();
         var unit = text(field.querySelector('.input-wrap .unit'));
         var pair = field.querySelector('.input-wrap select');
-        if (pair) value += ' ' + text(pair.options[pair.selectedIndex]);
+        if (pair) value += text(pair.options[pair.selectedIndex]);
         if (unit) value += unit;
       }
       if (!value) value = '—';
