@@ -1087,8 +1087,8 @@ table tr.is-now td { background: var(--brand-soft); font-weight: 700; color: var
   padding: 10px 15px;
   border: 0;
   border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-ink);
   font: inherit;
   font-size: .92rem;
   font-weight: 800;
