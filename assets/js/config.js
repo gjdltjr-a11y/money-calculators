@@ -10,5 +10,5 @@ window.SITE_CONFIG = {
     "bottom": ""
   },
   "affiliateSlots": {},
-  "updated": "2026-12-14"
+  "updated": "2026-12-16"
 };
