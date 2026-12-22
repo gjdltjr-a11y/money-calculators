@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전월세 계약 전 체크리스트 | 정부동산 · jungbudongsan</title>
+<meta name="description" content="전월세 계약 전에 꼭 확인할 것만 모은 무료 체크리스트. 임장·서류 확인·계약서 작성·잔금·입주까지 단계별로 체크하고 자동 저장하세요. 정부동산 · jungbudongsan">
+<link rel="canonical" href="https://gjdltjr-a11y.github.io/money-calculators/jungbudongsan/checklist.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#387C7A">
+<meta name="author" content="정부동산 · jungbudongsan">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="정부동산 · jungbudongsan">
+<meta property="og:title" content="전월세 계약 전 체크리스트 (무료) | 정부동산 · jungbudongsan">
+<meta property="og:description" content="임장·서류 확인·계약서 작성·잔금·입주까지, 전월세 계약 전에 꼭 확인할 것만 모은 무료 체크리스트.">
+<meta property="og:url" content="https://gjdltjr-a11y.github.io/money-calculators/jungbudongsan/checklist.html">
+<meta property="og:image" content="https://gjdltjr-a11y.github.io/money-calculators/jungbudongsan/assets/logo.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="apple-touch-icon" href="assets/logo.png">
+<style>
+  :root {
+    --teal: #387C7A;
+    --teal-deep: #1E4D4B;
+    --teal-ink: #102A29;
+    --mint: #EDF7F6;
+    --bg: #F6F9F8;
+    --line: #E1EEEC;
+    --muted: #5F827F;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', '맑은 고딕', sans-serif;
+    color: var(--teal-ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 10% 2%, rgba(56, 124, 122, .11), transparent 30%),
+      radial-gradient(circle at 92% 8%, rgba(56, 124, 122, .08), transparent 30%),
+      radial-gradient(circle at 86% 96%, rgba(56, 124, 122, .07), transparent 32%);
+  }
+  .wrap {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(36px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 상단 바 */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0 2px;
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 8px 12px 8px 9px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--teal-deep);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    box-shadow: 0 1px 6px rgba(30, 77, 75, .05);
+    transition: transform .12s ease, background-color .12s ease;
+  }
+  .back:active { transform: scale(.95); background: var(--mint); }
+  .back:focus-visible { outline: 3px solid rgba(56, 124, 122, .45); outline-offset: 2px; }
+  .back svg { width: 15px; height: 15px; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: .78rem;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    color: #577876;
+    white-space: nowrap;
+  }
+  .brand img {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #D9EBE7;
+    object-fit: cover;
+  }
+  .brand b { color: var(--teal-deep); font-weight: 800; letter-spacing: -.01em; }
+
+  /* 히어로 */
+  .hero { padding: 22px 4px 16px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    margin: 0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--mint);
+    border: 1px solid #D9EEEA;
+    color: #2D6360;
+    font-size: .74rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  h1 {
+    margin: 12px 0 0;
+    font-size: clamp(1.55rem, 7.2vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -.035em;
+    line-height: 1.28;
+    color: var(--teal-ink);
+  }
+  .lead {
+    margin: 10px 0 0;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: -.015em;
+    color: #466D6A;
+    word-break: keep-all;
+  }
+
+  /* 진행률 (스티키) */
+  .progress-wrap {
+    position: sticky;
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    z-index: 20;
+    margin: 4px -4px 6px;
+    padding: 0 4px;
+  }
+  .progress-card {
+    padding: 12px 14px 11px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .92);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line);
+    box-shadow: 0 4px 18px rgba(30, 77, 75, .09);
+  }
+  .progress-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--teal-deep);
+  }
+  .progress-top .pct { color: var(--teal); font-weight: 800; }
+  .progress-count { font-size: .8rem; font-weight: 600; color: #6B8D8A; }
+  .progress-count b { color: var(--teal-deep); font-weight: 800; }
+  .bar {
+    position: relative;
+    height: 9px;
+    margin-top: 8px;
+    border-radius: 999px;
+    background: #E6F1EF;
+    overflow: hidden;
+  }
+  .bar > span {
+    display: block;
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #387C7A, #56A6A0);
+    transition: width .28s ease;
+  }
+  .progress-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .progress-hint { font-size: .74rem; font-weight: 500; color: #70908D; letter-spacing: -.01em; }
+  .reset {
+    appearance: none;
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid #DCEAE8;
+    background: #F7FBFA;
+    color: #5C807D;
+    font-family: inherit;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    cursor: pointer;
+    transition: transform .12s ease, background-color .12s ease;
+  }
+  .reset:active { transform: scale(.95); background: var(--mint); }
+  .reset:focus-visible { outline: 3px solid rgba(56, 124, 122, .45); outline-offset: 2px; }
+
+  /* 단계 카드 */
+  .step {
+    margin-top: 14px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(30, 77, 75, .05);
+    overflow: hidden;
+  }
+  .step-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 16px 16px 13px;
+    background: linear-gradient(180deg, #F3FAF9, #fff);
+    border-bottom: 1px solid #ECF4F3;
+  }
+  .step-num {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    background: var(--teal);
+    color: #fff;
+    font-size: .88rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .step-title-wrap { flex: 1 1 auto; min-width: 0; }
+  .step-title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 7px;
+    margin: 1px 0 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.35;
+    color: var(--teal-ink);
+  }
+  .step-tag {
+    display: inline-flex;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--mint);
+    border: 1px solid #D9EEEA;
+    color: #2D6360;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.5;
+  }
+  .step-sub { margin: 3px 0 0; font-size: .78rem; font-weight: 500; line-height: 1.5; color: #75928F; letter-spacing: -.01em; word-break: keep-all; }
+  .step-count {
+    flex: 0 0 auto;
+    margin-top: 5px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #F1F7F6;
+    color: #4A716E;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .step-count.is-done { background: var(--teal); color: #fff; }
+
+  .items { list-style: none; margin: 0; padding: 4px 0 6px; }
+  .items li + li { border-top: 1px solid #EEF5F4; }
+  .item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 16px;
+    cursor: pointer;
+    transition: background-color .12s ease;
+  }
+  .item:active { background: #F2FAF9; }
+  .item input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    border: 0;
+    opacity: 0;
+  }
+  .box {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 25px;
+    height: 25px;
+    margin-top: 0;
+    border-radius: 8px;
+    border: 2px solid #B9D6D2;
+    background: #fff;
+    transition: background-color .14s ease, border-color .14s ease, transform .12s ease;
+  }
+  .box::after {
+    content: "";
+    width: 11px;
+    height: 6px;
+    margin-top: -2px;
+    border-left: 2.4px solid #fff;
+    border-bottom: 2.4px solid #fff;
+    transform: rotate(-45deg) scale(0);
+    opacity: 0;
+    transition: transform .14s ease, opacity .14s ease;
+  }
+  .item input:checked + .box { background: var(--teal); border-color: var(--teal); }
+  .item input:checked + .box::after { transform: rotate(-45deg) scale(1); opacity: 1; }
+  .item input:focus-visible + .box { outline: 3px solid rgba(56, 124, 122, .45); outline-offset: 2px; }
+  .item:active .box { transform: scale(.92); }
+  .item-text { flex: 1 1 auto; min-width: 0; display: block; }
+  .item-title {
+    display: block;
+    font-size: .95rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    line-height: 1.45;
+    color: #173B39;
+    transition: color .14s ease;
+  }
+  .item-help {
+    display: block;
+    margin-top: 2px;
+    font-size: .79rem;
+    font-weight: 500;
+    letter-spacing: -.015em;
+    line-height: 1.55;
+    color: #688A87;
+    word-break: keep-all;
+    transition: color .14s ease;
+  }
+  .item.is-checked { background: #F3FAF9; }
+  .item.is-checked .item-title { color: #5F8582; }
+  .item.is-checked .item-help { color: #8CA8A5; }
+
+  /* 푸터 */
+  .foot {
+    margin-top: 26px;
+    padding: 18px 16px 20px;
+    border-radius: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(30, 77, 75, .05);
+    text-align: center;
+  }
+  .foot-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+  }
+  .foot-brand img {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #fff;
+    border: 1px solid #D9EBE7;
+    object-fit: cover;
+  }
+  .foot-brand strong {
+    display: block;
+    font-size: .95rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--teal-deep);
+    line-height: 1.35;
+  }
+  .foot-brand span { display: block; font-size: .74rem; font-weight: 500; color: #75928F; letter-spacing: -.01em; }
+  .foot-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .foot-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--mint);
+    border: 1px solid #D9EEEA;
+    color: #2D6360;
+    font-size: .76rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    transition: transform .12s ease, background-color .12s ease;
+  }
+  .foot-links a:active { transform: scale(.95); }
+  .foot-links a:focus-visible { outline: 3px solid rgba(56, 124, 122, .45); outline-offset: 2px; }
+  .disclaimer {
+    margin: 16px 0 0;
+    padding-top: 13px;
+    border-top: 1px solid #EEF5F4;
+    font-size: .71rem;
+    font-weight: 500;
+    line-height: 1.65;
+    letter-spacing: -.01em;
+    color: #8AA4A1;
+    word-break: keep-all;
+    text-align: left;
+  }
+  .copy { margin: 10px 0 0; font-size: .7rem; font-weight: 600; color: #9DB4B1; letter-spacing: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .bar > span, .item, .box, .box::after, .item-title, .item-help, .back, .reset, .foot-links a { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="back" href="../jung/index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      돌아가기
+    </a>
+    <div class="brand">
+      <img src="assets/logo.png" alt="" width="26" height="26">
+      <span>정부동산 · <b>jungbudongsan</b></span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">무료 체크리스트</p>
+    <h1>전월세 계약 전<br>실전 체크리스트</h1>
+    <p class="lead">임장부터 잔금·입주까지, 계약 전에 꼭 확인할 것만 모았어요. 항목을 눌러 체크하면 이 기기에 자동으로 저장돼요.</p>
+  </section>
+
+  <div class="progress-wrap">
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>전체 진행률 <span class="pct" id="progressPct">0%</span></span>
+        <span class="progress-count"><b id="progressDone">0</b> / <span id="progressTotal">26</span> 완료</span>
+      </div>
+      <div class="bar" id="progressBar" role="progressbar" aria-label="체크리스트 진행률" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="barFill"></span></div>
+      <div class="progress-bottom">
+        <span class="progress-hint" id="progressHint">아직 체크한 항목이 없어요</span>
+        <button type="button" class="reset" id="resetBtn">전체 초기화</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="checklist">
+
+    <!-- 1. 임장 -->
+    <section class="step" data-step="1" aria-labelledby="step1-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="step-title-wrap">
+          <h2 class="step-title" id="step1-title">집 보러 갔을 때 <span class="step-tag">임장</span></h2>
+          <p class="step-sub">낮과 저녁, 두 번 가 보면 더 정확해요.</p>
+        </div>
+        <span class="step-count" data-count-for="1">0 / 7</span>
+      </div>
+      <ul class="items">
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-1">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">채광</span><span class="item-help">오전·오후 햇빛이 드는지, 창 앞을 가리는 건물은 없는지 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-2">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">수압</span><span class="item-help">싱크대·세면대·샤워기를 동시에 틀어 수압 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-3">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">배수</span><span class="item-help">세면대·싱크대·바닥 배수가 빠지고 냄새가 올라오지 않는지 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-4">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">결로·곰팡이</span><span class="item-help">창틀·벽 모서리·베란다·욕실 천장의 물자국과 곰팡이 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-5">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">방음</span><span class="item-help">창문을 닫고 도로 소리·윗집 발소리·옆집 소음 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-6">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">옵션 작동</span><span class="item-help">에어컨·보일러·인덕션·환풍기·인터폰을 직접 켜 보기</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s1-7">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">관리비 포함 항목</span><span class="item-help">전기·수도·가스·인터넷·TV·청소비 포함 여부와 최근 3개월 평균 금액 확인</span></span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. 서류 확인 -->
+    <section class="step" data-step="2" aria-labelledby="step2-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">2</span>
+        <div class="step-title-wrap">
+          <h2 class="step-title" id="step2-title">계약 직전 <span class="step-tag">서류 확인</span></h2>
+          <p class="step-sub">계약 당일, 최신본으로 다시 확인하세요.</p>
+        </div>
+        <span class="step-count" data-count-for="2">0 / 6</span>
+      </div>
+      <ul class="items">
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-1">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">등기부등본 · 소유자 일치</span><span class="item-help">계약서상 임대인과 등기부등본의 소유자가 같은지 확인 (성명·생년월일)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-2">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">등기부등본 · 근저당·압류</span><span class="item-help">근저당·압류·가압류·신탁등기가 없는지 확인 (신탁은 신탁회사 동의 필요)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-3">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">건축물대장 · 용도·위반건축물</span><span class="item-help">용도가 주거용인지, 불법 증·개축(위반건축물) 표시가 없는지 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-4">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">국세·지방세 체납 여부</span><span class="item-help">임대인의 세금 체납 여부 확인 (임대인 동의 후 열람 가능)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-5">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">공인중개사 자격·등록</span><span class="item-help">중개사무소 등록증과 공인중개사 자격증 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s2-6">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">공제증서</span><span class="item-help">중개사무소의 손해배상 공제(보증) 증서가 유효한지, 보증 한도 확인</span></span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 3. 계약서 작성 -->
+    <section class="step" data-step="3" aria-labelledby="step3-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">3</span>
+        <div class="step-title-wrap">
+          <h2 class="step-title" id="step3-title">계약서 작성 시 <span class="step-tag">특약</span></h2>
+          <p class="step-sub">구두 약속은 효력이 없어요. 전부 특약에 적으세요.</p>
+        </div>
+        <span class="step-count" data-count-for="3">0 / 6</span>
+      </div>
+      <ul class="items">
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-1">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">특약 · 보증보험 불가 시 해지</span><span class="item-help">전입신고·확정일자 후 전세보증금 반환보증 가입이 안 되면 계약을 해지할 수 있게 명시</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-2">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">특약 · 수리 범위</span><span class="item-help">누수·곰팡이·보일러 등 수리 항목, 책임자, 완료 시점을 구체적으로 기재</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-3">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">특약 · 근저당 말소 조건</span><span class="item-help">임대인의 기존 근저당을 잔금일까지 말소하는 조건과 시기 명시</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-4">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">임대인 본인 계좌로 계약금 입금</span><span class="item-help">계약금은 계약서상 임대인 명의 계좌로만 (대리인·제3자 계좌 입금 금지)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-5">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">영수증 받기</span><span class="item-help">계약금 영수증을 받거나 계약서에 날인받아 보관</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s3-6">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">특약사항 빠짐없이 기재</span><span class="item-help">구두로 약속한 사항이 빠짐없이 계약서 특약사항에 적혔는지 확인</span></span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 4. 잔금·입주 -->
+    <section class="step" data-step="4" aria-labelledby="step4-title">
+      <div class="step-head">
+        <span class="step-num" aria-hidden="true">4</span>
+        <div class="step-title-wrap">
+          <h2 class="step-title" id="step4-title">잔금·입주 당일 <span class="step-tag">입주</span></h2>
+          <p class="step-sub">전입신고와 확정일자는 입주 당일에 바로!</p>
+        </div>
+        <span class="step-count" data-count-for="4">0 / 7</span>
+      </div>
+      <ul class="items">
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-1">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">등기부등본 재발급</span><span class="item-help">잔금 당일 다시 발급받아 근저당·압류 등 권리 변동 확인</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-2">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">전입신고</span><span class="item-help">주민센터 방문 또는 정부24에서 입주 당일 신고</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-3">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">확정일자</span><span class="item-help">임대차계약서에 확정일자 받기 (주민센터·온라인)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-4">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">전세보증금 반환보증 가입 검토</span><span class="item-help">HUG·SGI 등 보증 가입 조건을 확인하고 신청 검토</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-5">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">공과금 정산</span><span class="item-help">전기·가스·수도·관리비를 검침한 뒤 정산·납부</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-6">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">하자 사진·영상 촬영</span><span class="item-help">입주 당일 상태를 날짜와 함께 촬영해 보관 (퇴거 분쟁 대비)</span></span>
+          </label>
+        </li>
+        <li>
+          <label class="item">
+            <input type="checkbox" data-id="s4-7">
+            <span class="box" aria-hidden="true"></span>
+            <span class="item-text"><span class="item-title">열쇠·비밀번호 교체</span><span class="item-help">현관 비밀번호와 열쇠를 교체했는지 확인</span></span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="foot-brand">
+      <img src="assets/logo.png" alt="정부동산 로고" width="42" height="42">
+      <div>
+        <strong>정부동산 · jungbudongsan</strong>
+        <span>부동산 정보 1분정리 · 영등포·관악·동작·구로·금천</span>
+      </div>
+    </div>
+    <nav class="foot-links" aria-label="정부동산 채널">
+      <a href="https://www.youtube.com/@jung_budongsan" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="https://www.instagram.com/jung_budongsan/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.threads.com/@jung_budongsan" target="_blank" rel="noopener noreferrer">Threads</a>
+      <a href="https://map.naver.com/p/entry/place/2092333684" target="_blank" rel="noopener noreferrer">📍 네이버 플레이스</a>
+    </nav>
+    <p class="disclaimer">이 체크리스트는 일반적인 정보 제공을 목적으로 하며 법률·세무·중개 자문이 아닙니다. 계약 전에는 등기부등본·건축물대장 최신본을 다시 확인하고, 필요하면 공인중개사·변호사·세무사 등 전문가와 상담하세요.</p>
+    <p class="copy">© 정부동산 · jungbudongsan</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var STORAGE_KEY = 'jungbudongsan_checklist_v1';
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('#checklist input[type="checkbox"][data-id]'));
+    var total = boxes.length;
+    var progressPct = document.getElementById('progressPct');
+    var progressDone = document.getElementById('progressDone');
+    var progressTotal = document.getElementById('progressTotal');
+    var progressBar = document.getElementById('progressBar');
+    var barFill = document.getElementById('barFill');
+    var progressHint = document.getElementById('progressHint');
+    var resetBtn = document.getElementById('resetBtn');
+    var stepCounts = Array.prototype.slice.call(document.querySelectorAll('.step-count'));
+
+    progressTotal.textContent = String(total);
+
+    function safeRead() {
+      try {
+
+        var raw = window.localStorage.getItem(STORAGE_KEY);
+        if (!raw) return {};
+        var data = JSON.parse(raw);
+        return (data && typeof data === 'object') ? data : {};
+      } catch (e) { return {}; }
+    }
+    function safeWrite(data) {
+      try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+    }
+    function saveState() {
+      var state = {};
+      boxes.forEach(function (el) { if (el.checked) state[el.getAttribute('data-id')] = 1; });
+      safeWrite(state);
+    }
+
+    function updateUI() {
+      var done = 0;
+      boxes.forEach(function (el) {
+        if (el.checked) done++;
+        var item = el.closest ? el.closest('.item') : el.parentNode;
+        if (item && item.classList) item.classList.toggle('is-checked', el.checked);
+      });
+      var pct = total ? Math.round(done / total * 100) : 0;
+      progressDone.textContent = String(done);
+      progressPct.textContent = pct + '%';
+      barFill.style.width = pct + '%';
+      progressBar.setAttribute('aria-valuenow', String(pct));
+      if (done === 0) progressHint.textContent = '아직 체크한 항목이 없어요';
+      else if (done === total) progressHint.textContent = '모든 항목을 확인했어요!';
+      else if (pct >= 50) progressHint.textContent = '절반 넘게 확인했어요. 잘하고 있어요';
+      else progressHint.textContent = '하나씩 꼼꼼하게 확인해 보세요';
+
+      stepCounts.forEach(function (badge) {
+        var step = badge.getAttribute('data-count-for');
+        var list = document.querySelectorAll('#checklist input[data-id^="s' + step + '-"]');
+        var stepDone = 0;
+        Array.prototype.forEach.call(list, function (el) { if (el.checked) stepDone++; });
+        badge.textContent = stepDone + ' / ' + list.length;
+        badge.classList.toggle('is-done', list.length > 0 && stepDone === list.length);
+      });
+    }
+
+    // 저장된 상태 복원
+    var saved = safeRead();
+    boxes.forEach(function (el) {
+      var id = el.getAttribute('data-id');
+      if (saved[id]) el.checked = true;
+    });
+    updateUI();
+
+    // 체크 변경 → 저장 + 진행률 갱신
+    boxes.forEach(function (el) {
+      el.addEventListener('change', function () {
+        updateUI();
+        saveState();
+      });
+    });
+
+    // 전체 초기화
+    resetBtn.addEventListener('click', function () {
+      var anyChecked = boxes.some(function (el) { return el.checked; });
+      if (!anyChecked) {
+        progressHint.textContent = '초기화할 체크 항목이 없어요';
+        return;
+      }
+      if (window.confirm('체크한 내용을 모두 지울까요?')) {
+        boxes.forEach(function (el) { el.checked = false; });
+        try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        updateUI();
+      }
+    });
+  })();
+</script>
+</body>
+</html>
